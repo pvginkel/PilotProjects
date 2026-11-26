@@ -242,7 +242,7 @@ files attached, each heading a line of its own:
   `- <section> · round <n> · <role> · <time>`, ending ` · passed` or ` · failed` where it has a
   result; under it, set in, `Why this round was needed: <why>` where it opens a round past the
   first, then its words. Left out, its heading too, where the debrief has no entry.
-- `The loop's figures, as given:`, then the figures: phases, rounds, consults, durations, cost.
+- `The loop's figures, as given:`, then the figures: phases, rounds, consults, durations.
   Left out where the stage gave none.
 - `The work items the debrief's notice carries, each with the time its stage took, its turns
   summed:`, then `- "<title>" (<item id>) — <time>` per work item, in timeline order, a slice's
