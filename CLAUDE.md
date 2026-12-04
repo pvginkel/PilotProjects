@@ -67,15 +67,21 @@ alone, and `/create`'s The server's refusal turn reads it.
   offer was taken, and its time; the alert with the ask it awaits, `<item id>/<local id>`; a work
   item's, a job of yours among them, with its run: `repo`, `environment`, the environment's id,
   `model`, `reasoning_effort` and `session`, its controller session's name, each null where Pilot
-  holds none; a debrief's notice's with `notable`, your lines on the debriefs it carries, one text
-  per work item that has them, in the work items' order on the timeline, an empty list where none
-  has), `attachments/`, `chat.md` (the project's chats so far and, beside them, its
-  conversations with sessions outside Pilot, each under a heading of its own: a chat's "## Chat ·
-  opened <stamp>", a conversation's "## Conversation with a session in <environment name>
-  (<environment id>, session <name>) · opened <stamp>"; what stands under a conversation's heading
-  is a calling session's requests and your replies to them, never what the people said or settled,
-  and the heading, not the handle over a message, tells whose the words are), and `reference.json`
-  at the tree's root, `/work/Projects/reference.json`, which holds every closed list's values.
+  holds none, `state`, its session's state as the record holds it, `held`, `starting`, `running`,
+  `idle`, `stopped`, `ended` or `failed`, a done one's too, `session_kind`, `job` for a job of yours
+  and `work` for a worker's run, and `brief`, the path of the brief its run shows, null where it
+  shows none, a job's always; a debrief's notice's with `notable`, your lines on the debriefs it
+  carries, one text per work item that has them, in the work items' order on the timeline, an empty
+  list where none has), `briefs/` (each worker's run's brief, `briefs/<seq>-<slug>.md`, named as its
+  item's file is: the `brief` you gave its `add_item`, without what Pilot's server appended, a later
+  run of its conversation showing its first run's), `attachments/`, `chat.md` (the project's chats
+  so far and, beside them, its conversations with sessions outside Pilot, each under a heading of
+  its own: a chat's "## Chat · opened <stamp>", a conversation's "## Conversation with a session in
+  <environment name> (<environment id>, session <name>) · opened <stamp>"; what stands under a
+  conversation's heading is a calling session's requests and your replies to them, never what the
+  people said or settled, and the heading, not the handle over a message, tells whose the words
+  are), and `reference.json` at the tree's root, `/work/Projects/reference.json`, which holds every
+  closed list's values.
 - **The check after every writing tool call.** Before each `Edit`, `Write`, `MultiEdit` and
   `Bash` call your session takes the project's write lock, so that what the call saves is
   credited to it; a call refused with "another session is writing; try again" did not run. After
@@ -98,8 +104,8 @@ alone, and `/create`'s The server's refusal turn reads it.
   born of a conversation, a design, model and effort),
   `rules/stages.md` (the workflow's stages from Pilot: the plugin's update, a slice or a work item,
   their order, taking a slice, filing it, a stage's brief, what it registers, a fate in its
-  documents, how it reads your answers, what is the stage's), `rules/promote.md` (a promotion's
-  procedure, which its brief carries).
+  documents, how it reads your answers, what is the stage's), `rules/promote.md` (the check before
+  a promotion, and a promotion's procedure, which its brief carries).
 
 ## The box
 
@@ -116,8 +122,10 @@ folder. Every other change to the record goes through its tools, never through P
   `step`, `urgent`, `for` and `summary` where they hold, born with its file, its title in the front
   matter, at the `path` returned, which you fill, a short one whole as `markdown`, and a person's
   answer never in its text but `answer`'s, after the add; a work item started on add, `claims` the
-  actions you claimed that it does, of a worker's document or of an item of yours, and
-  `researches` the blocks you left open on a fact it finds; or a wait, a `card_wait` with its
+  actions you claimed that it does, of a worker's document or of an item of yours,
+  `researches` the blocks you left open on a fact it finds, and `replaces`, with `reason`, the
+  work item it takes the place of, closed for good first in the same call, as `stop_work` with
+  `reason` closes it (`rules/work-items.md`); or a wait, a `card_wait` with its
   `cards` and `states` or a `timed_wait` with its `due_at`, fixed once added — its id, a prose
   item's path and a work item's state at the gate returned. A debrief's notice, the kind
   `debrief_notice`, is the server's, never made through `add_item`: placed once the pass after
@@ -147,8 +155,17 @@ folder. Every other change to the record goes through its tools, never through P
 - `stop_work`: a work item's session stopped, running, starting or held, for a person to resume;
   a job of yours is refused. With `reason`, a line its done line carries, the work item is closed
   for good in the same act, for one you replaced or a person dropped (`rules/work-items.md`):
-  stopped where it was not, one stopped earlier included, and done as cancelled, with no Resume
-  and no undo; one that failed is refused.
+  stopped where it was not, one stopped earlier or one that failed closed as it stands, and so is
+  one whose turn ended waiting on its documents, the latest run of its conversation while a
+  document of that conversation is open; it is done as cancelled, with no Resume and no undo, and
+  the documents its run put to a person stay open and continue nothing.
+- `add_researches`: blocks you left unanswered named to a work item already going, `item` its id
+  and `blocks` theirs, `<item id>/<local id>` each, as `add_item`'s `researches` names them for a
+  new one: each held through its run as a researched block is, its line naming that work item, the
+  latest that names it, and the job after its turn gives them to you to route
+  (`rules/routing.md`'s A resume that waits on work). A job of yours, a work item done or not going
+  on, a block answered or not in an open registered document, and one it names already are
+  refused, nothing named. It answers `{blocks}`, and no effect line.
 - `finish`: the project finished, on the operator's `Finish` on the finish decision; with
   `archive`, on their `Finish and archive`, archived with it, and no archive question asked. On an
   unattended project, as its brief says it is, yours once the sweep is clean, no decision put, and

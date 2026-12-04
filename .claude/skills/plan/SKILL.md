@@ -75,8 +75,9 @@ line by hand — is `/dev:document-format`'s, loaded before you write one; `plan
   (`rules/stages.md`), and free-form from a brief of yours otherwise, each placed by
   `rules/placement.md` and what the handbook says of the project's repositories. A work item you
   replace with another, its task changed by a ruling or its brief outdated, is closed for good
-  with it, never left stopped beside it: `stop_work` with `reason`, as `rules/work-items.md`'s A
-  work item closed for good has it.
+  with it, never left stopped beside it: the other's `add_item` with `replaces` and `reason`, as
+  `rules/work-items.md`'s A work item closed for good has it, one failed or its turn ended waiting
+  on its documents included.
 - **Starting a task**: every task whose inputs are done and that waits on nothing the plan says it
   waits on gets its work item, in an environment of its own, all at once — the gate throttles them,
   and a held start is a line, never a reason to start less — and is set going as its work item
@@ -318,7 +319,8 @@ item, where it was given any (An action of Pilot's done). No pass came before it
    every task of the plan, never the brief's task alone, the open notes naming each, and is met only
    once it is due, as `rules/routing.md`'s A close-out's promotion has it:
    until then its notes stand, neither acted on nor struck. Then, as soon as the handbook's rules on
-   other work running let it go, whichever task this job's brief names — with auto pilot off, on its
+   other work running let it go, as `rules/promote.md`'s The check before a promotion reads them,
+   whichever task this job's brief names — with auto pilot off, on its
    confirmation's Yes (step 7) — one work item does them all but a criterion owed after an act of
    Pilot's own in the store, its `step` the run's task, the promotion first, the blocks the pass
    left for it, of a run whose resume waits on the promotion (`rules/routing.md`'s A resume that

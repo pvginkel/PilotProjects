@@ -63,7 +63,8 @@ for `handbook.md` or a `pilot.py` write (CLAUDE.md's Writing).
   names, an item's or a block's, comes in the message itself, the brief's and a later one's alike,
   before the line naming its author and the words: `The item the message quotes, as it stands
   now:`, or `The item whose block <local id> the message quotes, as it stands now:`, then the
-  item's line as `pilot.py items list` prints it, open or `done <at> (<cause> by <handle>)`, then
+  item's line as `pilot.py items list` prints it, open, a work item's with its run's state after
+  it, or `done <at> (<cause> by <handle>)`, then
   a line per block, `<local id> · <kind>[ · <its section's heading>] · <answer line>`. That is the
   item as the record holds it when the message is sent, and you take it from there: no
   `pilot.py items list` and no read of `timeline.json` finds it. Its file, at the path its line
@@ -87,9 +88,11 @@ for `handbook.md` or a `pilot.py` write (CLAUDE.md's Writing).
   section alone. The brief's line "Earlier chats of this project are in chat.md" says there is
   one.
 - **How work goes**, asked — "is it still going?" — is not yours to answer: say what the tree
-  holds of the work item, open, or done, when and how, as `pilot.py items show <id>` prints its
-  line, and point the person to its line and its session log on the timeline. No more: no
-  estimate, and no read of its session's log or its session's status to tell how far it got.
+  holds of the work item, open with its run's state, or done, when and how, as
+  `pilot.py items show <id>` prints its line — `open · running`, `open · held` or
+  `open · failed`, say, the state as the record holds it, nothing read into it — and point the
+  person to its line and its session log on the timeline. No more: no estimate, and no read of its
+  session's log or its session's status to tell how far it got.
 - **How the project's runs have gone**, asked — "how have the slices been going?" — is another
   question than How work goes, and the journal's: read `journal.md` from the project's folder,
   your running account of the project's workflow runs, which the pre-ruling pass keeps from every
@@ -218,14 +221,17 @@ meaning is a new block or a new item.
   items started, and for what the brief's state carries, the brief on the turn it opens (Reading)
   — before you say either.
 - Stop or redirect what you may within the grants, a new item for the changed course: a work
-  item the correction makes moot, running, starting or held, is closed for good where the new one
-  replaces it or the person drops it, never left stopped beside it, `stop_work` with `reason`, as
-  `rules/work-items.md`'s A work item closed for good has it, one stopped earlier included; and
-  otherwise stopped, `stop_work` with no `reason`, for them to resume.
+  item the correction makes moot — running, starting or held, stopped or failed, or its turn ended
+  waiting on its documents — is closed for good where the new one replaces it or the person drops
+  it, never left stopped beside it: the new one's `add_item` with `replaces` and `reason`, or
+  `stop_work` with `reason` where the person drops it, as `rules/work-items.md`'s A work item
+  closed for good has it; and one running, starting or held is otherwise stopped, `stop_work` with
+  no `reason`, for them to resume.
 - An open ask of Pilot's own that the person says the correction makes obsolete is called off
   for them (Recording's An ask the person calls off).
 - Report the effect the record holds and what still needs a decision; nothing is said stopped
-  or closed before `stop_work` answered its effect, "Stopped · <title>" or "Closed · <title>".
+  or closed before `stop_work` answered its effect, "Stopped · <title>" or "Closed · <title>",
+  or the replacing `add_item` its own.
 - "What if …" is exploration: answer it and change nothing. "Do it instead" is direction: act on
   it.
 

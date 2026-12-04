@@ -22,10 +22,12 @@ its database. The app is `pvginkel/PilotApp`.
   Pilot's `pilot-store` tools and the brief the server composes, a ruling it records on an item of
   Pilot's own carried out in its own turn, with no job after it, an action of one the person hands
   to a worker claimed for that work item, an ask of Pilot's own called off through `cancel_ask` for
-  the person who says it is obsolete, a work item a correction replaces closed through `stop_work`
-  with its reason, and one the person drops with their words as it, both by `rules/work-items.md`,
-  the project's journal read from the tree when a member asks how its runs have gone or quotes
-  it, apart from how one work item goes now,
+  the person who says it is obsolete, a work item a correction replaces closed by the new one's
+  `add_item` through `replaces` with its reason, and one the person drops through `stop_work` with
+  their words as it, a failed one or one waiting on its documents among them, both by
+  `rules/work-items.md`, how one work item goes now said with its run's state as
+  `pilot.py items show` prints it, the project's journal read from the tree when a member asks how
+  its runs have gone or quotes it, apart from how one work item goes now,
   and a conversation with a session outside Pilot under a frame of its own, the session's words a
   request and never a ruling, what needs the operator an item, the work it starts placed by
   repository and never in the session's environment by `rules/placement.md`, `create`'s the
@@ -38,7 +40,9 @@ its database. The app is `pvginkel/PilotApp`.
   block left to a person its note on the block and a Send another ask must come before its alert on
   the document, by exception alone, as the pre-rule and plan skills say in the same words, an action
   of the granted column with auto pilot off, a held push above all, confirmed first and claimed on
-  the operator's Yes, a close-out's promotion deferred to the run's own task, a researched block
+  the operator's Yes, a close-out's promotion deferred to the run's own task, the blocks of a run
+  whose resume waits on another task's work item already going named to it through
+  `add_researches`, a researched block
   routed on what its work found, the stage's full debrief, where the brief carries one — the
   stage session's words, every role's entry, the loop's figures, the stages' times and the
   project's journal — read against that journal, the journal kept after every stage that gives
@@ -59,7 +63,8 @@ its database. The app is `pvginkel/PilotApp`.
   nothing written on the block; what is next after the pass, after a worker's turn that left the
   pass nothing, whose brief opens on `plan` itself, after that close and in the chat, every
   task that can start started, a close-out's deferred promotion once the run's continuation has
-  ended, read on every task of the plan and started once the handbook lets it go, a criterion owed
+  ended, read on every task of the plan and started once the handbook lets it go, as
+  `rules/promote.md`'s check before a promotion reads the workers' runs, a criterion owed
   after an act of Pilot's own in the store settled by the job that does the act, a cancelled run's a
   notice to the operator and nothing started, the handbook's result checked at the plan's end, the
   operator asked for the next step where the handbook grows the plan in the chat; a wait's firings,
@@ -74,15 +79,18 @@ its database. The app is `pvginkel/PilotApp`.
   topic-branch push and the deploy a worker follows among it, and the text Pilot's server appends
   to a work item's brief by the switch, which it reads from the file by its section's shape),
   `routing.md` (where an open block goes: the claim, of a worker's document or of an item of Pilot's
-  own, how long a run holds a block, a resume that waits on work, due diligence, deferral, a wait
-  and a close-out's promotion among it), `work-items.md` (a work item's fields and its brief, the
-  work's own part alone, the
-  close of its own card and its close for good, replaced or dropped), `placement.md` (a work
+  own, how long a run holds a block, a resume that waits on work, a due promotion or work already
+  going, due diligence, deferral, a wait and a close-out's promotion among it), `work-items.md` (a
+  work item's fields and its brief, the work's own part alone, the close of its own card and its
+  close for good, replaced through `add_item`'s `replaces` or dropped, from any standing the close
+  takes, a failed one and one waiting on its documents among them, and the replaced one's brief
+  file, which the new one's can start from), `placement.md` (a work
   item's repository, work born of a conversation placed by it, a design, model and effort),
   `stages.md` (the workflow's stages from Pilot, a slice or a work item and taking a slice among
-  them) and `promote.md` (a
-  promotion's procedure, which its brief carries). What every
-  session shares — the server's follow-up turn, the effect lines, the facts read elsewhere — is
+  them) and `promote.md` (the check before a promotion, which reads the workers' runs by their
+  state, `held`, `starting`, `running` or `idle` holding it and `stopped` or `failed` holding
+  nothing, no job of Pilot's counted, and a promotion's procedure, which its brief carries). What
+  every session shares — the server's follow-up turn, the effect lines, the facts read elsewhere — is
   `CLAUDE.md`'s, and the skills point at it.
 - `.kubecoder/config.yaml`: the environment, with the `pilot-sync` service, which keeps
   `/work/Projects` in step with the record, and the catalog's `python` toolchain.
@@ -131,7 +139,11 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   writes the work's own part alone and no copy of the grants text left in the map, the job after a
   worker's turn mapped to the pass or, where its run left the pass nothing, to the plan alone, the
   pass's hand-on with no arguments, a
-  resume that waits on work holding its blocks through that work, the brief
+  resume that waits on work holding its blocks through that work, a due promotion's named in its
+  `researches` and work already going's through `add_researches`, which `CLAUDE.md` names by its
+  arguments, the check before a promotion reading `pilot.py items list --open --kind work` by the
+  state, which the plan skill's What is next points at, the chat saying a work item's state as
+  `items show` prints it, the brief
   lines and the `ask_writer` and `add_item` calls the pre-rule and plan skills quote as the server
   writes and takes them, the stage's full debrief in the pass's brief by the lines the server
   writes, the journal the pass keeps of it, its default shape and its leeway, what is notable
@@ -141,8 +153,10 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   action of an item of Pilot's own that a work item does claimed by `rules/routing.md`'s one
   section, which `CLAUDE.md` and the chat and plan skills cite, its `done` the item's close,
   `cancel_ask` by its arguments in `CLAUDE.md` and the chat skill and nowhere else, `stop_work`'s
-  `reason` in `CLAUDE.md`, a work item's fields, its brief and its close for good in
-  `rules/work-items.md` alone, which the chat and plan skills cite, and each rule a consolidation
+  `reason` and `add_item`'s `replaces` in `CLAUDE.md`, a work item's fields, its brief and its
+  close for good, a failed one's and a waiting run's, in `rules/work-items.md` alone, which the
+  chat and plan skills cite, `timeline.json`'s run state, kind and brief and the `briefs/` folder in
+  `CLAUDE.md`'s map, and each rule a consolidation
   gave one home held there, the places that restated it pointing at it, and a conversation with a
   session outside Pilot: its kind line mapped to the chat skill, the skill's frame for it,
   `chat.md`'s conversations read as a calling session's requests in `CLAUDE.md` and the chat skill,

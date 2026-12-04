@@ -60,12 +60,18 @@ job after it.
 
 A run that must not resume before work Pilot knows about has done its part — a close-out's
 promotion that is due, which the handbook's rules on other work running held back while this run's
-turn ran and which its end lets go, the handbook holding the project's new starts while it is owed
-— has the blocks of its document that the pass would settle left unanswered and held through that
-work's run, as a researched block is (the operator, 2026-11-16: "Hold the block", P-282):
+turn ran and which its end lets go, the handbook holding the project's new starts while it is owed,
+or another task's work item already going whose change the run needs, an image built, the run's
+environment restarted onto it — has the blocks of its document that the pass would settle left
+unanswered and held through that work's run, as a researched block is (the operator, 2026-11-16:
+"Hold the block", P-282):
 
 - **A due promotion**: the blocks left for What is next, which names them in the `researches` of
   the promotion's work item as it starts it (`/plan`'s What is next, step 3).
+- **Work already going**: the blocks named to that work item by the pass, through
+  `add_researches` with `item` its id and `blocks` theirs, `<item id>/<local id>` each, as
+  `add_item`'s `researches` names them for a new one; the job after its turn does what comes
+  between, the restart of the run's environment, say, before it routes them.
 - **The note** on that work's task says what comes between, where anything does, which the job
   after its turn does before the pass routes the blocks.
 - **The person's blocks** are left to them as ever: a block the table leaves to a person is never

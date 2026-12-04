@@ -1,16 +1,22 @@
 # A promotion
 
-What a promotion to production needs, the same in every project: the one step it publishes, the
-job and its parameter, the wait on the build, the read of production through `cexec iac`, and the
-check for what else is running. The worker runs outside the store, so a promotion's brief carries
-the text below, copied verbatim (`rules/work-items.md`): Pilot's server appends the grants text to
-the brief, and nothing of this file; the brief names the rest, the application, its commit and
-what the close-out owes after it.
+What a promotion to production needs, the same in every project: Pilot's check before it, then
+the one step it publishes, the job and its parameter, the wait on the build, the read of
+production through `cexec iac`, and what else is running. The worker runs outside the store, so a
+promotion's brief carries the text of In a promotion's brief, copied verbatim
+(`rules/work-items.md`): Pilot's server appends the grants text to the brief, and nothing of this
+file; the brief names the rest, the application, its commit and what the close-out owes after it.
+
+## The check before a promotion
 
 Pilot starts a promotion's work item where the handbook's rules on other work running let it,
 and a close-out's promotion besides only once the run's continuation has ended
-(`rules/routing.md`'s A close-out's promotion): what else of the project runs is Pilot's check, made before the
-start, never the worker's.
+(`rules/routing.md`'s A close-out's promotion): what else of the project runs is Pilot's check,
+made before the start, never the worker's. It reads `pilot.py items list --open --kind work`, the
+workers' runs alone, each line's state after `open` as the record holds it: one `held`,
+`starting`, `running` or `idle` is running and holds the promotion; one `stopped` or `failed`
+waits on a person and holds nothing. No job of yours is a line of it, the one making the check
+included, and none holds a promotion.
 
 ## In a promotion's brief
 

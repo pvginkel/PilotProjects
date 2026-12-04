@@ -26,8 +26,9 @@ starting work cite, the brief the work's own part alone, its grants text appende
 server from the grants' section in the shape that server reads, the job after a worker's turn mapped
 to the pass or, where the run left it nothing, to the plan alone, the pass handing on to the plan
 with no arguments, the chat's cancel of an ask of Pilot's own by `cancel_ask`'s arguments, the
-chat's alone, and a replaced or dropped work item closed through `stop_work`'s `reason`, in that
-rule file, which the chat's correction and the plan's jobs cite; and each rule a consolidation gave
+chat's alone, and a replaced or dropped work item closed through `add_item`'s `replaces` or
+`stop_work`'s `reason`, a failed one and one waiting on its documents among them, in that rule
+file, which the chat's correction and the plan's jobs cite; and each rule a consolidation gave
 one home held there, CLAUDE.md's shared ones among them, the places that restated it pointing at
 it; and a conversation with a session outside Pilot: its kind line mapped to the chat skill, the
 skill's frame for it, its transcript in chat.md read as a calling session's requests, in CLAUDE.md
@@ -48,7 +49,12 @@ skill writing the draft from the brief alone under its brief's line, no ask left
 brief leaves open in `## Left open`, which the plan skill's setup asks as decision items, the
 server's refusal turn as PilotApp's server writes it, a notice of the server's in CLAUDE.md that
 the create skill mends the draft on, and the plan skill calling `finish` itself under its jobs'
-line once the sweep is clean, the finish decision put without it."""
+line once the sweep is clean, the finish decision put without it; and a work item's run in the
+tree: its state, kind and brief in timeline.json and the briefs/ folder in CLAUDE.md, the replaced
+one's brief file in the work item rule, the check before a promotion reading the workers' runs by
+their state in the promotion rule, which What is next points at, the chat saying the state as
+`items show` prints it, and a resume waiting on work already going, its blocks named through
+`add_researches`, which CLAUDE.md names by its arguments."""
 
 import importlib.util
 import itertools
@@ -77,7 +83,7 @@ TREE_FILES = {
     "chat.md",
     "reference.json",
 }
-TREE_FOLDERS = ("items/", "inbox/", "attachments/")
+TREE_FOLDERS = ("items/", "inbox/", "attachments/", "briefs/")
 PATH_LIKE = re.compile(r"[^\s/]*(/[^\s/]*)*(\.(md|py|json|yaml|toml)|/)")
 NOT_IN_REPO = {".git", ".venv", "__pycache__", ".ruff_cache"}
 # A fenced block, its fences included: no code span, and its backticks would shift the pairing.
@@ -228,8 +234,8 @@ QUOTED_IN_THE_MESSAGE = (
     " the brief's and a later one's alike, before the line naming its author and the words",
     "`The item the message quotes, as it stands now:`",
     "`The item whose block <local id> the message quotes, as it stands now:`",
-    "then the item's line as `pilot.py items list` prints it, open or"
-    " `done <at> (<cause> by <handle>)`",
+    "then the item's line as `pilot.py items list` prints it, open, a work item's with its run's"
+    " state after it, or `done <at> (<cause> by <handle>)`",
     "`<local id> · <kind>[ · <its section's heading>] · <answer line>`",
     "no `pilot.py items list` and no read of `timeline.json` finds it",
     "A further tag's item the message does not carry: `pilot.py items show <id>` reads it.",
@@ -370,9 +376,12 @@ STAGE_PLACED = (
 STAGE_PLACED_RETIRED = "started in a conversation's turn"
 # "Is it still going?" answered from the tree, as design 3 §6.3 and §11 and D054 have it: the
 # item's line and its session log pointed to, and neither its session's log nor its status read,
-# in How work goes and in Grounding alike (P-186).
+# in How work goes and in Grounding alike (P-186); the line an open work item's run's state as the
+# record holds it, after `open` (F74.1).
 HOW_WORK_GOES = (
-    "say what the tree holds of the work item, open, or done, when and how",
+    "say what the tree holds of the work item, open with its run's state, or done, when and how, as"
+    " `pilot.py items show <id>` prints its line",
+    "the state as the record holds it, nothing read into it",
     "point the person to its line and its session log on the timeline",
     "no read of its session's log or its session's status to tell how far it got",
 )
@@ -1341,16 +1350,23 @@ HELD_CITING = (
 # in its work item's `researches` by What is next (PROMOTION_DUE); the pass neither settles nor
 # marks the document Done, and routes the blocks once that run is done with them (P-282, the
 # operator's "Hold the block", 2026-11-16, Pilot v1.1 task t19).
+# Another task's work item already going whose change the run needs takes the blocks the same way,
+# named to it by the pass through pilot-store's `add_researches` (F65.5).
 RESUME_SECTION = "## A resume that waits on work"
 RESUME_RULE = (
     "A run that must not resume before work Pilot knows about has done its part — a close-out's"
     " promotion that is due, which the handbook's rules on other work running held back while this"
     " run's turn ran and which its end lets go, the handbook holding the project's new starts while"
-    " it is owed — has the blocks of its document that the pass would settle left unanswered and"
-    " held through that work's run, as a researched block is (the operator, 2026-11-16: \"Hold the"
-    ' block", P-282):',
+    " it is owed, or another task's work item already going whose change the run needs, an image"
+    " built, the run's environment restarted onto it — has the blocks of its document that the pass"
+    " would settle left unanswered and held through that work's run, as a researched block is (the"
+    ' operator, 2026-11-16: "Hold the block", P-282):',
     "- **A due promotion**: the blocks left for What is next, which names them in the `researches`"
     " of the promotion's work item as it starts it (`/plan`'s What is next, step 3).",
+    "- **Work already going**: the blocks named to that work item by the pass, through"
+    " `add_researches` with `item` its id and `blocks` theirs, `<item id>/<local id>` each, as"
+    " `add_item`'s `researches` names them for a new one; the job after its turn does what comes"
+    " between, the restart of the run's environment, say, before it routes them.",
     "- **The note** on that work's task says what comes between, where anything does, which the job"
     " after its turn does before the pass routes the blocks.",
     "- **The person's blocks** are left to them as ever: a block the table leaves to a person is"
@@ -1361,10 +1377,34 @@ RESUME_PASS = (
     " 6).",
     "A run whose resume waits on work (`rules/routing.md`'s A resume that waits on work) is not"
     " settled whole: the blocks you would settle are left unanswered for that work, as that section"
-    " has it, and the document is not marked Done.",
+    " has it, and the document is not marked Done; where that work is another task's work item"
+    " already going, you name them to it in this pass, `add_researches` with `item` its id and"
+    " `blocks` theirs, `<item id>/<local id>` each.",
     "A block held for work its run's resume waits on is found once that work's run is done with it:"
     " do first what the note on that work's task says comes between, then route the block as the"
     " pass would have.",
+)
+# pilot-store's `add_researches` (PilotApp's pilot_mcp/tools.py), by its arguments in CLAUDE.md's
+# tool list: blocks named to a work item already going, held through its run (F65.5).
+ADD_RESEARCHES_TOOL = (
+    "- `add_researches`: blocks you left unanswered named to a work item already going, `item` its"
+    " id and `blocks` theirs, `<item id>/<local id>` each, as `add_item`'s `researches` names them"
+    " for a new one",
+    "the job after its turn gives them to you to route (`rules/routing.md`'s A resume that waits on"
+    " work)",
+    "It answers `{blocks}`, and no effect line.",
+)
+# A work item's row in timeline.json carries its session's state as stored, its kind and the path of
+# the brief its run shows, the brief itself read-only under `briefs/` (F74, F74.1; PilotApp's
+# engine/views.py and engine/tree.py).
+RUN_IN_THE_TREE = (
+    "`state`, its session's state as the record holds it, `held`, `starting`, `running`, `idle`,"
+    " `stopped`, `ended` or `failed`, a done one's too",
+    "`session_kind`, `job` for a job of yours and `work` for a worker's run",
+    "`brief`, the path of the brief its run shows, null where it shows none, a job's always",
+    "`briefs/` (each worker's run's brief, `briefs/<seq>-<slug>.md`, named as its item's file is: the"
+    " `brief` you gave its `add_item`, without what Pilot's server appended, a later run of its"
+    " conversation showing its first run's)",
 )
 CLAIM_HANDED_BACK = (
     "**Left undone**, its act refused or never reached in a turn that registered no document with"
@@ -1651,6 +1691,7 @@ WORK_ITEM_FIELDS = (
     "`claims`",
     "`researches`",
     "`attachments`",
+    "`replaces`",
     "`brief`",
 )
 # What a brief says by its work's kind, each at home beside that kind's rules, pointed at from the
@@ -1770,38 +1811,62 @@ OWN_CARD_CLOSED = (
     " open: Done, through youtrack, with a comment"
 )
 # pilot-store's `stop_work` with `reason` (PilotApp's pilot_mcp/tools.py): the work item closed for
-# good in the same act, one stopped earlier included, and a failed one refused (P-201). The rule's
-# one home is the work item's rule file, its two cases, replaced and dropped, which the chat's
-# correction and the plan's jobs cite.
+# good in the same act, stopped first where it was not, one stopped earlier or one that failed
+# closed as it stands, and so one whose turn ended waiting on its documents (P-201; P-297, P-301).
+# The rule's one home is the work item's rule file, its two cases, replaced and dropped, which the
+# chat's correction and the plan's jobs cite; one replaced is closed by the `add_item` that adds the
+# other, its `replaces` (P-280), the other's brief able to start from the replaced one's file (F74).
 STOP_TOOL = (
     "- `stop_work`: a work item's session stopped, running, starting or held, for a person to"
     " resume; a job of yours is refused. With `reason`, a line its done line carries, the work"
     " item is closed for good in the same act, for one you replaced or a person dropped"
-    " (`rules/work-items.md`): stopped where it was not, one stopped earlier included, and done as"
-    " cancelled, with no Resume and no undo; one that failed is refused."
+    " (`rules/work-items.md`): stopped where it was not, one stopped earlier or one that failed"
+    " closed as it stands, and so is one whose turn ended waiting on its documents, the latest run"
+    " of its conversation while a document of that conversation is open; it is done as cancelled,"
+    " with no Resume and no undo, and the documents its run put to a person stay open and continue"
+    " nothing."
+)
+REPLACES_IN_THE_MAP = (
+    "`replaces`, with `reason`, the work item it takes the place of, closed for good first in the"
+    " same call, as `stop_work` with `reason` closes it (`rules/work-items.md`)"
 )
 REPLACED_SECTION = "## A work item closed for good"
 REPLACED_RULE = (
     "- **Replaced**: another takes its place — the same work started anew, on a brief a correction"
-    " or a ruling changed — and it is closed in the turn that adds the other, its `reason` a line"
-    " saying what replaced it and why",
-    "Either is `stop_work` with `item` its id and `reason`, which its done line carries",
-    "It is stopped where it was not, one stopped earlier included, and done as cancelled",
+    " or a ruling changed — and it is closed in the call that adds the other: that `add_item`'s"
+    " `replaces` its id, with `reason` a line saying what replaced it and why",
+    "It is closed first, and a close refused refuses the call, nothing added",
+    "The new one's brief can start from the replaced one's, in the file `briefs/<seq>-<slug>.md`"
+    " its row in `timeline.json` names, which `pilot.py items show <id> --brief` prints",
+    "Either is one close, `stop_work`'s with `item` its id and `reason`, which `replaces` makes in"
+    " the call that adds the other; `reason` is what its done line carries",
+    "one open is stopped where it was not, and one stopped earlier or one that failed is closed as"
+    " it stands",
+    "one whose turn ended waiting on its documents, the latest run of its conversation while a"
+    " document of that conversation is open, is closed as it stands too",
     "takes no Resume and no undo",
     '"Closed · <title>"',
-    "The documents its run put to a person stay open and theirs",
+    "The documents its run put to a person stay open and theirs, and answering them continues"
+    " nothing",
     'Without `reason`, `stop_work` only stops, "Stopped · <title>"',
+)
+# The rule's and the map's words while a failed work item kept its Resume, refused a close for
+# good, and a replaced one was closed in a call of its own.
+REPLACED_RETIRED = (
     'One that failed is refused, "it has failed, and keeps its Resume"',
+    "one that failed is refused",
+    "it is closed in the turn that adds the other",
 )
-REPLACED_CITED = (
-    "`stop_work` with `reason`, as `rules/work-items.md`'s A work item closed for good has it"
-)
+REPLACED_CITED = "as `rules/work-items.md`'s A work item closed for good has it"
 REPLACED_BY_THE_CHAT = (
-    "is closed for good where the new one replaces it or the person drops it, never left stopped"
-    " beside it",
-    "and otherwise stopped, `stop_work` with no `reason`, for them to resume",
+    "a work item the correction makes moot — running, starting or held, stopped or failed, or its"
+    " turn ended waiting on its documents — is closed for good where the new one replaces it or"
+    " the person drops it, never left stopped beside it: the new one's `add_item` with `replaces`"
+    " and `reason`, or `stop_work` with `reason` where the person drops it",
+    "and one running, starting or held is otherwise stopped, `stop_work` with no `reason`, for them"
+    " to resume",
     "nothing is said stopped or closed before `stop_work` answered its effect,"
-    ' "Stopped · <title>" or "Closed · <title>"',
+    ' "Stopped · <title>" or "Closed · <title>", or the replacing `add_item` its own',
 )
 # A work item the person drops in the chat, with nothing in its place, closed for good on their
 # word, their words the reason (P-298, the operator's "Agreed", 2026-11-15, widening "Pilot closes
@@ -1815,7 +1880,9 @@ DROPPED_RULE = (
 )
 REPLACED_BY_A_JOB = (
     "A work item you replace with another, its task changed by a ruling or its brief outdated, is"
-    " closed for good with it, never left stopped beside it"
+    " closed for good with it, never left stopped beside it: the other's `add_item` with `replaces`"
+    " and `reason`",
+    "one failed or its turn ended waiting on its documents included",
 )
 # The map's line while `stop_work` took no reason.
 STOP_TOOL_RETIRED = "running, starting or held; a job of yours is refused"
@@ -1824,6 +1891,21 @@ STOP_TOOL_RETIRED = "running, starting or held; a job of yours is refused"
 # the wait on the build, production read through `cexec iac`, and what else is running, Pilot's.
 PROMOTE = "rules/promote.md"
 PROMOTE_SECTION = "## In a promotion's brief"
+# The check before a promotion reads the workers' runs by the state the tree carries: an open one
+# held, starting, running or idle holds it, one stopped or failed holds nothing, and no job of
+# Pilot's counts, the one making the check included (F74.1; P-279, the operator's "In the tree",
+# 2026-11-15). It stays Pilot's, out of the text a promotion's brief carries, and What is next's
+# step on a close-out's promotion points at it.
+PROMOTE_CHECK_SECTION = "## The check before a promotion"
+PROMOTE_CHECK = (
+    "what else of the project runs is Pilot's check, made before the start, never the worker's",
+    "It reads `pilot.py items list --open --kind work`, the workers' runs alone, each line's state"
+    " after `open` as the record holds it: one `held`, `starting`, `running` or `idle` is running"
+    " and holds the promotion; one `stopped` or `failed` waits on a person and holds nothing.",
+    "No job of yours is a line of it, the one making the check included, and none holds a"
+    " promotion.",
+)
+PROMOTE_CHECK_CITED = "as `rules/promote.md`'s The check before a promotion reads them"
 PROMOTE_TEXT = (
     "`<App>/Promote-PRD`, in its Jenkins folder beside its build job, `<App>/Build-Main`",
     "`Jenkinsfile.promote` in the application's deploy repository, whose header names the job on"
@@ -1971,9 +2053,9 @@ PROMOTION_STRUCK_AT_ITS_START = "and the notes of what it does are struck"
 # 2026-11-15).
 PROMOTION_ON_EVERY_TASK = (
     "is read on every task of the plan, never the brief's task alone, the open notes naming each",
-    "Then, as soon as the handbook's rules on other work running let it go, whichever task this"
-    " job's brief names — with auto pilot off, on its confirmation's Yes (step 7) — one work item"
-    " does them all",
+    "Then, as soon as the handbook's rules on other work running let it go, as"
+    " `rules/promote.md`'s The check before a promotion reads them, whichever task this job's brief"
+    " names — with auto pilot off, on its confirmation's Yes (step 7) — one work item does them all",
     "Held by other work, its notes stand, and the first What is next after the handbook lets it go"
     ' starts it (the operator, 2026-11-15: "Every task", to "What is next reads every task\'s owed'
     ' promotions and starts one once the handbook lets it go")',
@@ -2355,6 +2437,7 @@ MAP_SECTIONS = {
                            "model and effort"),
     "rules/stages.md": ("the plugin's update", "a slice or a work item", "taking a slice",
                         "filing it"),
+    "rules/promote.md": ("the check before a promotion", "a promotion's procedure"),
 }
 
 
@@ -3121,6 +3204,13 @@ class WorkItemRuleTest(unittest.TestCase):
         claude = " ".join(CLAUDE.read_text().split())
         self.assertIn(STOP_TOOL, claude)
         self.assertNotIn(STOP_TOOL_RETIRED, claude)
+        _, _, rest = CLAUDE.read_text().partition("\n- `add_item`: ")
+        bullet, _, _ = rest.partition("\n- ")
+        self.assertIn(REPLACES_IN_THE_MAP, " ".join(bullet.split()))
+        for form in REPLACED_RETIRED:
+            with self.subTest(retired=form):
+                self.assertNotIn(form, section)
+                self.assertNotIn(form, claude)
 
     def test_the_chat_s_correction_and_the_plan_s_jobs_close_what_they_replace_by_the_rule(
         self,
@@ -3134,7 +3224,7 @@ class WorkItemRuleTest(unittest.TestCase):
         _, _, rest = skill_file("plan").read_text().partition("\n## In every mode\n")
         every_mode, _, _ = rest.partition("\n## ")
         every_mode = " ".join(every_mode.split())
-        for form in (REPLACED_CITED, REPLACED_BY_A_JOB):
+        for form in (REPLACED_CITED, *REPLACED_BY_A_JOB):
             with self.subTest(skill="plan", form=form):
                 self.assertIn(form, every_mode)
         for name in WORK_ITEM_SKILLS:
@@ -3145,6 +3235,21 @@ class WorkItemRuleTest(unittest.TestCase):
 
 
 class PromoteRuleTest(unittest.TestCase):
+    def test_pilot_s_check_before_a_promotion_reads_the_workers_runs_by_their_state(
+        self,
+    ) -> None:
+        text = (ROOT / PROMOTE).read_text()
+        self.assertEqual(text.splitlines().count(PROMOTE_CHECK_SECTION), 1)
+        self.assertLess(text.index(PROMOTE_CHECK_SECTION), text.index(PROMOTE_SECTION))
+        _, _, rest = text.partition(f"\n{PROMOTE_CHECK_SECTION}\n")
+        section, _, _ = rest.partition("\n## ")
+        for form in PROMOTE_CHECK:
+            with self.subTest(form):
+                self.assertIn(form, " ".join(section.split()))
+        _, _, rest = skill_file("plan").read_text().partition("\n## What is next\n")
+        mode, _, _ = rest.partition("\n## ")
+        self.assertIn(PROMOTE_CHECK_CITED, " ".join(mode.split()))
+
     def test_the_rule_file_holds_what_every_promotion_needs_in_the_text_its_brief_carries(
         self,
     ) -> None:
@@ -3809,6 +3914,25 @@ class ResumeWaitsOnWorkTest(unittest.TestCase):
         for form in RESUME_PASS:
             with self.subTest(form):
                 self.assertIn(form, pre_rule)
+
+    def test_claude_md_names_add_researches_by_its_arguments(self) -> None:
+        _, found, rest = CLAUDE.read_text().partition("\n- `add_researches`: ")
+        self.assertTrue(found)
+        bullet, _, _ = rest.partition("\n- ")
+        bullet = " ".join(f"- `add_researches`: {bullet}".split())
+        for form in ADD_RESEARCHES_TOOL:
+            with self.subTest(form):
+                self.assertIn(form, bullet)
+
+
+class RunInTheTreeTest(unittest.TestCase):
+    def test_claude_md_names_a_run_s_state_kind_and_brief_and_the_briefs_folder(self) -> None:
+        _, _, rest = CLAUDE.read_text().partition("\n- **Never edited**")
+        bullet, _, _ = rest.partition("\n- ")
+        bullet = " ".join(bullet.split())
+        for form in RUN_IN_THE_TREE:
+            with self.subTest(form):
+                self.assertIn(form, bullet)
 
 
 class WaitTest(unittest.TestCase):

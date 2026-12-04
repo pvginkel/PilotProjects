@@ -184,7 +184,9 @@ Per published document, one after the other:
    report after your last write of it names no line of its path, a document of a single block as
    one of more. A run whose resume waits on work (`rules/routing.md`'s A resume that waits on work)
    is not settled whole: the blocks you would settle are left unanswered for that work, as that
-   section has it, and the document is not marked Done. The resume of the run is the server's. A
+   section has it, and the document is not marked Done; where that work is another task's work
+   item already going, you name them to it in this pass, `add_researches` with `item` its id and
+   `blocks` theirs, `<item id>/<local id>` each. The resume of the run is the server's. A
    claimed action is settled once its `done` is written, and a block asked of its writer is not:
    the document stays open, a claimed one for `/plan` to mark Done then. One with no block is the
    operator's to mark Reviewed.

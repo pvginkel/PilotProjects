@@ -20,6 +20,8 @@ or dropped, which the skills that start work cite.
 - `claims`, the open actions it does that Pilot claims for it, and `researches`, the blocks Pilot
   left open on a fact it finds, as `rules/routing.md`'s The claim and Due diligence have them;
 - `attachments`, what it needs from elsewhere;
+- `replaces`, with `reason`, the work item it takes the place of, as A work item closed for good
+  has it;
 - `brief`, below.
 
 ## The brief
@@ -81,18 +83,28 @@ cards are the workflow's own (`rules/stages.md`).
 A work item is closed for good, never left stopped, in two cases:
 
 - **Replaced**: another takes its place — the same work started anew, on a brief a correction or
-  a ruling changed — and it is closed in the turn that adds the other, its `reason` a line saying
-  what replaced it and why.
+  a ruling changed — and it is closed in the call that adds the other: that `add_item`'s
+  `replaces` its id, with `reason` a line saying what replaced it and why. It is closed first, and
+  a close refused refuses the call, nothing added. The new one's brief can start from the replaced
+  one's, in the file `briefs/<seq>-<slug>.md` its row in `timeline.json` names, which
+  `pilot.py items show <id> --brief` prints: the brief it was given, without what Pilot's server
+  appended, a later run of its conversation showing its first run's.
 - **Dropped**: a person drops it in the chat, its work no longer wanted with nothing in its place
   — "drop that, we no longer need it" — and it is closed for good on their word: `stop_work` with
   `reason` their words, never left stopped for them to close. Only on their word that it is
   dropped for good: a stop they may resume takes no `reason`.
 
-Either is `stop_work` with `item` its id and `reason`, which its done line carries. It is stopped
-where it was not, one stopped earlier included, and done as cancelled: it waits on nobody and
-takes no Resume and no undo, its effect line "Closed · <title>"; one replaced is yours. The
-documents its run put to a person stay open and theirs, and answering them continues nothing.
-Without `reason`, `stop_work` only stops, "Stopped · <title>": that is for work a person may
-resume, never for one replaced, which would wait on them with a Resume that runs the outdated
-brief, or for one dropped, left for them to close. One that failed is refused, "it has failed, and
-keeps its Resume": it stays open, the person's.
+Either is one close, `stop_work`'s with `item` its id and `reason`, which `replaces` makes in the
+call that adds the other; `reason` is what its done line carries. It takes a worker's run where it
+stands: one open is stopped where it was not, and one stopped earlier or one that failed is closed
+as it stands, a failed one's error kept; and one whose turn ended waiting on its documents, the
+latest run of its conversation while a document of that conversation is open, is closed as it
+stands too, a run replaced while a person still has its documents above all. It is done as
+cancelled: it waits on nobody and takes no Resume and no undo, `stop_work`'s effect line
+"Closed · <title>", the replacing `add_item`'s its own, "Added · Work · <title>"; one replaced is
+yours. The documents its run put to a person stay open and theirs, and answering them continues
+nothing. Without `reason`, `stop_work` only stops, "Stopped · <title>": that is for work a person
+may resume, never for one replaced, which would wait on them with a Resume that runs the outdated
+brief, or for one dropped, left for them to close. A job of yours is refused, and so is a done run
+not waiting on its documents — closed already, its conversation gone on from it, or no document of
+its conversation open — each with its reason.
