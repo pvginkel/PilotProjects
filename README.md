@@ -9,7 +9,8 @@ its database. The app is `pvginkel/PilotApp`.
   project's files are, its tools and `pilot.py`'s verbs, its notes and alerts through `note` and
   `alert` and what `timeline.json` carries of them, the debrief's notice, the server's, which it
   reads only on a member's word, its lines in that notice through `write_notable`, the project's
-  journal, `journal.md`, the pre-ruling pass's alone to write, the invariants, and how it writes.
+  journal, `journal.md`, the pre-ruling pass's alone to write, the server's notices, the refusal
+  turn of an unattended draft's Create among them, the invariants, and how it writes.
 - `.claude/skills/<name>/SKILL.md`: the four skills a brief opens with, `create`, `chat`, `pre-rule`
   and `plan`, each with its frontmatter, its first step, which reads the brief (`create`'s reads
   the draft, then the brief), the rule files it applies, and the brief's slot, `## The brief`,
@@ -28,8 +29,11 @@ its database. The app is `pvginkel/PilotApp`.
   and a conversation with a session outside Pilot under a frame of its own, the session's words a
   request and never a ruling, what needs the operator an item, the work it starts placed by
   repository and never in the session's environment by `rules/placement.md`, `create`'s the
-  definition chat's, which writes the draft with the person, `pre-rule`'s the pass over what a
-  worker's turn registered, each open block routed by `rules/routing.md`, its writer asked, an
+  definition chat's, which writes the draft with the person or, on a draft a call started
+  unattended, from the brief alone, no ask left open, what the brief leaves open recorded in
+  `## Left open` for the setup and the draft mended on the server's refusal turn, `pre-rule`'s the
+  pass over what a worker's turn registered, each open block routed by `rules/routing.md`, its
+  writer asked, an
   action claimed or a fact researched for it where the routes say so, what only Pilot knows of a
   block left to a person its note on the block and a Send another ask must come before its alert on
   the document, by exception alone, as the pre-rule and plan skills say in the same words, an action
@@ -44,7 +48,8 @@ its database. The app is `pvginkel/PilotApp`.
   may post named in nothing the operator reads, and the pass after the writer
   answered, which asks nothing, then its hand-on to `plan` with no arguments, the brief read where
   the session opened with it, and `plan`'s the plan's upkeep in its modes, in the order a job
-  meets them: the setup, the first job at Create project; an action of Pilot's done, the `done` of
+  meets them: the setup, the first job at Create project, which asks what an unattended draft's
+  `## Left open` records as a decision item each; an action of Pilot's done, the `done` of
   a claimed action after a turn of its run, of a worker's document or of an item of Pilot's own,
   which that `done` closes on
   its last open block, one left undone given Pilot's note on the block while its run still holds it,
@@ -61,7 +66,9 @@ its database. The app is `pvginkel/PilotApp`.
   each judged on the card read again, the wait closed through `mark` with its note once its event
   came, the note on its task struck and the task started by the plan's one passage on starting a
   task, or left open, with its backstop, a card wait and its backstop closed together; the sweep;
-  and the finish decision, whose Finish and archive calls `finish` with `archive`.
+  and the finish decision, whose Finish and archive calls `finish` with `archive`, and which an
+  unattended project's brief replaces with `finish` called by Pilot once the sweep is clean and no
+  ask of a person stands open.
 - `rules/`: the rules the skills apply, each file the one home of its own — `grants.md` (what goes
   ahead and what asks the operator first, an operator action Pilot can run itself, the
   topic-branch push and the deploy a worker follows among it, and the text Pilot's server appends
@@ -151,4 +158,8 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   line, `note` and `alert` and the notes in `timeline.json` in `CLAUDE.md`, and the chat reading a
   quoted block with its note, and the project's journal: `journal.md` a file of the project's
   folder, the pre-ruling pass's to write in `CLAUDE.md`, `write_notable` by its argument there,
-  and the chat reading it from the tree on a member's ask and taking a quote of it by its path.
+  and the chat reading it from the tree on a member's ask and taking a quote of it by its path,
+  and an unattended project: the create skill's frame under its draft's line, the refusal turn as
+  the server writes it, a notice of the server's in `CLAUDE.md`, the setup asking `## Left open`'s
+  matters as decision items, and the plan skill's finish under its jobs' line, the decision put
+  without it.

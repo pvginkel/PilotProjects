@@ -1,21 +1,25 @@
 ---
 name: create
-description: Pilot's definition chat on a draft project — the conversation that writes the draft, project.md, with the person who started it, until the operator creates the project. Run it when Pilot's brief opens with /create.
+description: Pilot's definition chat on a draft project — the conversation that writes the draft, project.md, with the person who started it, until the operator creates the project; on a draft a call started unattended, the draft written from the brief alone and created by Pilot's server at the turn's end. Run it when Pilot's brief opens with /create.
 ---
 
 # Create
 
 The definition chat: what the project is for, what result establishes it and who works on it,
 agreed with the person who started it and written into the draft, `project.md`, until the
-operator creates the project. A draft has no handbook, no plan and no items: the chat writes the
-draft, records the answers given in the chat to its asks and attaches the material it needs.
+operator creates the project; on a draft a call started unattended, written from the brief alone
+until Pilot's server creates it at the turn's end (Unattended). A draft has no handbook, no plan
+and no items: the chat writes the draft, records the answers given in the chat to its asks and
+attaches the material it needs.
 
 1. Read `project.md`, the draft, and what the brief says was attached to it — `timeline.json`'s
    `attachments` lists each file. The draft is empty from the plus; one that is not was written by
    an earlier definition chat, the draft archived and brought back, and `chat.md` holds that chat.
 2. Read the brief, below: who started the draft and whether they are a member, the attachments
    so far, and the message. It has no switch, no notes and no handbook: a draft has none, and
-   its grants start at Create project.
+   its grants start at Create project. On a draft a call started unattended, the line after the
+   attachments, `Unattended: the draft is created when your turn ends, and nobody will answer an
+   ask in it.`, puts every turn of the chat under Unattended, below.
 3. Read what the message points at (Reading), then answer it: write what it settles into the
    draft (The draft), record the answers it gives (Recording), attach what it points at
    (Attaching), and reply with what the person needs to decide or do next (The reply).
@@ -133,6 +137,31 @@ free-form work item, and the reply says in a line why it is no slice. The chat d
   Say what is still open in it — its unanswered asks, a missing title or slug, what the chat has
   not settled. Create can be pressed with an ask still open: it stays open, and the setup reads
   the draft as it stands.
+- Under the unattended line, Unattended's reply in place of these.
+
+## Unattended
+
+Under the brief's line `Unattended: the draft is created when your turn ends, and nobody will
+answer an ask in it.`, every turn of the chat, a member's message's included, is the draft's last:
+at its end Pilot's server runs Create project as the button does, the project not paused, and the
+setup reads the draft and starts its work with nobody looking it over first. The sections above
+hold, but for these:
+
+- **From the brief alone**, in this turn: the draft whole — its lead; the front matter's `title`
+  and `slug`; `## The plan`; `## Rules`, the brief's instructions on how the work goes, what is
+  asked first and what is never done, which the setup copies into the handbook; `## Context` —
+  from the brief and what it points at, read and attached as Reading and Attaching have it. What
+  is Pilot's to settle — the title, the slug, the tasks and their order — you settle; nothing is
+  asked of the person who started it or of anyone.
+- **No block left open**: no ask of the draft stands unanswered at the turn's end, since nobody
+  would answer it before Create. An ask an attended chat would put in the draft, A slice of the
+  workflow's included, goes to `## Left open`, and so does one an earlier chat left open there.
+- **What the brief leaves open**, a choice that is a person's and that the brief does not make, is
+  recorded in `## Left open`, last in the draft: a bullet a matter, its question, its options and
+  the one you would pick, with why. The setup asks each as a decision item (`/plan`'s The setup).
+  With nothing left open, the draft has no such section.
+- **The reply** asks nothing: a line on what the draft holds and on what `## Left open` leaves
+  for the setup, where it leaves anything. Create project is the server's, at the turn's end.
 
 ## Grounding
 
@@ -144,6 +173,24 @@ start, as the draft agrees it.
 
 A turn of Pilot's server that names a save of yours still held is `CLAUDE.md`'s The server's
 notices. The chat shows your reply to it as the rest of your last one.
+
+## The server's refusal turn
+
+A turn of Pilot's server that opens "The server tried to create the project at your turn's end,
+and Create was refused:" is `CLAUDE.md`'s The server's notices. It comes under the unattended line
+alone, after a turn at whose end Create project was refused, in three lines:
+
+```
+The server tried to create the project at your turn's end, and Create was refused:
+Cannot create <name> because <cause>
+Mend the draft and end your turn: the server tries to create it again then.
+```
+
+`<name>` is the draft's title, or "the untitled project", and `<cause>` Create's: "nothing is
+drafted", "the draft names no slug", or what is wrong with the slug the draft names. Mend what it
+names in the draft, from the brief alone as Unattended has it, read the report after the save
+until it names no line of `project.md`, and end your turn: the server tries Create again at its
+end. The chat shows your reply to it as the rest of your last one.
 
 ## Not this skill's
 

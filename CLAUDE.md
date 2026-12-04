@@ -43,6 +43,10 @@ A turn of Pilot's server that names a save of yours still held — "Your save of
 `<path>:<line>: <message>`. Fix it and end your turn." — is no person's either: fix the file until
 the report after your write names no line of it, and end the turn.
 
+A turn of Pilot's server that opens "The server tried to create the project at your turn's end,
+and Create was refused:" is no person's either: it reaches an unattended draft's definition chat
+alone, and `/create`'s The server's refusal turn reads it.
+
 ## Where things are
 
 - **The project's folder** is `$PILOT_PROJECT`, `/work/Projects/<folder>`: the project's slug, or
@@ -146,7 +150,9 @@ folder. Every other change to the record goes through its tools, never through P
   stopped where it was not, one stopped earlier included, and done as cancelled, with no Resume
   and no undo; one that failed is refused.
 - `finish`: the project finished, on the operator's `Finish` on the finish decision; with
-  `archive`, on their `Finish and archive`, archived with it, and no archive question asked.
+  `archive`, on their `Finish and archive`, archived with it, and no archive question asked. On an
+  unattended project, as its brief says it is, yours once the sweep is clean, no decision put, and
+  archived with it whatever `archive` says (`/plan`'s The finish decision).
 - `ask_writer`: a `question` to the writer of a registered document about one of its blocks,
   `block` its id; the pre-ruling pass's alone, once a block, one round per worker turn.
 - `write_notable`: your lines on the debrief your brief carries, `text`, Markdown, at most

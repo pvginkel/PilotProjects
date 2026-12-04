@@ -17,7 +17,8 @@ finish decision, in the mode the brief names.
    deferred to a wait; `Pilot's brief · an item of yours is done · …`, An item done, then What is
    next; `Pilot's brief · an offer of yours was taken · …`, An offer taken, then What is next;
    `Pilot's brief · a wait fired · …`, A wait's firings —; its switch line, the grants that hold
-   for this session; a pause; the trigger's lines; then the project's state — the job's seq and its
+   for this session; the unattended line where the project is unattended (The finish decision); a
+   pause; the trigger's lines; then the project's state — the job's seq and its
    trigger's item's, the plan's tasks not done, the open items, the open notes whole, your return
    list and the deferrals without a home — and the handbook, whole, which you read here and not
    from the store (In every mode's What is there first). Entered from `/pre-rule` once its pass is
@@ -157,10 +158,11 @@ words that started it and on which the draft's copy and what the definition chat
 and says `plan.json` is empty. It writes the handbook's first version and the plan from the
 draft, and starts the work that can start.
 
-1. Read `project.md` as it stands at Create — its lead, `## The plan`, `## Rules`, `## Context`
-   and its asks, an ask still open included — the opening's words, its file at the path
-   `timeline.json` gives it, and what hangs on the opening. The draft is what the chat agreed,
-   and nothing in the app fixes it; it is read, not rewritten, and the opening stays the request.
+1. Read `project.md` as it stands at Create — its lead, `## The plan`, `## Rules`, `## Context`,
+   `## Left open` where an unattended draft wrote one, and its asks, an ask still open included —
+   the opening's words, its file at the path `timeline.json` gives it, and what hangs on the
+   opening. The draft is what the chat agreed, and nothing in the app fixes it; it is read, not
+   rewritten, and the opening stays the request.
 2. **The handbook's first version**, `handbook.md`: the result the project is for, stated from
    the draft — what will be demonstrated and the evidence that will show it; then the prose of the
    draft's `## Rules` and `## Context`, copied, and never an ask's block: an ask fenced there stays
@@ -182,7 +184,11 @@ draft, and starts the work that can start.
    end; never otherwise.
 5. **An ask the draft left open** stays open there, and nothing answers it past Create: where a
    task needs its answer, ask it anew as an item (`add_item`, a decision or a question, its `step`
-   the task); where none does, the plan goes on without it.
+   the task); where none does, the plan goes on without it. **What `## Left open` records**, each
+   matter an unattended draft's brief left open, is asked whether a task needs it or not: a
+   decision item each, `add_item` with `kind` `decision`, its question, options and recommendation
+   as the draft gives them, its `step` the task that needs its answer, which waits on it, a note on
+   that task saying so; with no `step` where none does.
 6. **Every task that can start, started**, as In every mode's Starting a task has it.
 
 ## An action of Pilot's done
@@ -416,7 +422,8 @@ is:
   (the operator, 2026-11-15: "Unasked", to "The sweep task is plan work, added and started either
   way").
 
-No finish decision is asked while a note or a linked card is unaccounted for.
+No finish decision is asked, and no `finish` called on an unattended project, while a note or a
+linked card is unaccounted for.
 
 ## The finish decision
 
@@ -430,6 +437,17 @@ every open item and stops every session of the project, this one's turn among th
 question after it is the server's. On its `Finish and archive`, the same call with `archive` `true`,
 on that answer alone: the project is archived with the finish, and no archive question follows. On a
 No, its reason read and the plan adjusted.
+
+**On an unattended project**, its brief's line after the switch's `Unattended: Pilot finishes and
+archives this project itself; nobody is asked whether to finish it.`, no finish decision is put: you
+call `finish` yourself, last, with no `archive`, once the sweep is clean and no ask of a person
+stands open. The sweep is clean where each note and card it read was done now or closed with its
+reason, nothing put into a sweep task and no item left. An open ask — an action, a decision, a
+question, a confirmation or a worker's document — is its person's, which `finish` would close
+unanswered. The server archives the project with the finish, by Pilot, and asks nobody. A sweep
+that finds something leaves its items, the sweep task's work or an ask, and the job after the last
+of them, or of the open asks, closes comes here again (What is next, step 8). With no such line in
+the brief, the decision is put as above.
 
 ## The server's follow-up turn
 

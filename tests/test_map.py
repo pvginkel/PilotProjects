@@ -43,7 +43,12 @@ and the notes in timeline.json, and the chat reading a block with its note; and 
 journal, journal.md: a file of the project's folder, the pre-ruling pass's alone to write and
 carried in no worker's brief, `write_notable` by its argument in CLAUDE.md, the chat reading it
 from the tree when a member asks how the runs have gone, apart from how one work item goes, and a
-quote of it by its path, which a draft's chat takes none of."""
+quote of it by its path, which a draft's chat takes none of; and an unattended project: the create
+skill writing the draft from the brief alone under its brief's line, no ask left open, what the
+brief leaves open in `## Left open`, which the plan skill's setup asks as decision items, the
+server's refusal turn as PilotApp's server writes it, a notice of the server's in CLAUDE.md that
+the create skill mends the draft on, and the plan skill calling `finish` itself under its jobs'
+line once the sweep is clean, the finish decision put without it."""
 
 import importlib.util
 import itertools
@@ -486,8 +491,59 @@ CREATE_IS_THE_OPERATORS = (
     "**Create project is the operator's**: never ask for it, and never say the draft is"
     ' "ready".'
 )
-# The draft's sections the create skill writes and the plan skill's setup reads.
-DRAFT_SECTIONS = ("`## The plan`", "`## Rules`", "`## Context`")
+# The draft's sections the create skill writes and the plan skill's setup reads, `## Left open`
+# an unattended draft's alone.
+DRAFT_SECTIONS = ("`## The plan`", "`## Rules`", "`## Context`", "`## Left open`")
+# An unattended draft's definition chat: the line its brief carries after the attachments, as
+# PilotApp's BriefService writes it (`UNATTENDED_DRAFT`); the draft written from the brief alone,
+# no ask left open, what the brief leaves open recorded for the setup, and a reply that asks
+# nothing.
+UNATTENDED_DRAFT_LINE = (
+    "`Unattended: the draft is created when your turn ends, and nobody will answer an ask in it.`"
+)
+UNATTENDED_DRAFT = (
+    "every turn of the chat, a member's message's included, is the draft's last: at its end Pilot's"
+    " server runs Create project as the button does, the project not paused",
+    "**From the brief alone**, in this turn: the draft whole — its lead; the front matter's `title`"
+    " and `slug`; `## The plan`; `## Rules`",
+    "`## Context` — from the brief and what it points at",
+    "nothing is asked of the person who started it or of anyone",
+    "**No block left open**: no ask of the draft stands unanswered at the turn's end",
+    "recorded in `## Left open`, last in the draft: a bullet a matter, its question, its options and"
+    " the one you would pick, with why. The setup asks each as a decision item (`/plan`'s The"
+    " setup).",
+    "**The reply** asks nothing",
+    "Create project is the server's, at the turn's end.",
+)
+UNATTENDED_REPLY_CITED = "Under the unattended line, Unattended's reply in place of these."
+# The server's turn after a Create refused at an unattended draft's turn end, its three lines as
+# PilotApp's BriefService writes them (`create_refused`), a notice of the server's in CLAUDE.md that
+# the create skill reads and mends the draft on.
+REFUSAL_FIRST = (
+    "The server tried to create the project at your turn's end, and Create was refused:"
+)
+REFUSAL_TURN = (
+    f"{REFUSAL_FIRST}\n"
+    "Cannot create <name> because <cause>\n"
+    "Mend the draft and end your turn: the server tries to create it again then.\n"
+)
+REFUSAL_IN_THE_MAP = (
+    f'A turn of Pilot\'s server that opens "{REFUSAL_FIRST}" is no person\'s either: it reaches an'
+    " unattended draft's definition chat alone, and `/create`'s The server's refusal turn reads it."
+)
+REFUSAL_MENDED = (
+    f'A turn of Pilot\'s server that opens "{REFUSAL_FIRST}" is `CLAUDE.md`\'s The server\'s'
+    " notices.",
+    "Mend what it names in the draft, from the brief alone as Unattended has it, read the report"
+    " after the save until it names no line of `project.md`, and end your turn",
+    "The chat shows your reply to it as the rest of your last one.",
+)
+# The setup asks each matter an unattended draft left open as a decision item of its own.
+SETUP_LEFT_OPEN = (
+    "**What `## Left open` records**, each matter an unattended draft's brief left open, is asked"
+    " whether a task needs it or not: a decision item each, `add_item` with `kind` `decision`",
+    "its `step` the task that needs its answer, which waits on it, a note on that task saying so",
+)
 SETUP_KIND = "`Pilot's brief · the setup · …`"
 # The brief of the job after a worker's turn as PilotApp's BriefService writes it: its kind line, a
 # registered document's line in each read state, and a run that registered nothing.
@@ -1204,7 +1260,38 @@ FINISH_DECISION = (
 )
 FINISH_TOOL = (
     "- `finish`: the project finished, on the operator's `Finish` on the finish decision; with"
-    " `archive`, on their `Finish and archive`, archived with it, and no archive question asked."
+    " `archive`, on their `Finish and archive`, archived with it, and no archive question asked. On"
+    " an unattended project, as its brief says it is, yours once the sweep is clean, no decision"
+    " put, and archived with it whatever `archive` says (`/plan`'s The finish decision)."
+)
+# An unattended project's finish: the line every job's brief carries after the switch's, as
+# PilotApp's BriefService writes it (`UNATTENDED_PROJECT`); no decision put, `finish` called once
+# the sweep is clean and no ask of a person stands open, with no `archive`, which the server
+# archives either way; a sweep that finds something leaving items; the decision put without the
+# line.
+UNATTENDED_PROJECT_LINE = (
+    "`Unattended: Pilot finishes and archives this project itself; nobody is asked whether to"
+    " finish it.`"
+)
+UNATTENDED_FINISH = (
+    f"**On an unattended project**, its brief's line after the switch's {UNATTENDED_PROJECT_LINE},"
+    " no finish decision is put: you call `finish` yourself, last, with no `archive`, once the sweep"
+    " is clean and no ask of a person stands open.",
+    "The sweep is clean where each note and card it read was done now or closed with its reason,"
+    " nothing put into a sweep task and no item left.",
+    "which `finish` would close unanswered",
+    "The server archives the project with the finish, by Pilot, and asks nobody.",
+    "A sweep that finds something leaves its items",
+    "comes here again (What is next, step 8)",
+    "With no such line in the brief, the decision is put as above.",
+)
+UNATTENDED_SWEEP = (
+    "No finish decision is asked, and no `finish` called on an unattended project, while a note or"
+    " a linked card is unaccounted for."
+)
+UNATTENDED_IN_THE_BRIEF = (
+    "its switch line, the grants that hold for this session; the unattended line where the project"
+    " is unattended (The finish decision); a pause"
 )
 FINISH_YES_RETIRED = ("On its Yes", "the finish decision's Yes", "Yes to the finish decision")
 # The claimed actions the brief of a worker's turn names, as BriefService writes them, each open or
@@ -2658,6 +2745,39 @@ class CreateSkillTest(unittest.TestCase):
     def test_the_create_skill_leaves_create_project_to_the_operator(self) -> None:
         self.assertIn(CREATE_IS_THE_OPERATORS, self.text)
 
+    def test_an_unattended_draft_is_written_from_the_brief_alone_and_left_open_for_the_setup(
+        self,
+    ) -> None:
+        _, body = front_matter(skill_file("create").read_text())
+        step_2 = re.search(r"^2\. (.+?)(?=\n\S|\n\n|\Z)", body, re.MULTILINE | re.DOTALL)
+        assert step_2 is not None
+        self.assertIn(UNATTENDED_DRAFT_LINE, " ".join(step_2.group(1).split()))
+        _, _, rest = body.partition("\n## Unattended\n")
+        section, _, _ = rest.partition("\n## ")
+        section = " ".join(section.split())
+        self.assertIn(f"Under the brief's line {UNATTENDED_DRAFT_LINE}", section)
+        for form in UNATTENDED_DRAFT:
+            with self.subTest(form):
+                self.assertIn(form, section)
+        _, _, rest = body.partition("\n## The reply\n")
+        reply, _, _ = rest.partition("\n## ")
+        self.assertIn(UNATTENDED_REPLY_CITED, " ".join(reply.split()))
+
+    def test_the_refusal_turn_is_a_notice_of_the_server_s_and_the_draft_is_mended_on_it(
+        self,
+    ) -> None:
+        self.assertIn(REFUSAL_IN_THE_MAP, " ".join(CLAUDE.read_text().split()))
+        text = skill_file("create").read_text()
+        _, _, rest = text.partition("\n## The server's refusal turn\n")
+        section, _, _ = rest.partition("\n## ")
+        self.assertIn(f"```\n{REFUSAL_TURN}```", section)
+        for form in REFUSAL_MENDED:
+            with self.subTest(form):
+                self.assertIn(form, " ".join(section.split()))
+        for name in ("chat", "plan", "pre-rule"):
+            with self.subTest(name):
+                self.assertNotIn(REFUSAL_FIRST, skill_file(name).read_text())
+
 
 class PlanSkillTest(unittest.TestCase):
     def test_the_plan_skill_names_the_setup_by_its_kind_line(self) -> None:
@@ -2817,6 +2937,31 @@ class PlanSkillTest(unittest.TestCase):
             for form in FINISH_YES_RETIRED:
                 with self.subTest(source=source, form=form):
                     self.assertNotIn(form, " ".join(page.split()))
+
+    def test_an_unattended_project_is_finished_by_pilot_after_a_clean_sweep(self) -> None:
+        plan = skill_file("plan").read_text()
+        _, body = front_matter(plan)
+        self.assertIn(UNATTENDED_IN_THE_BRIEF, " ".join(first_step(body).split()))
+        _, _, rest = plan.partition("\n## The finish decision\n")
+        mode, _, _ = rest.partition("\n## ")
+        mode = " ".join(mode.split())
+        for form in UNATTENDED_FINISH:
+            with self.subTest(form):
+                self.assertIn(form, mode)
+        _, _, rest = plan.partition("\n## The sweep\n")
+        sweep, _, _ = rest.partition("\n## ")
+        self.assertIn(UNATTENDED_SWEEP, " ".join(sweep.split()))
+        for name in ("chat", "pre-rule"):
+            with self.subTest(name):
+                self.assertNotIn("you call `finish` yourself", skill_file(name).read_text())
+
+    def test_the_setup_asks_what_an_unattended_draft_left_open_as_decision_items(self) -> None:
+        _, _, rest = skill_file("plan").read_text().partition("\n## The setup\n")
+        setup, _, _ = rest.partition("\n## ")
+        setup = " ".join(setup.split())
+        for form in SETUP_LEFT_OPEN:
+            with self.subTest(form):
+                self.assertIn(form, setup)
 
     def test_a_task_s_title_names_the_task_alone_and_what_it_waits_on_is_a_note(self) -> None:
         rule = (
