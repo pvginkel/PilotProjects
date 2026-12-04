@@ -199,11 +199,13 @@ says what the record made of it. It exits 0 done, or 2 refused with nothing writ
   one with no answer
 - `pilot.py defer <file> <block id> --to <task id|plan> --summary <line> [--content <text>|-] [--note <text>]`:
   defer a block to a task or the plan, with its plan note, written first
-- `pilot.py items list`: the timeline's items, one line each, from timeline.json
+- `pilot.py items list`: the timeline's items, one line each, from timeline.json, an open work
+  item's with its run's state after `open`
 - `pilot.py items show`: the item's line; a work item's run on a line under it, its repo,
   environment id, model, reasoning_effort and controller session, none where timeline.json holds
-  none; its summary, its file's blocks with their answer lines and Pilot's notes under them, Pilot's
-  note on the item and its alert, a wait's firings, a done item's note
+  none, then a worker's run's brief file, the brief itself under it with `--brief`; its summary,
+  its file's blocks with their answer lines and Pilot's notes under them, Pilot's note on the item
+  and its alert, a wait's firings, a done item's note
 - `pilot.py items get`: the item's fields as timeline.json has them, by its number on the
   timeline, its seq
 - `pilot.py plan task add --id <task id> --title <text> [--status pending|in_progress|done] [--before <task id>|--after <task id>]`:
@@ -216,7 +218,8 @@ says what the record made of it. It exits 0 done, or 2 refused with nothing writ
   move a task before or after another
 - `pilot.py plan task list`: the plan's tasks in order, with their open notes' ids
 - `pilot.py plan note add [--task <task id>] --summary <line> [--ref <item id>/<block id>]... <text>|-`:
-  add a note on a task or on the plan; its id is the next n<number>
+  add a note on a task or on the plan; its id is n<number>, one above the higher of plan.json's
+  `highest_note_number` and the open notes' own, never a struck note's
 - `pilot.py plan note strike <note id>`: strike an open note
 - `pilot.py plan note list`: the open notes, each with its refs' blocks as they stand
 - `pilot.py plan set [--ticket <ticket>|--no-ticket] [--repo <owner/Name>|--no-repo]`:

@@ -18,6 +18,7 @@ import contextlib
 import fcntl
 import json
 import os
+import re
 import sys
 import tempfile
 from collections.abc import Callable, Iterator
@@ -42,6 +43,12 @@ OPENING = "opening"
 # (PilotApp's engine/views.py, `_run`): a row of any other kind has none of these keys, and neither
 # has one rendered before PilotApp put them on a work item's row.
 RUN_KEYS = ("repo", "environment", "model", "reasoning_effort", "session")
+# On the same rows, after the run's facts: its Session's state as the record holds it, its Session
+# Kind, `job` for a job of Pilot's and `work` for a worker's run, and the path within the folder of
+# the brief file its run shows, null where it shows none, a job's always (F74.1, F74). A row
+# rendered before PilotApp put them there has none of the three, and is read as it is.
+STATE, SESSION_KIND, BRIEF = "state", "session_kind", "brief"
+WORK = "work"
 # What a person's request is called on each kind of wait (PilotApp's F27.3).
 REQUESTS = {"card_wait": "Check now", "timed_wait": "Skip wait"}
 # The answer of an action Pilot has claimed (F21.6, D062), pilot-dsl's.
@@ -63,8 +70,16 @@ TITLE_RULE = (
     " related to it go into a note on the task"
 )
 
+# The highest number of an `n<k>` note id the plan has ever held, struck notes included, which
+# the engine renders last in plan.json and ignores in a save (F57.5). A plan.json rendered before
+# PilotApp kept it has none, and a write leaves it out of such a file: a server of before then
+# holds a save that carries it.
+MARK = "highest_note_number"
+# A note id that carries a number, as the engine reads one (PilotApp's engine/plan.py).
+_NUMBERED = re.compile(r"n([0-9]+)")
+
 # plan.json's keys in the record's order (PilotApp's docs/projection.md).
-_PLAN_KEYS = ("ticket", "repo", "tasks", "notes")
+_PLAN_KEYS = ("ticket", "repo", "tasks", "notes", MARK)
 _TASK_KEYS = ("id", "title", "status", "notes")
 _NOTE_KEYS = ("id", "summary", "content", "refs", "created")
 
@@ -351,6 +366,8 @@ def _item_line(item: dict[str, Any]) -> str:
     done = item["done"]
     if done is None:
         parts.append("open")
+        if STATE in item:
+            parts.append(item[STATE])
     else:
         by = "" if done["by"] is None else f" by {done['by']}"
         parts.append(f"done {done['at']} ({done['cause']}{by})")
@@ -389,6 +406,10 @@ def _items_list(project: Project, args: argparse.Namespace) -> int:
                 f"--kind: `{args.kind}` is no item kind; {REFERENCE} has {', '.join(codes)}"
             )
         items = [item for item in items if item["kind"] == args.kind]
+        if args.kind == WORK:
+            # A job of Pilot's is an item of kind `work` too. A row that names no kind, rendered
+            # before PilotApp named it, is kept.
+            items = [item for item in items if item.get(SESSION_KIND, WORK) == WORK]
     if args.open:
         items = [item for item in items if item["done"] is None]
     for item in items:
@@ -400,14 +421,30 @@ def _items_list(project: Project, args: argparse.Namespace) -> int:
 
 def _items_show(project: Project, args: argparse.Namespace) -> int:
     items = _timeline(project)["items"]
-    return _show(project, _item(project, items, args.item, "<id|path|seq>"))
+    item = _item(project, items, args.item, "<id|path|seq>")
+    if args.brief and item.get(BRIEF) is None:
+        raise Refused(
+            f"--brief: item {item['seq']} names no brief file in {TIMELINE};"
+            " a worker's run does, a job of Pilot's and any other item none"
+        )
+    return _show(project, item, args.brief)
 
 
-def _show(project: Project, item: dict[str, Any]) -> int:
+def _show(project: Project, item: dict[str, Any], brief: bool) -> int:
     print(_item_line(item))
     run = _run_line(item)
     if run is not None:
         print(run)
+    if item.get(BRIEF) is not None:
+        print(f"brief: {item[BRIEF]}")
+        if brief:
+            try:
+                text = (project.folder / item[BRIEF]).read_text(errors="replace")
+            except FileNotFoundError:
+                print(f"its brief {item[BRIEF]} is not on disk")
+            else:
+                for line in text.splitlines():
+                    print(f"    {line}")
     if item["summary"] is not None:
         print(f"summary: {item['summary']}")
     if _is_wait(item):
@@ -478,7 +515,7 @@ def _read_plan(project: Project) -> dict[str, Any]:
             raise Refused(f"{PLAN}: {what} has the key `{stray[0]}`, which the record's has not")
         read = {key: value.get(key) for key in keys}
         for key, held in read.items():
-            if key not in ("tasks", "notes", "refs") and not isinstance(held, str | None):
+            if key not in ("tasks", "notes", "refs", MARK) and not isinstance(held, str | None):
                 raise Refused(f"{PLAN}: `{key}` of {what} is not a string")
         return read
 
@@ -504,6 +541,10 @@ def _read_plan(project: Project) -> dict[str, Any]:
         return read
 
     plan = shaped(data, _PLAN_KEYS, "the plan")
+    if MARK not in data:
+        del plan[MARK]
+    elif not isinstance(plan[MARK], int) or isinstance(plan[MARK], bool):
+        raise Refused(f"{PLAN}: `{MARK}` of the plan is not a whole number")
     tasks = []
     for task in listed(plan["tasks"], "`tasks`"):
         task = shaped(task, _TASK_KEYS, "a task")
@@ -681,14 +722,16 @@ def _new_note(
     refs: list[str],
     created: datetime,
 ) -> str:
-    """A note appended to `owner`, a task's notes or the plan's, its id the
-    next `n<number>` among the plan's open notes; its id."""
-    numbers = [
-        int(note["id"][1:])
-        for _, note in _all_notes(plan)
-        if isinstance(note["id"], str) and note["id"][:1] == "n" and note["id"][1:].isdigit()
-    ]
-    note_id = f"n{max(numbers, default=0) + 1}"
+    """A note appended to `owner`, a task's notes or the plan's; its id.
+    The id is `n<k>`, `k` one above the higher of the plan's mark and its
+    open notes' own numbers, so that a struck note's id is never issued
+    again; an id of any other form counts for nothing. Where the plan has
+    the mark, it is moved to `k`."""
+    numbers = [_note_number(note["id"]) for _, note in _all_notes(plan)]
+    number = max([plan.get(MARK, 0), *(k for k in numbers if k is not None)]) + 1
+    note_id = f"n{number}"
+    if MARK in plan:
+        plan[MARK] = number
     owner.append(
         {
             "id": note_id,
@@ -699,6 +742,13 @@ def _new_note(
         }
     )
     return note_id
+
+
+def _note_number(note_id: str | None) -> int | None:
+    """The number an `n<k>` id carries, its digits read in decimal; none for
+    an id of any other form."""
+    numbered = None if note_id is None else _NUMBERED.fullmatch(note_id)
+    return None if numbered is None else int(numbered[1])
 
 
 def _note_strike(project: Project, args: argparse.Namespace) -> int:
@@ -1131,25 +1181,39 @@ def build_parser() -> argparse.ArgumentParser:
         dest="items_verb", required=True, metavar="<verb>"
     )
     listing = verb(
-        items, "list", _items_list, f"the timeline's items, one line each, from {TIMELINE}"
+        items,
+        "list",
+        _items_list,
+        f"the timeline's items, one line each, from {TIMELINE}, an open work item's with its"
+        " run's state after `open`",
     )
     listing.add_argument("--open", action="store_true", help="only the items not done")
     listing.add_argument(
-        "--kind", metavar="<code>", help=f"only the items of this kind, a code of {REFERENCE}"
+        "--kind",
+        metavar="<code>",
+        help=f"only the items of this kind, a code of {REFERENCE}; `{WORK}`, the workers' runs"
+        " alone, none of Pilot's jobs",
     )
     show = verb(
         items,
         "show",
         _items_show,
         "the item's line; a work item's run on a line under it, its repo, environment id, model,"
-        " reasoning_effort and controller session, none where timeline.json holds none; its"
-        " summary, its file's blocks with their answer lines and Pilot's notes under them, Pilot's"
-        " note on the item and its alert, a wait's firings, a done item's note",
+        " reasoning_effort and controller session, none where timeline.json holds none, then a"
+        " worker's run's brief file, the brief itself under it with `--brief`; its summary, its"
+        " file's blocks with their answer lines and Pilot's notes under them, Pilot's note on the"
+        " item and its alert, a wait's firings, a done item's note",
     )
     show.add_argument(
         "item",
         metavar="<id|path|seq>",
         help="the item's id, its document's path or its seq, as `items list` prints them",
+    )
+    show.add_argument(
+        "--brief",
+        action="store_true",
+        help="the brief under its file's line, as the worker's run was given it; a later run's"
+        " is its conversation's first run's",
     )
     get = verb(
         items,
@@ -1208,7 +1272,11 @@ def build_parser() -> argparse.ArgumentParser:
         dest="note_verb", required=True, metavar="<verb>"
     )
     note_add = verb(
-        note, "add", _note_add, "add a note on a task or on the plan; its id is the next n<number>"
+        note,
+        "add",
+        _note_add,
+        f"add a note on a task or on the plan; its id is n<number>, one above the higher of {PLAN}'s"
+        f" `{MARK}` and the open notes' own, never a struck note's",
     )
     note_add.add_argument(
         "--task", metavar="<task id>", help="the task the note is on; the plan's own when not given"

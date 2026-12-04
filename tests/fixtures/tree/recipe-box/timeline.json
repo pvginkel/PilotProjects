@@ -98,7 +98,10 @@
       "environment": "dana-recipebox-4c7e21",
       "model": "opus",
       "reasoning_effort": "xhigh",
-      "session": "claude-1"
+      "session": "claude-1",
+      "state": "running",
+      "session_kind": "work",
+      "brief": "briefs/5-write-the-importer.md"
     },
     {
       "id": "3b9e6a14-8f2c-4d7b-a1e5-0c4f9b2d8e75",
@@ -206,6 +209,28 @@
       "attachments": [],
       "due_at": "2026-10-29T09:00:00Z",
       "firings": []
+    },
+    {
+      "id": "d4f8b2a6-3e9c-4b71-8a05-6c1e7f3d9b20",
+      "seq": 10,
+      "kind": "work",
+      "title": "Deciding what is next",
+      "path": null,
+      "step": null,
+      "urgent": false,
+      "for": null,
+      "summary": null,
+      "created_at": "2026-10-17T08:00:00Z",
+      "done": null,
+      "attachments": [],
+      "repo": null,
+      "environment": "dana-store-9a0b3e",
+      "model": "opus",
+      "reasoning_effort": "high",
+      "session": "claude-2",
+      "state": "running",
+      "session_kind": "job",
+      "brief": null
     }
   ],
   "attachments": []

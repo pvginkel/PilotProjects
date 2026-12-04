@@ -33,6 +33,7 @@ NOTES = "3b9e6a14-8f2c-4d7b-a1e5-0c4f9b2d8e75"
 CARD_WAIT = "5d2a8f61-9c3e-4b17-a4d8-1e6f0b3c9a52"
 LOOKED = "a7c3e9f2-4b18-4d6a-9e05-3f8b1d2c7a96"
 BACKSTOP = "f3b6d0a8-7e21-4c5f-b9a4-6d2c8e0f1b37"
+NEXT = "d4f8b2a6-3e9c-4b71-8a05-6c1e7f3d9b20"
 
 LINES = {
     1: "1 · opening · Recipe box · done 2026-10-10T08:05:00Z (turn_ended)"
@@ -42,7 +43,7 @@ LINES = {
     3: f"3 · question · Old recipes · open · step t2 · items/3-old-recipes.md · {OLD}",
     4: "4 · action · Put the backup key in the vault · open · for dana · urgent"
     f" · items/4-put-the-backup-key-in-the-vault.md · {KEY}",
-    5: f"5 · work · Write the importer · open · step t2 · no document · {IMPORTER}",
+    5: f"5 · work · Write the importer · open · running · step t2 · no document · {IMPORTER}",
     6: f"6 · document · Import notes · open · inbox/6-import-notes.md · {NOTES}",
     7: "7 · card_wait · The importer's card is done · open · step t2 · on RB-14 for Done, Won't fix"
     f" · 2 firings, 1 pending · no document · {CARD_WAIT}",
@@ -51,12 +52,25 @@ LINES = {
     f" · note: Read RB-14 at 09:04: In Review; the importer goes on · no document · {LOOKED}",
     9: "9 · timed_wait · Backstop for the importer's card · open · step t2"
     f" · due 2026-10-29T09:00:00Z · no firings · no document · {BACKSTOP}",
+    10: f"10 · work · Deciding what is next · open · running · no document · {NEXT}",
 }
 # The fixture's work item's run, as `items show` prints it under the item's line.
 RUN_LINE = (
     "run · repo dana/RecipeBox · environment dana-recipebox-4c7e21 · model opus"
     " · reasoning_effort xhigh · session claude-1"
 )
+# The fixture's worker's run's brief, its file's line, then its text as `items show --brief` prints
+# it under that line.
+BRIEF_PATH = "briefs/5-write-the-importer.md"
+BRIEF_LINE = f"brief: {BRIEF_PATH}"
+BRIEF_TEXT = (
+    "    Write the importer for the old recipe files.\n"
+    "    \n"
+    "    Read every file under `old/` and keep the newer of two copies of a recipe. Store each one\n"
+    "    as Markdown, as item 2 decided; the years that come over are still open (item 3, Q1).\n"
+)
+# The keys PilotApp put on a work item's row after its run's: a row rendered before has none.
+LATER_RUN_KEYS = ("state", "session_kind", "brief")
 
 
 def canonical(plan: dict) -> str:
@@ -218,7 +232,7 @@ class TestTheFrame(PilotCase):
                     " [--content <text>|-] [--note <text>]"
                 ),
                 "pilot.py items list [--open] [--kind <code>]",
-                "pilot.py items show <id|path|seq>",
+                "pilot.py items show <id|path|seq> [--brief]",
                 "pilot.py items get <seq>",
                 (
                     "pilot.py plan task add --id <task id> --title <text>"
@@ -335,8 +349,10 @@ class TestItems(PilotCase):
 
     def test_list_open_and_kind(self) -> None:
         for args, seqs in (
-            (("--open",), [3, 4, 5, 6, 7, 9]),
+            (("--open",), [3, 4, 5, 6, 7, 9, 10]),
             (("--kind", "decision"), [2]),
+            (("--kind", "work"), [5]),
+            (("--kind", "work", "--open"), [5]),
             (("--kind", "card_wait"), [7]),
             (("--kind", "timed_wait", "--open"), [9]),
             (("--kind", "decision", "--open"), []),
@@ -414,7 +430,111 @@ class TestItems(PilotCase):
         completed = self.pilot("items", "show", IMPORTER)
 
         self.assertEqual(completed.returncode, 0, completed.stderr)
-        self.assertEqual(completed.stdout, f"{LINES[5]}\n{RUN_LINE}\n")
+        self.assertEqual(completed.stdout, f"{LINES[5]}\n{RUN_LINE}\n{BRIEF_LINE}\n")
+
+    def test_show_brief_prints_the_brief_under_its_file_s_line(self) -> None:
+        for named in (IMPORTER, "5"):
+            with self.subTest(named=named):
+                completed = self.pilot("items", "show", named, "--brief")
+
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                self.assertEqual(
+                    completed.stdout, f"{LINES[5]}\n{RUN_LINE}\n{BRIEF_LINE}\n{BRIEF_TEXT}"
+                )
+
+    def test_a_later_run_shows_the_brief_its_conversation_s_first_run_was_given(self) -> None:
+        """A continuation's row names its conversation's first run's file,
+        which `show` reads as it reads a run's own."""
+        self.put_row(
+            NEXT,
+            {"title": "Write the importer", "session_kind": "work", "brief": BRIEF_PATH},
+        )
+
+        completed = self.pilot("items", "show", NEXT, "--brief")
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(
+            completed.stdout.splitlines(keepends=True)[2:],
+            [f"{BRIEF_LINE}\n", *BRIEF_TEXT.splitlines(keepends=True)],
+        )
+
+    def test_show_brief_names_a_brief_file_that_is_not_on_disk(self) -> None:
+        (self.folder / BRIEF_PATH).unlink()
+
+        completed = self.pilot("items", "show", IMPORTER, "--brief")
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(
+            completed.stdout,
+            f"{LINES[5]}\n{RUN_LINE}\n{BRIEF_LINE}\nits brief {BRIEF_PATH} is not on disk\n",
+        )
+
+    def test_show_brief_is_refused_an_item_whose_row_names_no_brief_file(self) -> None:
+        """A job of Pilot's, an item that is no work item, and a worker's run
+        rendered before PilotApp named its brief."""
+        timeline_path = self.folder / "timeline.json"
+        timeline = json.loads(timeline_path.read_text())
+        del next(item for item in timeline["items"] if item["id"] == IMPORTER)["brief"]
+        timeline_path.write_text(json.dumps(timeline, indent=2) + "\n")
+        for named, seq in ((NEXT, 10), (OLD, 3), (IMPORTER, 5)):
+            with self.subTest(named=named):
+                self.assert_refused(
+                    "items",
+                    "show",
+                    named,
+                    "--brief",
+                    says=(f"--brief: item {seq} names no brief file in timeline.json",),
+                )
+
+    def test_an_open_work_item_s_line_carries_its_state_after_open(self) -> None:
+        """Each state the record holds, printed as it is; a job's line has
+        it too, and a done work item's line none."""
+        for state in ("held", "starting", "running", "idle", "stopped", "ended", "failed"):
+            with self.subTest(state=state):
+                self.put_row(IMPORTER, {"state": state})
+
+                for verb in (("list", "--kind", "work"), ("show", IMPORTER)):
+                    completed = self.pilot("items", *verb)
+                    self.assertEqual(completed.returncode, 0, completed.stderr)
+                    self.assertEqual(
+                        completed.stdout.splitlines()[0],
+                        f"5 · work · Write the importer · open · {state} · step t2 · no document"
+                        f" · {IMPORTER}",
+                    )
+        self.assertIn(f"{LINES[10]}\n", self.pilot("items", "list", "--open").stdout)
+
+        done = {"at": "2026-10-17T11:00:00Z", "cause": "cancelled", "by": "dana"}
+        self.put_row(IMPORTER, {"state": "stopped", "done": done})
+        completed = self.pilot("items", "list", "--kind", "work")
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(
+            completed.stdout,
+            "5 · work · Write the importer · done 2026-10-17T11:00:00Z (cancelled by dana)"
+            f" · step t2 · no document · {IMPORTER}\n",
+        )
+
+    def test_a_tree_rendered_before_the_state_the_kind_and_the_brief_reads_as_before(
+        self,
+    ) -> None:
+        """Rows with none of the three: no state on a line, `--kind work`
+        keeping every work item since none names its kind, and no brief line."""
+        timeline_path = self.folder / "timeline.json"
+        timeline = json.loads(timeline_path.read_text())
+        for item in timeline["items"]:
+            for key in LATER_RUN_KEYS:
+                item.pop(key, None)
+        timeline_path.write_text(json.dumps(timeline, indent=2) + "\n")
+        importer = LINES[5].replace(" · running", "")
+        job = LINES[10].replace(" · running", "")
+
+        completed = self.pilot("items", "list", "--open", "--kind", "work")
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(completed.stdout, f"{importer}\n{job}\n")
+        completed = self.pilot("items", "show", IMPORTER)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(completed.stdout, f"{importer}\n{RUN_LINE}\n")
 
     def test_show_names_each_fact_of_a_run_the_record_holds_none_of(self) -> None:
         """A job, which has no repository, before its controller session is
@@ -423,14 +543,22 @@ class TestItems(PilotCase):
         line, none where the row has null."""
         for facts, printed in (
             (
-                {"repo": None, "environment": "dana-store-9a0b3e", "session": None},
+                {
+                    "repo": None,
+                    "environment": "dana-store-9a0b3e",
+                    "session": None,
+                    "session_kind": "job",
+                    "brief": None,
+                },
                 (
                     "run · repo none · environment dana-store-9a0b3e · model opus"
                     " · reasoning_effort xhigh · session none"
                 ),
             ),
             (
-                dict.fromkeys(("repo", "environment", "model", "reasoning_effort", "session")),
+                dict.fromkeys(
+                    ("repo", "environment", "model", "reasoning_effort", "session", "brief")
+                ),
                 (
                     "run · repo none · environment none · model none · reasoning_effort none"
                     " · session none"
@@ -451,14 +579,14 @@ class TestItems(PilotCase):
         timeline_path = self.folder / "timeline.json"
         timeline = json.loads(timeline_path.read_text())
         item = next(item for item in timeline["items"] if item["id"] == IMPORTER)
-        for key in ("repo", "environment", "model", "reasoning_effort", "session"):
+        for key in ("repo", "environment", "model", "reasoning_effort", "session", *LATER_RUN_KEYS):
             del item[key]
         timeline_path.write_text(json.dumps(timeline, indent=2) + "\n")
 
         completed = self.pilot("items", "show", IMPORTER)
 
         self.assertEqual(completed.returncode, 0, completed.stderr)
-        self.assertEqual(completed.stdout, f"{LINES[5]}\n")
+        self.assertEqual(completed.stdout, LINES[5].replace(" · running", "") + "\n")
 
     def put_row(self, item_id: str, fields: dict) -> None:
         """The item's row in timeline.json with these fields set."""
@@ -550,6 +678,7 @@ class TestItems(PilotCase):
             " · step t2 · note: Replaced by the card view. The importer is t3's now."
             f" · no document · {IMPORTER}\n"
             f"{RUN_LINE}\n"
+            f"{BRIEF_LINE}\n"
             "note:\n"
             "    Replaced by the card view.\n"
             "    The importer is t3's now.\n",
@@ -749,7 +878,7 @@ class TestItems(PilotCase):
                 self.assertTrue(by_seq.stdout.startswith(f"{item['seq']} · "))
 
     def test_show_refuses_a_seq_no_item_has(self) -> None:
-        for seq in ("0", "10"):
+        for seq in ("0", "11"):
             with self.subTest(seq=seq):
                 self.assert_refused(
                     "items",
@@ -800,7 +929,7 @@ class TestItems(PilotCase):
         self.assertNotIn("\\u", completed.stdout)
 
     def test_get_refuses_a_seq_no_item_has(self) -> None:
-        for seq in ("0", "10"):
+        for seq in ("0", "11"):
             with self.subTest(seq=seq):
                 self.assert_refused(
                     "items",
@@ -983,6 +1112,7 @@ class TestPlanTask(PilotCase):
 
     def test_a_writer_leaves_a_plan_canonical_in_the_record_s_order(self) -> None:
         shuffled = {
+            "highest_note_number": 2,
             "notes": self.fixture_plan["notes"],
             "tasks": [
                 {"status": "done", "title": "Pick a storage format", "id": "t1"},
@@ -1009,6 +1139,13 @@ class TestPlanTask(PilotCase):
             (canonical({**self.fixture_plan, "owner": "dana"}), "the plan has the key `owner`"),
             (canonical({**self.fixture_plan, "tasks": {}}), "plan.json: `tasks` is not a list"),
             (canonical({**self.fixture_plan, "repo": 5}), "`repo` of the plan is not a string"),
+            *(
+                (
+                    canonical({**self.fixture_plan, "highest_note_number": mark}),
+                    "plan.json: `highest_note_number` of the plan is not a whole number",
+                )
+                for mark in ("7", None, True, 2.0)
+            ),
             (canonical(titled), "plan.json: `title` of a task is not a string"),
             (canonical(referred), "plan.json: `refs` of note `n2` holds 5, not a block id"),
         ):
@@ -1092,6 +1229,69 @@ class TestPlanNote(PilotCase):
         ):
             with self.subTest(args=args):
                 self.assert_refused("plan", "note", "add", *args, says=(says,))
+
+    def test_add_numbers_from_the_plan_s_mark_so_a_struck_note_s_id_is_never_issued_again(
+        self,
+    ) -> None:
+        """n3 to n7 were struck: the next note is n8, the mark moves with it,
+        and the note struck after it leaves the mark where it is."""
+        self.put_plan({**self.fixture_plan, "highest_note_number": 7})
+
+        completed = self.pilot("plan", "note", "add", "--summary", "Units", "Grams.")
+
+        self.assert_written(completed)
+        self.assertTrue(completed.stdout.startswith("note n8 added on the plan\n"))
+        self.assertEqual([note["id"] for note in self.plan()["notes"]], ["n2", "n8"])
+        self.assertEqual(self.plan()["highest_note_number"], 8)
+        self.assertEqual(list(self.plan())[-1], "highest_note_number")
+
+        self.assert_written(self.pilot("plan", "note", "strike", "n8"))
+        self.assertEqual(self.plan()["highest_note_number"], 8)
+        completed = self.pilot("plan", "note", "add", "--task", "t3", "--summary", "Units", "Cups.")
+
+        self.assert_written(completed)
+        self.assertTrue(completed.stdout.startswith("note n9 added on task t3\n"))
+        self.assertEqual(self.plan()["highest_note_number"], 9)
+
+    def test_add_takes_an_open_note_s_number_over_the_mark_and_no_id_of_another_form(
+        self,
+    ) -> None:
+        """An open note the mark has not counted yet, `n07` read as 7, and ids
+        that carry no `n<k>`, which count for nothing."""
+        for ids, mark, issued in (
+            (["n07"], 2, "n8"),
+            (["n12", "n3"], 4, "n13"),
+            (["note-40", "n4a", "N9", "n²", "n"], 2, "n3"),
+        ):
+            with self.subTest(ids=ids):
+                plan = json.loads(canonical(self.fixture_plan))
+                plan["highest_note_number"] = mark
+                plan["notes"] = [{**plan["notes"][0], "id": note_id} for note_id in ids]
+                self.put_plan(plan)
+
+                completed = self.pilot("plan", "note", "add", "--summary", "Units", "Grams.")
+
+                self.assert_written(completed)
+                self.assertTrue(completed.stdout.startswith(f"note {issued} added on the plan\n"))
+                self.assertEqual(self.plan()["highest_note_number"], int(issued[1:]))
+
+    def test_a_plan_without_the_mark_is_read_and_written_without_it(self) -> None:
+        """A plan.json the server rendered before it kept the mark: its open
+        notes number the next, and no write adds the key."""
+        plan = json.loads(canonical(self.fixture_plan))
+        del plan["highest_note_number"]
+        self.put_plan(plan)
+
+        completed = self.pilot("plan", "note", "add", "--summary", "Units", "Grams.")
+
+        self.assert_written(completed)
+        self.assertTrue(completed.stdout.startswith("note n3 added on the plan\n"))
+        self.assertNotIn("highest_note_number", self.plan())
+        self.assert_written(self.pilot("plan", "task", "set", "t3", "--status", "in_progress"))
+        self.assertEqual(list(self.plan()), ["ticket", "repo", "tasks", "notes"])
+        listed = self.pilot("plan", "note", "list")
+        self.assertEqual(listed.returncode, 0, listed.stderr)
+        self.assertIn("n3 · plan · Units\n", listed.stdout)
 
     def test_strike_takes_the_note_out_of_the_plan(self) -> None:
         for note_id, owner in (("n1", ("tasks", 1)), ("n2", ("notes",))):
@@ -1570,7 +1770,18 @@ class TestDefer(BlockCase):
                 "created": at.strftime("%Y-%m-%dT%H:%M:%SZ"),
             }
         )
+        expected["highest_note_number"] = 3
         self.assertEqual(self.plan(), expected)
+
+    def test_defer_numbers_its_note_from_the_plan_s_mark(self) -> None:
+        self.put_plan({**self.fixture_plan, "highest_note_number": 7})
+
+        completed = self.pilot("defer", OLD_PATH, "Q2", "--to", "t3", "--summary", "Photos")
+
+        self.assert_block_written(completed, "plan.json", OLD_PATH)
+        self.assertTrue(completed.stdout.startswith(f"note n8 added on task t3, refs {OLD}/Q2\n"))
+        self.assertEqual(self.plan()["highest_note_number"], 8)
+        self.assertEqual(self.block(OLD_PATH, "Q2").to, "t3")
 
     def test_defer_to_the_plan_puts_the_note_on_the_plan_its_content_from_stdin(self) -> None:
         completed = self.pilot(
