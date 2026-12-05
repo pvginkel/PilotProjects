@@ -76,8 +76,9 @@ its database. The app is `pvginkel/PilotApp`.
   ask of a person stands open.
 - `rules/`: the rules the skills apply, each file the one home of its own — `grants.md` (what goes
   ahead and what asks the operator first, an operator action Pilot can run itself, the
-  topic-branch push and the deploy a worker follows among it, and the text Pilot's server appends
-  to a work item's brief by the switch, which it reads from the file by its section's shape),
+  topic-branch push, the attachment hand-over through the shared home until P-475 lands, and the
+  deploy a worker follows among it, and the text Pilot's server appends to a work item's brief by
+  the switch, which it reads from the file by its section's shape),
   `routing.md` (where an open block goes: the claim, of a worker's document or of an item of Pilot's
   own, how long a run holds a block, a resume that waits on work, a due promotion or work already
   going, due diligence, deferral, a wait and a close-out's promotion among it), `work-items.md` (a

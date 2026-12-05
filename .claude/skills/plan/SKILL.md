@@ -78,6 +78,13 @@ line by hand — is `/dev:document-format`'s, loaded before you write one; `plan
   with it, never left stopped beside it: the other's `add_item` with `replaces` and `reason`, as
   `rules/work-items.md`'s A work item closed for good has it, one failed or its turn ended waiting
   on its documents included.
+- **Material a task needs in its environment**, an attachment of the project's or a file of
+  another environment that no tool carries there, goes, until P-475's attachment design lands,
+  through the home every environment shares: copied to the task's folder,
+  `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task of its topic branch, before
+  its work item starts, and named in its brief. It is never pushed to a repository on your say: a
+  push of it to a public repository is irreversible, the kept column's, a confirmation item as What
+  is next's A confirmation has it (`rules/grants.md`; the operator, 2026-12-05, P-539).
 - **Starting a task**: every task whose inputs are done and that waits on nothing the plan says it
   waits on gets its work item, in an environment of its own, all at once — the gate throttles them,
   and a held start is a line, never a reason to start less — and is set going as its work item

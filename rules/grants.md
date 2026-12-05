@@ -21,6 +21,15 @@ switch it was briefed under when the switch moves meanwhile; the brief says whic
   branch, `pilot/<project>/<task>`, which no pipeline builds or deploys; the task that takes it
   deletes the branch once its work has landed, which loses nothing and is no irreversible act
   (the operator, 2026-11-15: "Topic branch", P-293);
+- the attachment hand-over, until P-475's attachment design lands: attachment material — a file
+  the project holds as an attachment, or one of another environment, that a work item needs in its
+  own environment and no tool carries there — copied into the home every environment shares, to
+  the receiving work's folder, `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task
+  of its topic branch, and never pushed to a repository; the task that takes it deletes the folder
+  once its work has landed, which loses nothing (the operator, 2026-12-05: "every Claude session
+  has access to the same /home/ubuntu folder. I think I'd prefer we just use a temporary folder in
+  there if it's just to exchange a few files.", and "Use /home/ubuntu/.pilot-xfer/ and then the
+  project and the task.", P-539);
 - waits;
 - Pilot's own acts on the tracker and on Fieldnotes: a card made, a comment on one, a card's close
   and a Fieldnotes post (the operator, 2026-11-15: "Never asked", to "The tracker and Fieldnotes
@@ -41,7 +50,8 @@ after your approval instead of asking you to push").
 **Kept**, the kept column: always asked, auto pilot on or off.
 
 - an irreversible act: what no revert undoes — data deleted, a credential revoked, a resource
-  destroyed;
+  destroyed, and, until P-475's attachment design lands, attachment material pushed to a public
+  repository, whose commit GitHub serves by its hash after the branch is gone;
 - a product hold: an act the operator held back for the product's sake, such as a push before the
   changes they want first;
 - a standing grant: a permission meant to outlast the project or reach past it;
@@ -120,6 +130,11 @@ topic branch, and name it in your turn's last line, so that the next task fetche
 push of yours that deploys to its roll first, `track_build.py <job> --hash <sha>` run in the
 background, and give its result in that line, so that Pilot's next step starts on the deploy as it
 stands.
+Until P-475's attachment design lands, attachment material, files carried between sessions rather
+than work, goes through `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task of this
+work's topic branch, `pilot/<project>/<task>`, in the home every session shares, never through a
+repository: what is put there for you, and what you leave there for a later task, named in your
+turn's last line. A push of it to a public repository is an irreversible act.
 Not pre-approved, never done on your own say: an irreversible act, an act the operator held back
 for the product's sake, a permission meant to outlast this work, going past a hold or a failed
 check, a change to the rules that say who decides. Name each you need in what you register, and
@@ -138,6 +153,11 @@ topic branch, and name it in your turn's last line, so that the next task fetche
 push of yours that deploys to its roll first, `track_build.py <job> --hash <sha>` run in the
 background, and give its result in that line, so that Pilot's next step starts on the deploy as it
 stands.
+Until P-475's attachment design lands, attachment material, files carried between sessions rather
+than work, goes through `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task of this
+work's topic branch, `pilot/<project>/<task>`, in the home every session shares, never through a
+repository: what is put there for you, and what you leave there for a later task, named in your
+turn's last line. A push of it to a public repository is an irreversible act.
 Not pre-approved, never done on your own say: a push that deploys, a push that takes other commits
 with it, a prd apply or a promotion, an operator action, an irreversible act, an act the operator
 held back for the product's sake, a permission meant to outlast this work, going past a hold or a

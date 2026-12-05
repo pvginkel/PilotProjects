@@ -185,6 +185,14 @@ for `handbook.md` or a `pilot.py` write (CLAUDE.md's Writing).
   `path` the call answers.
 - **Material the person points at** — a file or a folder in an environment of the fleet — is
   copied in with `attach_file`, `to` the item it hangs on, as `CLAUDE.md`'s line has it.
+- **Material a work item needs in its own environment**, an attachment of the project's or a file
+  of another environment that no tool carries there, goes, until P-475's attachment design lands,
+  through the home every environment shares: copied to that work's folder,
+  `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task of its topic branch, by you or
+  by a session in the environment that holds it, and named in the work's brief. It is never pushed
+  to a repository on your say, whoever asks for it: a push of it to a public repository is
+  irreversible, since GitHub serves the commit by its hash once the branch is gone, the kept
+  column's, asked as An act the grants hold has it (the operator, 2026-12-05, P-539).
 - **An act the grants hold** — the granted column with auto pilot off, or the kept column — is asked
   as a confirmation item, or as a decision for a change to the rules, as `rules/grants.md`'s The
   confirmation reasons has it; never as a question in the chat.
