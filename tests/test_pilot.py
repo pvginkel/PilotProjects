@@ -1144,7 +1144,7 @@ class TestPlanTask(PilotCase):
                     canonical({**self.fixture_plan, "highest_note_number": mark}),
                     "plan.json: `highest_note_number` of the plan is not a whole number",
                 )
-                for mark in ("7", None, True, 2.0)
+                for mark in ("7", None, True, 2.0, -5)
             ),
             (canonical(titled), "plan.json: `title` of a task is not a string"),
             (canonical(referred), "plan.json: `refs` of note `n2` holds 5, not a block id"),

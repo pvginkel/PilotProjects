@@ -543,7 +543,11 @@ def _read_plan(project: Project) -> dict[str, Any]:
     plan = shaped(data, _PLAN_KEYS, "the plan")
     if MARK not in data:
         del plan[MARK]
-    elif not isinstance(plan[MARK], int) or isinstance(plan[MARK], bool):
+    elif (
+        not isinstance(plan[MARK], int)
+        or isinstance(plan[MARK], bool)
+        or plan[MARK] < 0
+    ):
         raise Refused(f"{PLAN}: `{MARK}` of the plan is not a whole number")
     tasks = []
     for task in listed(plan["tasks"], "`tasks`"):
