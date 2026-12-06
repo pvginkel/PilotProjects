@@ -43,6 +43,12 @@ OPENING = "opening"
 # (PilotApp's engine/views.py, `_run`): a row of any other kind has none of these keys, and neither
 # has one rendered before PilotApp put them on a work item's row.
 RUN_KEYS = ("repo", "environment", "model", "reasoning_effort", "session")
+# On the same rows, beside the repo and the environment: the run's working directory, null where
+# Pilot holds none (P-543). A row rendered before PilotApp put `cwd` there has none, and its run's
+# line names no cwd, as a row without the later keys below is read as it is.
+CWD = "cwd"
+# The run's facts in the order its line names them, the cwd after the environment.
+RUN_FACTS = ("repo", "environment", CWD, "model", "reasoning_effort", "session")
 # On the same rows, after the run's facts: its Session's state as the record holds it, its Session
 # Kind, `job` for a job of Pilot's and `work` for a worker's run, and the path within the folder of
 # the brief file its run shows, null where it shows none, a job's always (F74.1, F74). A row
@@ -389,11 +395,15 @@ def _item_line(item: dict[str, Any]) -> str:
 
 def _run_line(item: dict[str, Any]) -> str | None:
     """A work item's run, each fact named and `none` where the record holds
-    none: `run · repo ada/tide · environment ada-tide-1d6b01 · model opus ·
-    reasoning_effort xhigh · session claude-1`; None for a row without them."""
+    none: `run · repo ada/tide · environment ada-tide-1d6b01 · cwd /work/Tide ·
+    model opus · reasoning_effort xhigh · session claude-1`, no cwd on a row
+    rendered before PilotApp put it there; None for a row without the run's
+    keys."""
     if not all(key in item for key in RUN_KEYS):
         return None
-    facts = (f"{key} {'none' if item[key] is None else item[key]}" for key in RUN_KEYS)
+    facts = (
+        f"{key} {'none' if item[key] is None else item[key]}" for key in RUN_FACTS if key in item
+    )
     return " · ".join(("run", *facts))
 
 
@@ -1202,11 +1212,11 @@ def build_parser() -> argparse.ArgumentParser:
         items,
         "show",
         _items_show,
-        "the item's line; a work item's run on a line under it, its repo, environment id, model,"
-        " reasoning_effort and controller session, none where timeline.json holds none, then a"
-        " worker's run's brief file, the brief itself under it with `--brief`; its summary, its"
-        " file's blocks with their answer lines and Pilot's notes under them, Pilot's note on the"
-        " item and its alert, a wait's firings, a done item's note",
+        "the item's line; a work item's run on a line under it, its repo, environment id, cwd,"
+        " model, reasoning_effort and controller session, none where timeline.json holds none,"
+        " then a worker's run's brief file, the brief itself under it with `--brief`; its summary,"
+        " its file's blocks with their answer lines and Pilot's notes under them, Pilot's note on"
+        " the item and its alert, a wait's firings, a done item's note",
     )
     show.add_argument(
         "item",

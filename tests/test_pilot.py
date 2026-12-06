@@ -56,9 +56,11 @@ LINES = {
 }
 # The fixture's work item's run, as `items show` prints it under the item's line.
 RUN_LINE = (
-    "run · repo dana/RecipeBox · environment dana-recipebox-4c7e21 · model opus"
-    " · reasoning_effort xhigh · session claude-1"
+    "run · repo dana/RecipeBox · environment dana-recipebox-4c7e21 · cwd /work/RecipeBox"
+    " · model opus · reasoning_effort xhigh · session claude-1"
 )
+# The same run's line from a row rendered before PilotApp put the run's cwd on it: no cwd named.
+RUN_LINE_WITHOUT_CWD = RUN_LINE.replace(" · cwd /work/RecipeBox", "")
 # The fixture's worker's run's brief, its file's line, then its text as `items show --brief` prints
 # it under that line.
 BRIEF_PATH = "briefs/5-write-the-importer.md"
@@ -517,12 +519,13 @@ class TestItems(PilotCase):
     def test_a_tree_rendered_before_the_state_the_kind_and_the_brief_reads_as_before(
         self,
     ) -> None:
-        """Rows with none of the three: no state on a line, `--kind work`
-        keeping every work item since none names its kind, and no brief line."""
+        """Rows with none of the three, nor the run's cwd, which came after
+        them: no state on a line, `--kind work` keeping every work item since
+        none names its kind, no cwd on the run's line and no brief line."""
         timeline_path = self.folder / "timeline.json"
         timeline = json.loads(timeline_path.read_text())
         for item in timeline["items"]:
-            for key in LATER_RUN_KEYS:
+            for key in (*LATER_RUN_KEYS, "cwd"):
                 item.pop(key, None)
         timeline_path.write_text(json.dumps(timeline, indent=2) + "\n")
         importer = LINES[5].replace(" · running", "")
@@ -534,34 +537,35 @@ class TestItems(PilotCase):
         self.assertEqual(completed.stdout, f"{importer}\n{job}\n")
         completed = self.pilot("items", "show", IMPORTER)
         self.assertEqual(completed.returncode, 0, completed.stderr)
-        self.assertEqual(completed.stdout, f"{importer}\n{RUN_LINE}\n")
+        self.assertEqual(completed.stdout, f"{importer}\n{RUN_LINE_WITHOUT_CWD}\n")
 
     def test_show_names_each_fact_of_a_run_the_record_holds_none_of(self) -> None:
-        """A job, which has no repository, before its controller session is
-        confirmed, and a job not yet started, the brain's model and effort
-        unset, the one row whose five are all null: each fact is on the run's
-        line, none where the row has null."""
+        """A job, which has no repository and no cwd, before its controller
+        session is confirmed, and a job not yet started, the brain's model and
+        effort unset, the one row whose six are all null: each fact is on the
+        run's line, none where the row has null."""
         for facts, printed in (
             (
                 {
                     "repo": None,
                     "environment": "dana-store-9a0b3e",
+                    "cwd": None,
                     "session": None,
                     "session_kind": "job",
                     "brief": None,
                 },
                 (
-                    "run · repo none · environment dana-store-9a0b3e · model opus"
+                    "run · repo none · environment dana-store-9a0b3e · cwd none · model opus"
                     " · reasoning_effort xhigh · session none"
                 ),
             ),
             (
                 dict.fromkeys(
-                    ("repo", "environment", "model", "reasoning_effort", "session", "brief")
+                    ("repo", "environment", "cwd", "model", "reasoning_effort", "session", "brief")
                 ),
                 (
-                    "run · repo none · environment none · model none · reasoning_effort none"
-                    " · session none"
+                    "run · repo none · environment none · cwd none · model none"
+                    " · reasoning_effort none · session none"
                 ),
             ),
         ):
@@ -573,13 +577,46 @@ class TestItems(PilotCase):
                 self.assertEqual(completed.returncode, 0, completed.stderr)
                 self.assertEqual(completed.stdout, f"{LINES[5]}\n{printed}\n")
 
+    def test_show_a_job_s_run_from_the_fixture_names_its_null_cwd_none(self) -> None:
+        completed = self.pilot("items", "show", NEXT)
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(
+            completed.stdout,
+            f"{LINES[10]}\n"
+            "run · repo none · environment dana-store-9a0b3e · cwd none · model opus"
+            " · reasoning_effort high · session claude-2\n",
+        )
+
+    def test_a_run_rendered_before_its_cwd_prints_its_line_without_one(self) -> None:
+        """A row with the run's five and no `cwd`, as the store renders every
+        row before PilotApp puts it there: the run's line as before, naming
+        no cwd, and the rest of `show` as it is."""
+        timeline_path = self.folder / "timeline.json"
+        timeline = json.loads(timeline_path.read_text())
+        del next(item for item in timeline["items"] if item["id"] == IMPORTER)["cwd"]
+        timeline_path.write_text(json.dumps(timeline, indent=2) + "\n")
+
+        completed = self.pilot("items", "show", IMPORTER)
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(completed.stdout, f"{LINES[5]}\n{RUN_LINE_WITHOUT_CWD}\n{BRIEF_LINE}\n")
+
     def test_show_an_item_with_no_document_and_no_run_prints_its_line(self) -> None:
         """A work item's row rendered before PilotApp put its run on it: its
         line alone, and no error."""
         timeline_path = self.folder / "timeline.json"
         timeline = json.loads(timeline_path.read_text())
         item = next(item for item in timeline["items"] if item["id"] == IMPORTER)
-        for key in ("repo", "environment", "model", "reasoning_effort", "session", *LATER_RUN_KEYS):
+        for key in (
+            "repo",
+            "environment",
+            "cwd",
+            "model",
+            "reasoning_effort",
+            "session",
+            *LATER_RUN_KEYS,
+        ):
             del item[key]
         timeline_path.write_text(json.dumps(timeline, indent=2) + "\n")
 
@@ -914,6 +951,28 @@ class TestItems(PilotCase):
                 self.assertEqual(
                     completed.stdout, json.dumps(item, indent=2, ensure_ascii=False) + "\n"
                 )
+
+    def test_get_prints_a_work_item_s_cwd_as_the_row_has_it_and_none_without_it(self) -> None:
+        """The cwd a worker's run's row names, a job's null, and a row
+        rendered before PilotApp put it there, which has no `cwd` key."""
+        for seq, cwd in ((5, "/work/RecipeBox"), (10, None)):
+            with self.subTest(seq=seq):
+                completed = self.pilot("items", "get", str(seq))
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                self.assertEqual(json.loads(completed.stdout)["cwd"], cwd)
+                self.assertIn(f'"cwd": {json.dumps(cwd)},', completed.stdout)
+
+        timeline_path = self.folder / "timeline.json"
+        timeline = json.loads(timeline_path.read_text())
+        item = next(item for item in timeline["items"] if item["id"] == IMPORTER)
+        del item["cwd"]
+        timeline_path.write_text(json.dumps(timeline, indent=2) + "\n")
+
+        completed = self.pilot("items", "get", "5")
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(json.loads(completed.stdout), item)
+        self.assertNotIn('"cwd"', completed.stdout)
 
     def test_get_prints_an_item_s_text_unescaped(self) -> None:
         timeline_path = self.folder / "timeline.json"

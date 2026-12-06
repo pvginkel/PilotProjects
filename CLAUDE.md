@@ -219,10 +219,10 @@ says what the record made of it. It exits 0 done, or 2 refused with nothing writ
 - `pilot.py items list`: the timeline's items, one line each, from timeline.json, an open work
   item's with its run's state after `open`
 - `pilot.py items show`: the item's line; a work item's run on a line under it, its repo,
-  environment id, model, reasoning_effort and controller session, none where timeline.json holds
-  none, then a worker's run's brief file, the brief itself under it with `--brief`; its summary,
-  its file's blocks with their answer lines and Pilot's notes under them, Pilot's note on the item
-  and its alert, a wait's firings, a done item's note
+  environment id, cwd, model, reasoning_effort and controller session, none where timeline.json
+  holds none, then a worker's run's brief file, the brief itself under it with `--brief`; its
+  summary, its file's blocks with their answer lines and Pilot's notes under them, Pilot's note on
+  the item and its alert, a wait's firings, a done item's note
 - `pilot.py items get`: the item's fields as timeline.json has them, by its number on the
   timeline, its seq
 - `pilot.py plan task add --id <task id> --title <text> [--status pending|in_progress|done] [--before <task id>|--after <task id>]`:
