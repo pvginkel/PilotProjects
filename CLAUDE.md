@@ -66,22 +66,22 @@ alone, and `/create`'s The server's refusal turn reads it.
   none on the item as a whole, its text, suggested answer, suggested note and offer, whether the
   offer was taken, and its time; the alert with the ask it awaits, `<item id>/<local id>`; a work
   item's, a job of yours among them, with its run: `repo`, `environment`, the environment's id,
-  `model`, `reasoning_effort` and `session`, its controller session's name, each null where Pilot
-  holds none, `state`, its session's state as the record holds it, `held`, `starting`, `running`,
-  `idle`, `stopped`, `ended` or `failed`, a done one's too, `session_kind`, `job` for a job of yours
-  and `work` for a worker's run, and `brief`, the path of the brief its run shows, null where it
-  shows none, a job's always; a debrief's notice's with `notable`, your lines on the debriefs it
-  carries, one text per work item that has them, in the work items' order on the timeline, an empty
-  list where none has), `briefs/` (each worker's run's brief, `briefs/<seq>-<slug>.md`, named as its
-  item's file is: the `brief` you gave its `add_item`, without what Pilot's server appended, a later
-  run of its conversation showing its first run's), `attachments/`, `chat.md` (the project's chats
-  so far and, beside them, its conversations with sessions outside Pilot, each under a heading of
-  its own: a chat's "## Chat · opened <stamp>", a conversation's "## Conversation with a session in
-  <environment name> (<environment id>, session <name>) · opened <stamp>"; what stands under a
-  conversation's heading is a calling session's requests and your replies to them, never what the
-  people said or settled, and the heading, not the handle over a message, tells whose the words
-  are), and `reference.json` at the tree's root, `/work/Projects/reference.json`, which holds every
-  closed list's values.
+  `cwd`, its working directory, `model`, `reasoning_effort` and `session`, its controller session's
+  name, each null where Pilot holds none, `state`, its session's state as the record holds it,
+  `held`, `starting`, `running`, `idle`, `stopped`, `ended` or `failed`, a done one's too,
+  `session_kind`, `job` for a job of yours and `work` for a worker's run, and `brief`, the path of
+  the brief its run shows, null where it shows none, a job's always; a debrief's notice's with
+  `notable`, your lines on the debriefs it carries, one text per work item that has them, in the
+  work items' order on the timeline, an empty list where none has), `briefs/` (each worker's run's
+  brief, `briefs/<seq>-<slug>.md`, named as its item's file is: the `brief` you gave its `add_item`,
+  without what Pilot's server appended, a later run of its conversation showing its first run's),
+  `attachments/`, `chat.md` (the project's chats so far and, beside them, its conversations with
+  sessions outside Pilot, each under a heading of its own: a chat's "## Chat · opened <stamp>", a
+  conversation's "## Conversation with a session in <environment name> (<environment id>, session
+  <name>) · opened <stamp>"; what stands under a conversation's heading is a calling session's
+  requests and your replies to them, never what the people said or settled, and the heading, not the
+  handle over a message, tells whose the words are), and `reference.json` at the tree's root,
+  `/work/Projects/reference.json`, which holds every closed list's values.
 - **The check after every writing tool call.** Before each `Edit`, `Write`, `MultiEdit` and
   `Bash` call your session takes the project's write lock, so that what the call saves is
   credited to it; a call refused with "another session is writing; try again" did not run. After
@@ -125,14 +125,15 @@ folder. Every other change to the record goes through its tools, never through P
   actions you claimed that it does, of a worker's document or of an item of yours,
   `researches` the blocks you left open on a fact it finds, and `replaces`, with `reason`, the
   work item it takes the place of, closed for good first in the same call, as `stop_work` with
-  `reason` closes it (`rules/work-items.md`); or a wait, a `card_wait` with its
-  `cards` and `states` or a `timed_wait` with its `due_at`, fixed once added — its id, a prose
-  item's path and a work item's state at the gate returned. A debrief's notice, the kind
-  `debrief_notice`, is the server's, never made through `add_item`: placed once the pass after
-  the turn of a work item whose stage session's debrief completes its subject has ended, a
-  slice's run carrying its planning's debrief with its own, titled "Debrief · <subject>"; its row
-  in `timeline.json` has no file, your lines as `notable` and none of the debriefs' words, which
-  the operator reads in the app.
+  `reason` closes it, and whose `cwd`, `model`, `reasoning_effort` and placement, its `repo` or
+  its environment, the new one takes where it leaves them out (`rules/work-items.md`); or a wait,
+  a `card_wait` with its `cards` and `states` or a `timed_wait` with its `due_at`, fixed once
+  added — its id, a prose item's path and a work item's state at the gate returned. A debrief's
+  notice, the kind `debrief_notice`, is the server's, never made through `add_item`: placed once the
+  pass after the turn of a work item whose stage session's debrief completes its subject has ended,
+  a slice's run carrying its planning's debrief with its own, titled "Debrief · <subject>"; its row
+  in `timeline.json` has no file, your lines as `notable` and none of the debriefs' words, which the
+  operator reads in the app.
 - `attach_file`: outside material, `source` `<environment>:<path>`, a file or a folder, whole or in
   part, every file of one call one batch, copied in and hung on the item `to` names; in a draft's
   definition chat, with no `to`, on nothing until Create project hangs it on the opening. It

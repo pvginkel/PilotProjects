@@ -26,7 +26,8 @@ starting work cite, the brief the work's own part alone, its grants text appende
 server from the grants' section in the shape that server reads, the job after a worker's turn mapped
 to the pass or, where the run left it nothing, to the plan alone, the pass handing on to the plan
 with no arguments, the chat's cancel of an ask of Pilot's own by `cancel_ask`'s arguments, the
-chat's alone, and a replaced or dropped work item closed through `add_item`'s `replaces` or
+chat's alone, and a replaced or dropped work item closed through `add_item`'s `replaces`, which
+gives the new one what it leaves out of the replaced one's placement, cwd, model and effort, or
 `stop_work`'s `reason`, a failed one and one waiting on its documents among them, in that rule
 file, which the chat's correction and the plan's jobs cite; and each rule a consolidation gave
 one home held there, CLAUDE.md's shared ones among them, the places that restated it pointing at
@@ -50,10 +51,10 @@ brief leaves open in `## Left open`, which the plan skill's setup asks as decisi
 server's refusal turn as PilotApp's server writes it, a notice of the server's in CLAUDE.md that
 the create skill mends the draft on, and the plan skill calling `finish` itself under its jobs'
 line once the sweep is clean, the finish decision put without it; and a work item's run in the
-tree: its state, kind and brief in timeline.json and the briefs/ folder in CLAUDE.md, the replaced
-one's brief file in the work item rule, the check before a promotion reading the workers' runs by
-their state in the promotion rule, which What is next points at, the chat saying the state as
-`items show` prints it, and a resume waiting on work already going, its blocks named through
+tree: its cwd, state, kind and brief in timeline.json and the briefs/ folder in CLAUDE.md, the
+replaced one's brief file in the work item rule, the check before a promotion reading the workers'
+runs by their state in the promotion rule, which What is next points at, the chat saying the state
+as `items show` prints it, and a resume waiting on work already going, its blocks named through
 `add_researches`, which CLAUDE.md names by its arguments."""
 
 import importlib.util
@@ -1394,10 +1395,14 @@ ADD_RESEARCHES_TOOL = (
     " work)",
     "It answers `{blocks}`, and no effect line.",
 )
-# A work item's row in timeline.json carries its session's state as stored, its kind and the path of
-# the brief its run shows, the brief itself read-only under `briefs/` (F74, F74.1; PilotApp's
-# engine/views.py and engine/tree.py).
+# A work item's row in timeline.json carries its run's working directory beside its environment
+# (P-543), its session's state as stored, its kind and the path of the brief its run shows, the
+# brief itself read-only under `briefs/` (F74, F74.1; PilotApp's engine/views.py and
+# engine/tree.py).
 RUN_IN_THE_TREE = (
+    "with its run: `repo`, `environment`, the environment's id, `cwd`, its working directory,"
+    " `model`, `reasoning_effort` and `session`, its controller session's name, each null where"
+    " Pilot holds none",
     "`state`, its session's state as the record holds it, `held`, `starting`, `running`, `idle`,"
     " `stopped`, `ended` or `failed`, a done one's too",
     "`session_kind`, `job` for a job of yours and `work` for a worker's run",
@@ -1702,6 +1707,14 @@ WORK_ITEM_BY_KIND = (
     "`rules/routing.md`'s Due diligence, step 4",
     "`rules/stages.md`'s Filing a slice",
 )
+# `replaces` supplies what the new work item leaves out of the replaced one's placement, `cwd`,
+# model and effort, so the `repo` and `cwd` any other names may be left out (P-543).
+WORK_ITEM_REPLACES = (
+    "- `replaces`, with `reason`, the work item it takes the place of, as A work item closed for"
+    " good has it, which supplies what the new one leaves out of `repo`, `cwd`, `model` and"
+    " `reasoning_effort`: the `repo` and the `cwd` every other work item names may be left out of"
+    " this one;"
+)
 WORK_ITEM_BRIEF = (
     "The task in a line.",
     "never paste the handbook",
@@ -1815,7 +1828,8 @@ OWN_CARD_CLOSED = (
 # closed as it stands, and so one whose turn ended waiting on its documents (P-201; P-297, P-301).
 # The rule's one home is the work item's rule file, its two cases, replaced and dropped, which the
 # chat's correction and the plan's jobs cite; one replaced is closed by the `add_item` that adds the
-# other, its `replaces` (P-280), the other's brief able to start from the replaced one's file (F74).
+# other, its `replaces` (P-280), the other's brief able to start from the replaced one's file (F74),
+# and what the other leaves out of its placement, `cwd`, model and effort taken from it (P-543).
 STOP_TOOL = (
     "- `stop_work`: a work item's session stopped, running, starting or held, for a person to"
     " resume; a job of yours is refused. With `reason`, a line its done line carries, the work"
@@ -1828,7 +1842,9 @@ STOP_TOOL = (
 )
 REPLACES_IN_THE_MAP = (
     "`replaces`, with `reason`, the work item it takes the place of, closed for good first in the"
-    " same call, as `stop_work` with `reason` closes it (`rules/work-items.md`)"
+    " same call, as `stop_work` with `reason` closes it, and whose `cwd`, `model`,"
+    " `reasoning_effort` and placement, its `repo` or its environment, the new one takes where it"
+    " leaves them out (`rules/work-items.md`)"
 )
 REPLACED_SECTION = "## A work item closed for good"
 REPLACED_RULE = (
@@ -1836,6 +1852,11 @@ REPLACED_RULE = (
     " or a ruling changed — and it is closed in the call that adds the other: that `add_item`'s"
     " `replaces` its id, with `reason` a line saying what replaced it and why",
     "It is closed first, and a close refused refuses the call, nothing added",
+    "Each of `repo`, `cwd`, `model` and `reasoning_effort` the new one names stands, and each it"
+    " leaves out is the replaced one's; its placement is taken whole: one that names no `repo` is"
+    " placed as the replaced one was, by its repository or, where it named an environment, in that"
+    " environment, and one that names a `repo` takes none of the replaced one's placement, though a"
+    " `cwd` it leaves out is still the replaced one's.",
     "The new one's brief can start from the replaced one's, in the file `briefs/<seq>-<slug>.md`"
     " its row in `timeline.json` names, which `pilot.py items show <id> --brief` prints",
     "Either is one close, `stop_work`'s with `item` its id and `reason`, which `replaces` makes in"
@@ -3078,7 +3099,7 @@ class PlanSkillTest(unittest.TestCase):
 class WorkItemRuleTest(unittest.TestCase):
     def test_the_rule_file_holds_the_fields_and_the_brief(self) -> None:
         text = " ".join((ROOT / WORK_ITEMS).read_text().split())
-        for form in (*WORK_ITEM_FIELDS, *WORK_ITEM_BRIEF, *WORK_ITEM_BY_KIND):
+        for form in (*WORK_ITEM_FIELDS, WORK_ITEM_REPLACES, *WORK_ITEM_BRIEF, *WORK_ITEM_BY_KIND):
             with self.subTest(form):
                 self.assertIn(form, text)
 

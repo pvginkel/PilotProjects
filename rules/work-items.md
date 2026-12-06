@@ -21,7 +21,9 @@ or dropped, which the skills that start work cite.
   left open on a fact it finds, as `rules/routing.md`'s The claim and Due diligence have them;
 - `attachments`, what it needs from elsewhere;
 - `replaces`, with `reason`, the work item it takes the place of, as A work item closed for good
-  has it;
+  has it, which supplies what the new one leaves out of `repo`, `cwd`, `model` and
+  `reasoning_effort`: the `repo` and the `cwd` every other work item names may be left out of
+  this one;
 - `brief`, below.
 
 ## The brief
@@ -82,13 +84,17 @@ cards are the workflow's own (`rules/stages.md`).
 
 A work item is closed for good, never left stopped, in two cases:
 
-- **Replaced**: another takes its place — the same work started anew, on a brief a correction or
-  a ruling changed — and it is closed in the call that adds the other: that `add_item`'s
-  `replaces` its id, with `reason` a line saying what replaced it and why. It is closed first, and
-  a close refused refuses the call, nothing added. The new one's brief can start from the replaced
-  one's, in the file `briefs/<seq>-<slug>.md` its row in `timeline.json` names, which
-  `pilot.py items show <id> --brief` prints: the brief it was given, without what Pilot's server
-  appended, a later run of its conversation showing its first run's.
+- **Replaced**: another takes its place — the same work started anew, on a brief a correction or a
+  ruling changed — and it is closed in the call that adds the other: that `add_item`'s `replaces`
+  its id, with `reason` a line saying what replaced it and why. It is closed first, and a close
+  refused refuses the call, nothing added. Each of `repo`, `cwd`, `model` and `reasoning_effort` the
+  new one names stands, and each it leaves out is the replaced one's; its placement is taken whole:
+  one that names no `repo` is placed as the replaced one was, by its repository or, where it named
+  an environment, in that environment, and one that names a `repo` takes none of the replaced one's
+  placement, though a `cwd` it leaves out is still the replaced one's. The new one's brief can start
+  from the replaced one's, in the file `briefs/<seq>-<slug>.md` its row in `timeline.json` names,
+  which `pilot.py items show <id> --brief` prints: the brief it was given, without what Pilot's
+  server appended, a later run of its conversation showing its first run's.
 - **Dropped**: a person drops it in the chat, its work no longer wanted with nothing in its place
   — "drop that, we no longer need it" — and it is closed for good on their word: `stop_work` with
   `reason` their words, never left stopped for them to close. Only on their word that it is

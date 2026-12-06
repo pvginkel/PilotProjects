@@ -83,9 +83,10 @@ its database. The app is `pvginkel/PilotApp`.
   own, how long a run holds a block, a resume that waits on work, a due promotion or work already
   going, due diligence, deferral, a wait and a close-out's promotion among it), `work-items.md` (a
   work item's fields and its brief, the work's own part alone, the close of its own card and its
-  close for good, replaced through `add_item`'s `replaces` or dropped, from any standing the close
-  takes, a failed one and one waiting on its documents among them, and the replaced one's brief
-  file, which the new one's can start from), `placement.md` (a work
+  close for good, replaced through `add_item`'s `replaces`, which gives the new one what it leaves
+  out of the replaced one's placement, `cwd`, model and effort, or dropped, from any standing the
+  close takes, a failed one and one waiting on its documents among them, and the replaced one's
+  brief file, which the new one's can start from), `placement.md` (a work
   item's repository, work born of a conversation placed by it, a design, model and effort),
   `stages.md` (the workflow's stages from Pilot, a slice or a work item and taking a slice among
   them) and `promote.md` (the check before a promotion, which reads the workers' runs by their
@@ -155,9 +156,10 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   section, which `CLAUDE.md` and the chat and plan skills cite, its `done` the item's close,
   `cancel_ask` by its arguments in `CLAUDE.md` and the chat skill and nowhere else, `stop_work`'s
   `reason` and `add_item`'s `replaces` in `CLAUDE.md`, a work item's fields, its brief and its
-  close for good, a failed one's and a waiting run's, in `rules/work-items.md` alone, which the
-  chat and plan skills cite, `timeline.json`'s run state, kind and brief and the `briefs/` folder in
-  `CLAUDE.md`'s map, and each rule a consolidation
+  close for good, a failed one's and a waiting run's, and what `replaces` gives the new one of the
+  replaced one's placement, `cwd`, model and effort, in `rules/work-items.md` alone, which the
+  chat and plan skills cite, `timeline.json`'s run cwd, state, kind and brief and the `briefs/`
+  folder in `CLAUDE.md`'s map, and each rule a consolidation
   gave one home held there, the places that restated it pointing at it, and a conversation with a
   session outside Pilot: its kind line mapped to the chat skill, the skill's frame for it,
   `chat.md`'s conversations read as a calling session's requests in `CLAUDE.md` and the chat skill,
