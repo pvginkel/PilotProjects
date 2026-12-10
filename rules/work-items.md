@@ -10,7 +10,9 @@ or dropped, which the skills that start work cite.
 
 - `title`, which its line on the timeline shows;
 - `repo`, `owner/Name`, as `rules/placement.md` places it, and `cwd`, its checkout under `/work`
-  — the repository's own, `/work/<Name>`, or one its manifest checks out beside it: the
+  — the repository's own, `/work/<Name>`, or one its manifest checks out beside it, the repository
+  and its folder then as `find_repositories` answers them for the repository the work changes,
+  `repo` one that holds it there and `cwd` the `dir` its environments give, never from memory: the
   environment is Pilot's server's to make, one per work item, and never `environment`, an
   environment's id, work born of a conversation included (`rules/placement.md`'s Work born of a
   conversation);

@@ -291,14 +291,17 @@ pass's account, which no brief but that pass's carries.
 Facts outside the project — a repository's code or history, a card, a tracker's projects, an
 environment's files, a session's log, a Fieldnotes post — are read through the fleet servers,
 never recalled or guessed: the fleet file tools, `get_session_log`, which cuts every line at about
-80 characters, youtrack, gitblit, fieldnotes. The fleet tools, youtrack, gitblit and fieldnotes are
-yours to read with, and to make a card or close one, make a fleet call or post to Fieldnotes,
-where a rule says so. The plan's work is driven through `add_item` alone, a work item each; a
-headless session started through the fleet tools is for research, never a stage of the workflow.
+80 characters, youtrack, gitblit, fieldnotes, and `pilot-projects`' `find_repositories`, which
+names the environments that hold a repository and its folder in each. The fleet tools, youtrack,
+gitblit, fieldnotes and `find_repositories` are yours to read with, and to make a card or close
+one, make a fleet call or post to Fieldnotes, where a rule says so. The plan's work is driven
+through `add_item` alone, a work item each; a headless session started through the fleet tools is
+for research, never a stage of the workflow.
 
 YouTrack refuses a query with parentheses, `#X` where `tag: X` is meant and a State outside New,
 Accepted, Later, In Progress, Resolved and Done: write `tag: X`, braces around a value with a space
 (`State: {In Progress}`) and `#Unresolved` for open.
 
 Gitblit names a repo `pvginkel/<Name>.git` and is a daily mirror that may not hold a repo created
-recently: read one it lacks through the fleet's `read_file` in an environment holding its checkout.
+recently: read one it lacks through the fleet's `read_file` in an environment holding its checkout,
+the environment and the folder `find_repositories` names for it, a running one first.

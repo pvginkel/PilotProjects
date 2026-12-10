@@ -16,10 +16,12 @@ it is developed with. Its repository is the project's name as the tracker lists 
 card's text names another repository of the application: the fix may land in any of them. Where the key's own repository is not the answer:
 
 - `DI`: `pvginkel/Ansible`.
-- A deploy repository, `<App>Deploy`, lives with the application it deploys: work on it is placed
-  in the application's repository, whose environments hold its checkout — `KubeCoderDeploy` in
-  `pvginkel/KubeCoder`; where the names part, the application whose environment holds it —
-  `FieldnotesDeploy` in `pvginkel/FieldnotesApp`. One with no application, such as
+- A repository that is no environment's own — no environment of the fleet has it as its own
+  repository, as `find_repositories` answers — is placed in a repository whose environments hold
+  its checkout: a deploy repository, `<App>Deploy`, in the application it deploys, `KubeCoderDeploy`
+  in `pvginkel/KubeCoder`, and where the names part, the application whose environment holds it,
+  `FieldnotesDeploy` in `pvginkel/FieldnotesApp`; any other where the work's nature puts it among
+  those `find_repositories` names. One with no application and no environment holding it, such as
   `PrometheusDeploy`, is placed in `pvginkel/Ansible`: its upkeep is infrastructure maintenance.
 
 ## The repository, by the work's nature

@@ -362,12 +362,40 @@ PLACEMENT_HEAD = (
     " conversation as for any other (Work born of a conversation)."
 )
 PLACEMENT_HEAD_RETIRED = "names the conversation's environment in place of a repository"
+# Where a repository sits is what `find_repositories`, on PilotApp's projects surface, answers,
+# never memory: where work on a repository that is no environment's own is placed, the folder of a
+# checkout beside the repository's own, and the environment a repository Gitblit lacks is read in
+# (F173.5).
 WORK_ITEM_PLACED = (
     "- `repo`, `owner/Name`, as `rules/placement.md` places it, and `cwd`, its checkout under"
     " `/work`",
+    "— the repository's own, `/work/<Name>`, or one its manifest checks out beside it, the"
+    " repository and its folder then as `find_repositories` answers them for the repository the"
+    " work changes, `repo` one that holds it there and `cwd` the `dir` its environments give, never"
+    " from memory:",
     "the environment is Pilot's server's to make, one per work item, and never `environment`, an"
     " environment's id, work born of a conversation included (`rules/placement.md`'s Work born of"
     " a conversation);",
+)
+BY_PROJECT_KEY_SECTION = "## The repository, by project key"
+NO_ENVIRONMENTS_OWN = (
+    "- A repository that is no environment's own — no environment of the fleet has it as its own"
+    " repository, as `find_repositories` answers — is placed in a repository whose environments"
+    " hold its checkout:",
+    "a deploy repository, `<App>Deploy`, in the application it deploys, `KubeCoderDeploy` in"
+    " `pvginkel/KubeCoder`, and where the names part, the application whose environment holds it,"
+    " `FieldnotesDeploy` in `pvginkel/FieldnotesApp`;",
+    "any other where the work's nature puts it among those `find_repositories` names.",
+    "One with no application and no environment holding it, such as `PrometheusDeploy`, is placed"
+    " in `pvginkel/Ansible`: its upkeep is infrastructure maintenance.",
+)
+NO_ENVIRONMENTS_OWN_RETIRED = "lives with the application it deploys"
+READ_WHERE_IT_SITS = (
+    "fieldnotes, and `pilot-projects`' `find_repositories`, which names the environments that hold"
+    " a repository and its folder in each.",
+    "The fleet tools, youtrack, gitblit, fieldnotes and `find_repositories` are yours to read with",
+    "read one it lacks through the fleet's `read_file` in an environment holding its checkout, the"
+    " environment and the folder `find_repositories` names for it, a running one first.",
 )
 STAGE_PLACED = (
     "The work item's `repo` is the slice's repository, a slice a conversation asked for included"
@@ -3452,6 +3480,19 @@ class PlacementRuleTest(unittest.TestCase):
                 self.assertIn(form, placement)
         self.assertNotIn("this file's rules", placement)
 
+    def test_a_repository_that_is_no_environment_s_own_is_placed_as_find_repositories_answers(
+        self,
+    ) -> None:
+        text = (ROOT / PLACEMENT).read_text()
+        self.assertEqual(text.splitlines().count(BY_PROJECT_KEY_SECTION), 1)
+        _, _, rest = text.partition(f"\n{BY_PROJECT_KEY_SECTION}\n")
+        section, _, _ = rest.partition("\n## ")
+        section = " ".join(section.split())
+        for form in NO_ENVIRONMENTS_OWN:
+            with self.subTest(form):
+                self.assertIn(form, section)
+        self.assertNotIn(NO_ENVIRONMENTS_OWN_RETIRED, " ".join(text.split()))
+
     def test_the_work_item_s_field_line_carries_the_defaults(self) -> None:
         text = " ".join((ROOT / WORK_ITEMS).read_text().split())
         self.assertIn(WORK_ITEM_DEFAULTS, text)
@@ -4025,8 +4066,17 @@ class ReadingElsewhereSyntaxTest(unittest.TestCase):
             "`#Unresolved` for open",
             "Gitblit names a repo `pvginkel/<Name>.git`",
             "daily mirror that may not hold a repo created recently",
-            "through the fleet's `read_file` in an environment holding its checkout",
         ):
+            with self.subTest(form):
+                self.assertIn(form, section)
+
+    def test_claude_md_s_reading_elsewhere_reads_where_a_repository_sits_in_find_repositories(
+        self,
+    ) -> None:
+        text = " ".join(CLAUDE.read_text().split())
+        _, _, rest = text.partition("## Reading elsewhere ")
+        section, _, _ = rest.partition(" ## ")
+        for form in READ_WHERE_IT_SITS:
             with self.subTest(form):
                 self.assertIn(form, section)
 

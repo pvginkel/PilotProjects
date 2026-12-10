@@ -82,17 +82,20 @@ its database. The app is `pvginkel/PilotApp`.
   `routing.md` (where an open block goes: the claim, of a worker's document or of an item of Pilot's
   own, how long a run holds a block, a resume that waits on work, a due promotion or work already
   going, due diligence, deferral, a wait and a close-out's promotion among it), `work-items.md` (a
-  work item's fields and its brief, the work's own part alone, the close of its own card and its
-  close for good, replaced through `add_item`'s `replaces`, which gives the new one what it leaves
-  out of the replaced one's placement, `cwd`, model and effort, or dropped, from any standing the
+  work item's fields and its brief, the work's own part alone, a `cwd` beside the repository's own
+  taken from what `find_repositories` answers, the close of its own card and its close for good,
+  replaced through `add_item`'s `replaces`, which gives the new one what it leaves out of the
+  replaced one's placement, `cwd`, model and effort, or dropped, from any standing the
   close takes, a failed one and one waiting on its documents among them, and the replaced one's
   brief file, which the new one's can start from), `placement.md` (a work
-  item's repository, work born of a conversation placed by it, a design, model and effort),
+  item's repository, one that is no environment's own placed among those `find_repositories`
+  names, work born of a conversation placed by it, a design, model and effort),
   `stages.md` (the workflow's stages from Pilot, a slice or a work item and taking a slice among
   them) and `promote.md` (the check before a promotion, which reads the workers' runs by their
   state, `held`, `starting`, `running` or `idle` holding it and `stopped` or `failed` holding
   nothing, no job of Pilot's counted, and a promotion's procedure, which its brief carries). What
-  every session shares — the server's follow-up turn, the effect lines, the facts read elsewhere — is
+  every session shares — the server's follow-up turn, the effect lines, the facts read elsewhere,
+  a repository Gitblit's mirror lacks read where `find_repositories` names among them — is
   `CLAUDE.md`'s, and the skills point at it.
 - `.kubecoder/config.yaml`: the environment, with the `pilot-sync` service, which keeps
   `/work/Projects` in step with the record, and the catalog's `python` toolchain.
@@ -159,7 +162,9 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   close for good, a failed one's and a waiting run's, and what `replaces` gives the new one of the
   replaced one's placement, `cwd`, model and effort, in `rules/work-items.md` alone, which the
   chat and plan skills cite, `timeline.json`'s run cwd, state, kind and brief and the `briefs/`
-  folder in `CLAUDE.md`'s map, and each rule a consolidation
+  folder in `CLAUDE.md`'s map, `find_repositories` named where work on a repository that is no
+  environment's own is placed, where a `cwd` beside the work's own repository is set and where a
+  repository Gitblit's mirror lacks is read, and each rule a consolidation
   gave one home held there, the places that restated it pointing at it, and a conversation with a
   session outside Pilot: its kind line mapped to the chat skill, the skill's frame for it,
   `chat.md`'s conversations read as a calling session's requests in `CLAUDE.md` and the chat skill,
