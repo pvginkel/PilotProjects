@@ -34,9 +34,14 @@ one home held there, CLAUDE.md's shared ones among them, the places that restate
 it; and a conversation with a session outside Pilot: its kind line mapped to the chat skill, the
 skill's frame for it, its transcript in chat.md read as a calling session's requests, in CLAUDE.md
 and the chat skill, and the work it starts placed by repository, never in its environment, by the
-placement rule, which the work item's field line and a stage's brief follow; and the debrief's
-notice, the server's, which no `add_item` makes and whose row carries Pilot's lines and no debrief,
-read only on a member's word, the operator reading a debrief in it and behind the Debrief; and
+placement rule, which the work item's field line and a stage's brief follow; and a chat with Pilot
+on no project: its kind line mapped to the chat skill, the skill's frame for it beside the
+conversation's, the line that it reads only and the sender's line as PilotApp's server writes them,
+every project's folder read through the folders, pilot.py's `--project` and the projects surface,
+nothing changed, and the map's "Nothing of another project" holding for its writes; and the
+debrief's notice, the server's, which no `add_item` makes and whose row carries Pilot's lines and
+no debrief, read only on a member's word, the operator reading a debrief in it and behind the
+Debrief; and
 Pilot's notes and alerts: the pre-rule and plan skills saying in the same words that one is written
 by exception alone and none of a debrief, the pass's note on a block left to a person, the note on
 a claimed action left undone written while its run holds it, the job an offer's taking places, by
@@ -403,6 +408,76 @@ STAGE_PLACED = (
     " `/work/<Name>`"
 )
 STAGE_PLACED_RETIRED = "started in a conversation's turn"
+# A chat with Pilot on no project, as PilotApp's server writes its brief (F181.3, design 7 §8's
+# brief and box for a brain session on no project): `/chat`, the kind line, the line that it reads
+# only — a finished project's chat's finish line without its finish, naming where a change is done
+# (F181.2) — then the sender's line, which names no standing, and the words.
+PILOT_CHAT_SECTION = "## A chat with Pilot"
+PILOT_CHAT_KIND = "a chat with Pilot"
+PILOT_CHAT_KIND_LINE = f"`Pilot's brief · {PILOT_CHAT_KIND} · <UTC stamp>`"
+PILOT_CHAT_READS_ONLY = (
+    '"You read only — no `pilot-store`, nothing under `/work` you can write. Answer from the tree,'
+    " the records and the fleet tools; what you would change, say so and name where it is done,"
+    ' the project\'s chat or the person."'
+)
+PILOT_CHAT_MESSAGE = '"The message, from <handle>:"'
+# CLAUDE.md maps the kind to the chat skill, under the skill's section for it, and its brief
+# carries no project's state.
+PILOT_CHAT_MAPPED = (
+    "a chat with Pilot, a person's chat on no project, `/chat` under its A chat with Pilot"
+)
+PILOT_CHAT_NO_STATE = (
+    "The brief carries the project's state and its handbook, in every kind but the definition chat,"
+    " whose draft has none, and a chat with Pilot, which has no project:"
+)
+# The chat skill is sent to the section by the step that reads the brief, as a conversation is.
+PILOT_CHAT_ENTERED = (
+    f'A brief whose kind line reads "{PILOT_CHAT_KIND}" is on no project: A chat with Pilot holds'
+    " for the whole session, before anything below."
+)
+# The frame, as F181.2 and F181.3 have it: the brief's lines, a resume sent no brief again (F181.4),
+# every project's folder read through the folders, pilot.py's reads by `--project` and the projects
+# surface, and the fleet through its tools; nothing changed, and a change asked for said and named
+# where it is done.
+PILOT_CHAT_FRAME = (
+    f"The brief's kind line says so: {PILOT_CHAT_KIND_LINE}.",
+    "in a session on no project: no `$PILOT_PROJECT`, no `pilot-store`, and your working directory"
+    " this repo's root",
+    f"Under the kind line stands the line that you read only, {PILOT_CHAT_READS_ONLY}, then the"
+    f" line {PILOT_CHAT_MESSAGE} and the person's words.",
+    "A later message is its words alone, after that line when the chat's message before was"
+    " another person's",
+    "The line names no standing: the chat is no project's",
+    "a chat resumed after its close is sent no brief again, its conversation holding the first",
+    "- **Every project's folder is yours to read**, `/work/Projects/<folder>` in the store's tree:"
+    " the records, `timeline.json`, `plan.json` and the tree's `/work/Projects/reference.json`,"
+    " `chat.md` and the documents",
+    "Read them through the folders themselves, `pilot.py`'s reads on the folder `--project` names"
+    " before the verb, `pilot.py --project /work/Projects/<folder> items show <id>`, and the"
+    " projects surface, `pilot-projects`; and the fleet through the fleet's tools",
+    "`CLAUDE.md`'s \"Nothing of another project\" holds for writes: no project's folder is this"
+    " session's, and you write in none.",
+    "- **You change nothing**: no item, answer or document; no project or conversation started; no"
+    " environment acted on.",
+    "Nothing of Recording, Acting, Correcting's acts or Learning is done here",
+    "A write you try fails in the session's box: say so in the reply.",
+    "- **Asked to change something**, say what you would do and name where that is done: the"
+    " project's chat, for what a project's brain records, starts or learns",
+    "or the person, for what is theirs to do",
+)
+# The map's "Nothing of another project" holds for the chat's writes and lets it read every
+# project's folder; it has no `pilot-store`, as a finished project's chat has none; and pilot.py
+# reads a project by `--project` where no `$PILOT_PROJECT` names one (F181.3).
+PILOT_CHAT_IN_THE_MAP = (
+    "or, in a chat with Pilot, a session on no project that reads every project and changes"
+    " nothing.",
+    "- Nothing of another project: only the folder `$PILOT_PROJECT` names is this session's. A chat"
+    " with Pilot, on no project, reads every project's folder and writes in none (`/chat`'s A chat"
+    " with Pilot).",
+    "A finished project's chat has none of them, nor has a chat with Pilot: each reads only.",
+    "it works on `$PILOT_PROJECT`'s folder, or on the one `--project <folder>` names before the"
+    " verb, as a chat with Pilot, which has none, reads a project",
+)
 # "Is it still going?" answered from the tree, as design 3 §6.3 and §11 and D054 have it: the
 # item's line and its session log pointed to, and neither its session's log nor its status read,
 # in How work goes and in Grounding alike (P-186); the line an open work item's run's state as the
@@ -2456,10 +2531,13 @@ def pilot_usages() -> dict[str, str]:
 
 def command_fault(command: str, options: dict[str, set[str]]) -> str | None:
     """Why a quoted pilot.py command line is not one its parser takes — a word after the
-    script's name that is no verb of it, or an option its verb does not have; None for one it
-    takes. A word after the verb is an option, `--…`, or a placeholder, `<…>`; in a usage line, as
-    `--help` prints it, either may stand in `[…]` or beside another as `a|b`."""
+    script's name, and after the folder its own `--project` names before the verb, that is no
+    verb of it, or an option its verb does not have; None for one it takes. A word after the verb
+    is an option, `--…`, or a placeholder, `<…>`; in a usage line, as `--help` prints it, either
+    may stand in `[…]` or beside another as `a|b`."""
     words = command.split()
+    if words[1:2] == ["--project"]:
+        words = words[:1] + words[3:]
     verb = max((prog for prog in options if words[: len(prog.split())] == prog.split()), key=len)
     rest = words[len(verb.split()) :]
     named = list(itertools.takewhile(lambda word: not word.startswith(("-", "<", "[")), rest))
@@ -2852,6 +2930,41 @@ class ConversationTest(unittest.TestCase):
             for form in PLACED_BY_NAME_RETIRED:
                 with self.subTest(source=source, form=form):
                     self.assertNotIn(form, " ".join(text.split()))
+
+
+class ChatWithPilotTest(unittest.TestCase):
+    def test_claude_md_maps_a_chat_with_pilot_s_kind_line_to_the_chat_skill(self) -> None:
+        text = " ".join(CLAUDE.read_text().split())
+        _, _, rest = text.partition("names the kind, and that names the skill:")
+        kinds, _, _ = rest.partition("- A later turn")
+        self.assertIn(PILOT_CHAT_MAPPED, kinds)
+        self.assertIn(PILOT_CHAT_NO_STATE, text)
+
+    def test_the_chat_skill_enters_its_frame_from_the_kind_line(self) -> None:
+        meta, body = front_matter(skill_file("chat").read_text())
+        self.assertIn("a chat with Pilot on no project", meta["description"])
+        steps, _, _ = body.partition("\nThe rules it applies:")
+        self.assertIn(PILOT_CHAT_ENTERED, " ".join(steps.split()))
+
+    def test_the_frame_stands_beside_the_conversation_s_reading_and_changing_nothing(self) -> None:
+        text = skill_file("chat").read_text()
+        headings = [line for line in text.splitlines() if line.startswith("## ")]
+        self.assertEqual(headings.count(PILOT_CHAT_SECTION), 1)
+        self.assertEqual(
+            headings.index(PILOT_CHAT_SECTION), headings.index(CONVERSATION_SECTION) + 1
+        )
+        _, _, rest = text.partition(f"\n{PILOT_CHAT_SECTION}\n")
+        section, _, _ = rest.partition("\n## ")
+        section = " ".join(section.split())
+        for form in PILOT_CHAT_FRAME:
+            with self.subTest(form):
+                self.assertIn(form, section)
+
+    def test_the_map_lets_it_read_every_project_s_folder_and_write_none(self) -> None:
+        claude = " ".join(CLAUDE.read_text().split())
+        for form in PILOT_CHAT_IN_THE_MAP:
+            with self.subTest(form):
+                self.assertIn(form, claude)
 
 
 class CreateSkillTest(unittest.TestCase):
@@ -4314,6 +4427,7 @@ class CommandCheckTest(unittest.TestCase):
             "pilot.py plan note add --task <id> --summary <line> --ref <block id> <content>",
             "pilot.py answer <file> <block id> --value <option> --note <their words>",
             "pilot.py items show <id>",
+            "pilot.py --project /work/Projects/<folder> items show <id>",
             "pilot.py --help",
         ):
             with self.subTest(command):
@@ -4328,4 +4442,15 @@ class CommandCheckTest(unittest.TestCase):
         self.assertEqual(
             command_fault("pilot.py answer <file> <block id> --to plan", options),
             "`pilot.py answer` takes no --to",
+        )
+
+    def test_a_verb_after_the_folder_project_names_is_checked_as_any_verb(self) -> None:
+        options = pilot_options()
+        self.assertEqual(
+            command_fault("pilot.py --project <folder> items remove <id>", options),
+            "`pilot.py` has no verb `items remove`",
+        )
+        self.assertEqual(
+            command_fault("pilot.py --project <folder> items show <id> --to plan", options),
+            "`pilot.py items show` takes no --to",
         )

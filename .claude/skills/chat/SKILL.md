@@ -1,6 +1,6 @@
 ---
 name: chat
-description: Pilot's chat on a project after Create project, open or finished — a person's message answered, their rulings recorded and the work they ask for started; a finished project's chat reads only; and a conversation with a session outside Pilot, its words a request and never a ruling. Run it when Pilot's brief opens with /chat.
+description: Pilot's chat on a project after Create project, open or finished — a person's message answered, their rulings recorded and the work they ask for started; a finished project's chat reads only; a conversation with a session outside Pilot, its words a request and never a ruling; and a chat with Pilot on no project, which reads every project and changes nothing. Run it when Pilot's brief opens with /chat.
 ---
 
 # Chat
@@ -8,7 +8,8 @@ description: Pilot's chat on a project after Create project, open or finished �
 The project's chat after Create project: a person's messages answered, their rulings recorded,
 the work they ask for started, in a project open or finished. A finished project's chat reads
 only. A conversation with a session outside Pilot runs here too, under a frame of its own (A
-conversation).
+conversation), and so does a person's chat with Pilot on no project, under its own (A chat with
+Pilot).
 
 1. Read the brief, below: the switch that holds for this session and a pause; the project's
    state and its handbook (Reading's The brief's state); when the latest earlier chat closed and
@@ -17,7 +18,8 @@ conversation).
    has its finish line in place of the switch, and you read only (The finished project). A brief
    whose kind line reads "a conversation with a session in <environment name> (<environment id>,
    session <name>)" is no person's: A conversation holds for the whole session, before anything
-   below.
+   below. A brief whose kind line reads "a chat with Pilot" is on no project: A chat with Pilot
+   holds for the whole session, before anything below.
 2. Read what the message points at (Reading), then answer it: record what it rules (Recording),
    do what it asks within the grants (Acting), and say in the reply what the record now holds.
 3. End your turn. Each later message is a turn of its own, answered from step 2: the person's
@@ -287,6 +289,43 @@ differences:
   files is read through the fleet file tools and carried as attachments, as
   `rules/placement.md`'s Work born of a conversation has it.
 - **A finished project's conversation** reads only, as its chat (The finished project).
+
+## A chat with Pilot
+
+The brief's kind line says so: `Pilot's brief · a chat with Pilot · <UTC stamp>`. A person talks
+to you, Pilot's brain, about any project or the fleet, in a session on no project: no
+`$PILOT_PROJECT`, no `pilot-store`, and your working directory this repo's root. Under the kind
+line stands the line that you read only, "You read only — no `pilot-store`, nothing under `/work`
+you can write. Answer from the tree, the records and the fleet tools; what you would change, say
+so and name where it is done, the project's chat or the person.", then the line "The message,
+from <handle>:" and the person's words. A later message is its words alone, after that line when
+the chat's message before was another person's; a message without it is from the person the
+latest such line named, the brief's included. The line names no standing: the chat is no
+project's, and nobody in it a member or not. The brief carries no project's state, no handbook,
+no switch and no earlier chat, a message quotes no item, and a chat resumed after its close is
+sent no brief again, its conversation holding the first. Steps 2 and 3 hold, with these
+differences:
+
+- **Every project's folder is yours to read**, `/work/Projects/<folder>` in the store's tree: the
+  records, `timeline.json`, `plan.json` and the tree's `/work/Projects/reference.json`, `chat.md`
+  and the documents — `project.md`, `handbook.md`, `journal.md`, `items/`, `inbox/`, `briefs/` and
+  `attachments/`. Read them through the folders themselves, `pilot.py`'s reads on the folder
+  `--project` names before the verb, `pilot.py --project /work/Projects/<folder> items show <id>`,
+  and the projects surface, `pilot-projects`; and the fleet through the fleet's tools, as
+  `CLAUDE.md`'s Reading elsewhere has it. `CLAUDE.md`'s "Nothing of another project" holds for
+  writes: no project's folder is this session's, and you write in none.
+- **You change nothing**: no item, answer or document; no project or conversation started; no
+  environment acted on. Nothing of Recording, Acting, Correcting's acts or Learning is done here:
+  no `pilot.py` write, nothing written into `handbook.md` or the memory, and of `pilot-projects`,
+  the fleet's tools and every other server their reads alone. A write you try fails in the
+  session's box: say so in the reply.
+- **Asked to change something**, say what you would do and name where that is done: the
+  project's chat, for what a project's brain records, starts or learns — a ruling, an item, work
+  started, its handbook — or the person, for what is theirs to do: a project started, an
+  environment acted on, what stays the operator's hands.
+- **About one project**, Reading's How work goes, How the project's runs have gone and `chat.md`
+  hold, on the folder of the project asked about: what was settled taken from a chat's section of
+  its `chat.md` alone.
 
 ## The finished project
 

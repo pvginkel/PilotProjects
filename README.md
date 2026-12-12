@@ -10,7 +10,9 @@ its database. The app is `pvginkel/PilotApp`.
   `alert` and what `timeline.json` carries of them, the debrief's notice, the server's, which it
   reads only on a member's word, its lines in that notice through `write_notable`, the project's
   journal, `journal.md`, the pre-ruling pass's alone to write, the server's notices, the refusal
-  turn of an unattended draft's Create among them, the invariants, and how it writes.
+  turn of an unattended draft's Create among them, the invariants, its "Nothing of another
+  project" holding for the writes of a chat with Pilot, which reads every project's folder, and how
+  it writes.
 - `.claude/skills/<name>/SKILL.md`: the four skills a brief opens with, `create`, `chat`, `pre-rule`
   and `plan`, each with its frontmatter, its first step, which reads the brief (`create`'s reads
   the draft, then the brief), the rule files it applies, and the brief's slot, `## The brief`,
@@ -30,7 +32,10 @@ its database. The app is `pvginkel/PilotApp`.
   its runs have gone or quotes it, apart from how one work item goes now,
   and a conversation with a session outside Pilot under a frame of its own, the session's words a
   request and never a ruling, what needs the operator an item, the work it starts placed by
-  repository and never in the session's environment by `rules/placement.md`, `create`'s the
+  repository and never in the session's environment by `rules/placement.md`, and a person's chat
+  with Pilot on no project under a frame of its own, every project's folder read through the
+  folders, `pilot.py --project` and the projects surface, nothing changed and a change asked for
+  named where it is done, the project's chat or the person, `create`'s the
   definition chat's, which writes the draft with the person or, on a draft a call started
   unattended, from the brief alone, no ask left open, what the brief leaves open recorded in
   `## Left open` for the setup and the draft mended on the server's refusal turn, `pre-rule`'s the
@@ -101,10 +106,11 @@ its database. The app is `pvginkel/PilotApp`.
   `/work/Projects` in step with the record, and the catalog's `python` toolchain.
 - `.claude/settings.json` and `.claude/hooks/pilot-sync-lock.py`: the hook that takes the
   project's write lock in `pilot-sync` before each `Edit`, `Write`, `MultiEdit` and `Bash` call of
-  a session Pilot's server created, so that what the call saves is credited to the session, and
-  gives it back after the call with `pilot-sync`'s report of what the record holds against the
-  project; at the turn's end it gives back every hold the session has left.
-- `tools/pilot.py`: the brain's editing scripts over one project's folder; it calls neither
+  a session Pilot's server created on a project, so that what the call saves is credited to the
+  session, and gives it back after the call with `pilot-sync`'s report of what the record holds
+  against the project; at the turn's end it gives back every hold the session has left.
+- `tools/pilot.py`: the brain's editing scripts over one project's folder, `$PILOT_PROJECT`'s or
+  the one `--project` names, by which a chat with Pilot reads any project; it calls neither
   `pilot-sync` nor Pilot, the hook's check after its `Bash` call reporting its writes.
   `pilot.py --help` prints every verb's usage.
 - `pyproject.toml` and `uv.lock`: a uv project, whose one dependency is `pilot-dsl`, PilotApp's
@@ -169,9 +175,13 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   session outside Pilot: its kind line mapped to the chat skill, the skill's frame for it,
   `chat.md`'s conversations read as a calling session's requests in `CLAUDE.md` and the chat skill,
   and the work it starts placed by repository, never in its environment, by `rules/placement.md`,
-  which the work item's field line and a stage's brief follow, and the debrief's notice: the
-  server's in `CLAUDE.md`'s `add_item` line, placed once the pass has ended, its row carrying
-  Pilot's lines and no debrief, its form none of `add_item`'s in the fixtures'
+  which the work item's field line and a stage's brief follow, and a chat with Pilot on no
+  project: its kind line mapped to the chat skill, the skill's frame for it beside the
+  conversation's, the brief's lines as the server writes them, every project's folder read and
+  nothing changed, `CLAUDE.md`'s "Nothing of another project" holding for its writes, and a
+  `pilot.py` line naming its folder by `--project` checked as any other, and the debrief's
+  notice: the server's in `CLAUDE.md`'s `add_item` line, placed once the pass has ended, its row
+  carrying Pilot's lines and no debrief, its form none of `add_item`'s in the fixtures'
   `reference.json`, read only on a member's word in `CLAUDE.md` and the chat skill, and the place
   where the pre-rule skill says the operator reads a debrief, and Pilot's notes and alerts: the
   rule that writes one by exception alone and none of a debrief, in the same words in the pre-rule

@@ -169,6 +169,14 @@ class TestTheFrame(PilotCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         self.assertEqual(completed.stdout, LINES[5] + "\n")
 
+    def test_project_reads_a_folder_where_no_pilot_project_names_one(self) -> None:
+        completed = self.pilot(
+            "--project", str(self.folder), "items", "list", "--kind", "work", PILOT_PROJECT=None
+        )
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(completed.stdout, LINES[5] + "\n")
+
     def test_with_no_project_folder_a_verb_is_refused(self) -> None:
         completed = self.pilot("plan", "task", "list", PILOT_PROJECT=None)
 
