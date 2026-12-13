@@ -128,7 +128,8 @@ its database. The app is `pvginkel/PilotApp`.
   the one `--project` names, by which a chat with Pilot reads any project; it calls neither
   `pilot-sync` nor Pilot, the hook's check after its `Bash` call reporting its writes.
   `pilot.py --help` prints every verb's usage. `plan task add` given no `--id` numbers the task
-  one past `plan.json`'s `highest_task_number`, removed tasks counted, and is refused on a
+  one past the higher of `plan.json`'s `highest_task_number`, removed tasks counted, and the
+  listed tasks' own numbers, and is refused on a
   `plan.json` without the key, which it reads and writes back without it, as one without
   `highest_note_number`.
 - `pyproject.toml` and `uv.lock`: a uv project, whose one dependency is `pilot-dsl`, PilotApp's
