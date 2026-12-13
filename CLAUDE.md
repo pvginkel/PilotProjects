@@ -107,7 +107,9 @@ alone, and `/create`'s The server's refusal turn reads it.
   `rules/stages.md` (the workflow's stages from Pilot: the plugin's update, a slice or a work item,
   their order, taking a slice, filing it, a stage's brief, what it registers, a fate in its
   documents, how it reads your answers, what is the stage's), `rules/promote.md` (the check before
-  a promotion, and a promotion's procedure, which its brief carries).
+  a promotion, and a promotion's procedure, which its brief carries), `rules/views.md` (a view's
+  state, the dashboard's query language: a view you show, its parts, whole views, the master data
+  and a refusal).
 
 ## The box
 

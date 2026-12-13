@@ -96,9 +96,14 @@ its database. The app is `pvginkel/PilotApp`.
   item's repository, one that is no environment's own placed among those `find_repositories`
   names, work born of a conversation placed by it, a design, model and effort),
   `stages.md` (the workflow's stages from Pilot, a slice or a work item and taking a slice among
-  them) and `promote.md` (the check before a promotion, which reads the workers' runs by their
+  them), `promote.md` (the check before a promotion, which reads the workers' runs by their
   state, `held`, `starting`, `running` or `idle` holding it and `stopped` or `failed` holding
-  nothing, no job of Pilot's counted, and a promotion's procedure, which its brief carries). What
+  nothing, no job of Pilot's counted, and a promotion's procedure, which its brief carries) and
+  `views.md` (a view's state, the query language of Pilot's dashboard that the projects surface's
+  data tools read: a state the chat wrote read through `read_view` before a person sees it and a
+  link only an address a tool handed back, each part with a worked example, a handful of whole
+  views, the master data read from `describe_data` and listed nowhere in it, and how to read a
+  refusal; the chat's, which the plan skill does not apply). What
   every session shares — the server's follow-up turn, the effect lines, the facts read elsewhere,
   a repository Gitblit's mirror lacks read where `find_repositories` names among them — is
   `CLAUDE.md`'s, and the skills point at it.
@@ -194,4 +199,8 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   and an unattended project: the create skill's frame under its draft's line, the refusal turn as
   the server writes it, a notice of the server's in `CLAUDE.md`, the setup asking `## Left open`'s
   matters as decision items, and the plan skill's finish under its jobs' line, the decision put
-  without it.
+  without it, and a view's state: `rules/views.md`'s sections in their order, a state the chat
+  wrote read through `read_view` and a link an address a tool handed back, no master data listed
+  and `describe_data`'s five parts named, each part it teaches with an example and every example
+  writing parts it teaches, its whole views, a refusal read fault by fault, and the chat skill
+  applying it where the plan skill, which applies every other rule file, does not.

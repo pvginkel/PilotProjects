@@ -60,7 +60,11 @@ tree: its cwd, state, kind and brief in timeline.json and the briefs/ folder in 
 replaced one's brief file in the work item rule, the check before a promotion reading the workers'
 runs by their state in the promotion rule, which What is next points at, the chat saying the state
 as `items show` prints it, and a resume waiting on work already going, its blocks named through
-`add_researches`, which CLAUDE.md names by its arguments."""
+`add_researches`, which CLAUDE.md names by its arguments; and the tutorial of a view's state,
+rules/views.md, the chat's rule file and not the plan's: its sections, a state the chat wrote read
+through `read_view` and a link an address a tool handed back, no master data listed and
+describe_data's five parts named, each part it teaches with an example and every example writing
+parts it teaches, its whole views and a refusal read fault by fault."""
 
 import importlib.util
 import itertools
@@ -2565,7 +2569,69 @@ MAP_SECTIONS = {
     "rules/stages.md": ("the plugin's update", "a slice or a work item", "taking a slice",
                         "filing it"),
     "rules/promote.md": ("the check before a promotion", "a promotion's procedure"),
+    "rules/views.md": ("a view you show", "its parts", "whole views", "the master data",
+                       "a refusal"),
 }
+
+# The tutorial of a view's state, the dashboard's query language: the chat's rule file, which the
+# plan skill does not apply. Its sections; the rule on a view a chat shows a person (F150.20); the
+# master data it lists none of, read from describe_data's five parts; a state, as its examples
+# write one; a part it teaches, by the code spans in its bullet's lead; and the whole views it
+# writes.
+VIEWS = "rules/views.md"
+CHAT_RULE_FILES = (VIEWS,)
+VIEWS_SECTIONS = (
+    "## A view you show",
+    "## Its parts",
+    "## Whole views",
+    "## The master data",
+    "## A refusal",
+)
+VIEW_SHOWN = (
+    "A state you wrote goes through `read_view` before it is shown to a person, and a link you give"
+    " is an address a tool handed back: the `address` of the `read_view` call that read your state,"
+    " a section's `address` of `read_work` or a row's `drill`, as the tool wrote it, never a state"
+    " written by hand."
+)
+VIEWS_LIST_NONE = (
+    "is master data, read from `describe_data` when you write (The master data). This file lists"
+    " none of it: its examples name a few only to show the form.",
+    "Read the part before you write what it names, never from memory",
+)
+WHOLE_VIEWS = (
+    "A thing among its peers",
+    "Its parts in lanes",
+    "A measure over the weeks",
+    "The events by kind",
+)
+MASTER_DATA_PARTS = ("dimensions", "measures", "values", "time", "views")
+VIEWS_REFUSAL = (
+    "A fault's line opens on the part as you wrote it, then says what is wrong with it, what was"
+    " probably meant, \"Did you mean …?\", the nearest names by spelling, and what is allowed"
+    " there, the short list itself or the `describe_data` call that lists it.",
+    "Mend every fault named, from its \"Did you mean\" or from the call it names, and call again",
+    "A note is no refusal",
+)
+STATE = re.compile(r"(?:#dash/)?[a-z]+=\S*")
+TAUGHT = re.compile(r"^- \*\*(.+?)\*\*", re.MULTILINE)
+
+
+def section(text: str, heading: str) -> str:
+    """The text under a `## ` heading, up to the next one."""
+    _, _, rest = text.partition(f"\n{heading}\n")
+    found, _, _ = rest.partition("\n## ")
+    return found
+
+
+def states(text: str) -> list[str]:
+    """Every state the text writes: a code span, outside its fenced blocks, or a line of one,
+    that is parts and nothing else."""
+    lines = [line for block in FENCED.findall(text) for line in block.splitlines()]
+    return [one for one in (*code_spans(text), *lines) if STATE.fullmatch(one)]
+
+
+def parts_of(state: str) -> set[str]:
+    return {part.partition("=")[0] for part in state.removeprefix("#dash/").split("&") if part}
 
 
 class SkillsTest(unittest.TestCase):
@@ -3156,9 +3222,11 @@ class PlanSkillTest(unittest.TestCase):
                 self.assertNotIn(form, text)
         self.assertNotIn(CLAIM_NOTICE_RETIRED, text)
 
-    def test_the_plan_skill_applies_every_rule_file(self) -> None:
+    def test_the_plan_skill_applies_every_rule_file_but_the_chat_s_own(self) -> None:
         text = skill_file("plan").read_text()
         for path in sorted((ROOT / "rules").glob("*.md")):
+            if str(path.relative_to(ROOT)) in CHAT_RULE_FILES:
+                continue
             with self.subTest(path.name):
                 self.assertIn(f"`{path.relative_to(ROOT)}`", text)
 
@@ -3235,6 +3303,73 @@ class PlanSkillTest(unittest.TestCase):
         for form in OWN_ITEM_CLOSED:
             with self.subTest(form):
                 self.assertIn(form, text)
+
+
+class ViewsTest(unittest.TestCase):
+    def test_its_sections_stand_in_their_order(self) -> None:
+        text = (ROOT / VIEWS).read_text()
+        headings = [line for line in text.splitlines() if line.startswith("## ")]
+        self.assertEqual(tuple(headings), VIEWS_SECTIONS)
+
+    def test_a_state_a_chat_wrote_is_read_first_and_its_link_is_an_address_a_tool_gave(
+        self,
+    ) -> None:
+        text = (ROOT / VIEWS).read_text()
+        shown = " ".join(section(text, "## A view you show").split())
+        self.assertTrue(shown.startswith(VIEW_SHOWN))
+
+    def test_it_lists_no_master_data_and_names_where_each_part_of_it_is_read(self) -> None:
+        text = (ROOT / VIEWS).read_text()
+        flat = " ".join(text.split())
+        for form in VIEWS_LIST_NONE:
+            with self.subTest(form):
+                self.assertIn(form, flat)
+        master = section(text, "## The master data")
+        for part in MASTER_DATA_PARTS:
+            with self.subTest(part):
+                self.assertIn(f"\n- `{part}`", master)
+        outside = FENCED.sub("", text)
+        self.assertIsNone(re.search(r"^\s*\|", outside, re.MULTILINE))
+        listed = [
+            line
+            for line in outside.splitlines()
+            if re.match(r"\s*- `", line) and line not in master.splitlines()
+        ]
+        self.assertEqual(listed, [])
+
+    def test_each_part_it_teaches_has_an_example_and_each_example_writes_parts_it_teaches(
+        self,
+    ) -> None:
+        text = (ROOT / VIEWS).read_text()
+        parts = section(text, "## Its parts")
+        taught = {key for lead in TAUGHT.findall(parts) for key in code_spans(lead)}
+        self.assertTrue(taught)
+        exemplified = set().union(*(parts_of(state) for state in states(parts)))
+        self.assertEqual(taught - exemplified, set())
+        for state in states(text):
+            with self.subTest(state):
+                self.assertLessEqual(parts_of(state), taught)
+
+    def test_its_whole_views_each_write_their_state(self) -> None:
+        whole = section((ROOT / VIEWS).read_text(), "## Whole views")
+        for view in WHOLE_VIEWS:
+            with self.subTest(view):
+                _, _, rest = whole.partition(f"\n{view} — ")
+                self.assertTrue(rest)
+                self.assertTrue(states(FENCED.search(rest).group()))
+
+    def test_the_refusal_is_read_fault_by_fault(self) -> None:
+        refusal = " ".join(section((ROOT / VIEWS).read_text(), "## A refusal").split())
+        for form in VIEWS_REFUSAL:
+            with self.subTest(form):
+                self.assertIn(form, refusal)
+
+    def test_the_chat_skill_applies_it(self) -> None:
+        _, _, rest = skill_file("chat").read_text().partition("\nThe rules it applies:")
+        applied, _, _ = rest.partition("\n\n")
+        for path in CHAT_RULE_FILES:
+            with self.subTest(path):
+                self.assertIn(f"`{path}`", applied)
 
 
 class WorkItemRuleTest(unittest.TestCase):
