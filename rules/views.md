@@ -109,7 +109,7 @@ t=all&by=psession&c=project:<id>&m=cost.sum&m=calls.count&f=psession:<id>
 
 Its parts in lanes — the drill down to the thing, By the part below it: each of a Pilot session's
 turns a lane, its calls in runs and the waits between them. `read_work`'s `timeline` hands back
-this view of any thing as its `address`:
+such a view of any thing as its `address`:
 
 ```text
 t=all&dr=project:<id>@project&dr=psession:<id>@psession&by=pturn&p=lanes
@@ -123,7 +123,7 @@ t=l8&p=time,qweek&m=cost.median.psession&c=source:work
 ```
 
 The events by kind — a thing's events, and how many of each were errors. `read_work`'s
-`problems` hands back this view of any thing:
+`problems` hands back such a view of any thing:
 
 ```text
 t=all&dr=project:<id>@project&dr=psession:<id>@psession&by=event_kind&m=events.count&m=error_events.sum
