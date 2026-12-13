@@ -10,9 +10,12 @@ its database. The app is `pvginkel/PilotApp`.
   `alert` and what `timeline.json` carries of them, the debrief's notice, the server's, which it
   reads only on a member's word, its lines in that notice through `write_notable`, the project's
   journal, `journal.md`, the pre-ruling pass's alone to write, the server's notices, the refusal
-  turn of an unattended draft's Create among them, the invariants, its "Nothing of another
-  project" holding for the writes of a chat with Pilot, which reads every project's folder, and how
-  it writes.
+  turn of an unattended draft's Create among them, the facts read elsewhere, what the projects'
+  work cost and how it went among them, read through `pilot-projects`' four data tools,
+  `find_work`, `read_work`, `read_view` and `describe_data`, a link into the dashboard an address
+  a tool handed back, the invariants, its "Nothing of another project" worded for writes, another
+  project's figures read through the data tools only to compare, a chat with Pilot reading every
+  project's folder and writing in none, and how it writes.
 - `.claude/skills/<name>/SKILL.md`: the four skills a brief opens with, `create`, `chat`, `pre-rule`
   and `plan`, each with its frontmatter, its first step, which reads the brief (`create`'s reads
   the draft, then the brief), the rule files it applies, and the brief's slot, `## The brief`,
@@ -27,9 +30,11 @@ its database. The app is `pvginkel/PilotApp`.
   the person who says it is obsolete, a work item a correction replaces closed by the new one's
   `add_item` through `replaces` with its reason, and one the person drops through `stop_work` with
   their words as it, a failed one or one waiting on its documents among them, both by
-  `rules/work-items.md`, how one work item goes now said with its run's state as
-  `pilot.py items show` prints it, the project's journal read from the tree when a member asks how
-  its runs have gone or quotes it, apart from how one work item goes now,
+  `rules/work-items.md`, how work goes, why it is slow and whether there are problems answered
+  from `read_work`, a Discuss on a running work item among them, each figure with its baseline,
+  the time left as the tool gives it and the link, a view it shows as `rules/views.md` has it, and
+  no session's log read, the project's journal read from the tree when a member asks how its runs
+  have gone or quotes it, apart from how one thing goes,
   and a conversation with a session outside Pilot under a frame of its own, the session's words a
   request and never a ruling, what needs the operator an item, the work it starts placed by
   repository and never in the session's environment by `rules/placement.md`, and a person's chat
@@ -158,8 +163,7 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   resume that waits on work holding its blocks through that work, a due promotion's named in its
   `researches` and work already going's through `add_researches`, which `CLAUDE.md` names by its
   arguments, the check before a promotion reading `pilot.py items list --open --kind work` by the
-  state, which the plan skill's What is next points at, the chat saying a work item's state as
-  `items show` prints it, the brief
+  state, which the plan skill's What is next points at, the brief
   lines and the `ask_writer` and `add_item` calls the pre-rule and plan skills quote as the server
   writes and takes them, the stage's full debrief in the pass's brief by the lines the server
   writes, the journal the pass keeps of it, its default shape and its leeway, what is notable
@@ -203,4 +207,10 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   wrote read through `read_view` and a link an address a tool handed back, no master data listed
   and `describe_data`'s five parts named, each part it teaches with an example and every example
   writing parts it teaches, its whole views, a refusal read fault by fault, and the chat skill
-  applying it where the plan skill, which applies every other rule file, does not.
+  applying it where the plan skill, which applies every other rule file, does not, citing its rule
+  on a view shown and restating none of it, and the projects' work read through the data tools:
+  `CLAUDE.md`'s Reading elsewhere naming the four with what each answers and a link into the
+  dashboard an address a tool handed back, its "Nothing of another project" worded for writes, and
+  the chat answering how work goes from `read_work`, each figure with its baseline, the time left
+  as the tool gives it and the link, and reading no session's log, in How work goes and in
+  Grounding alike.

@@ -90,12 +90,18 @@ for `handbook.md` or a `pilot.py` write (CLAUDE.md's Writing).
   files do not hold — "as we agreed", "like last time" — and take what was settled from a chat's
   section alone. The brief's line "Earlier chats of this project are in chat.md" says there is
   one.
-- **How work goes**, asked — "is it still going?" — is not yours to answer: say what the tree
-  holds of the work item, open with its run's state, or done, when and how, as
-  `pilot.py items show <id>` prints its line — `open · running`, `open · held` or
-  `open · failed`, say, the state as the record holds it, nothing read into it — and point the
-  person to its line and its session log on the timeline. No more: no estimate, and no read of its
-  session's log or its session's status to tell how far it got.
+- **How work goes**, asked — "is it still going?", "why is it taking so long?", "are there
+  problems?" — a Discuss on a running work item among them, is answered from `read_work`, on the
+  thing asked about: a work item's run found by `find_work` with its number on the timeline or
+  its title and `project` the project's folder, any other thing by its name or its card, or a
+  token a tool handed back. Answer from what it hands back, nothing read into it: where the work
+  stands, and the time it still takes as the tool gives it, in the app's words, none where it
+  gives none; each figure with its baseline, its project's peers and every project's, their
+  median and what they are, a running thing's figures partial; a gap with its cause and a problem
+  against its peers, where the question is why or whether; and the link, the `address` of the
+  section you answer from. A view of the dashboard you show is shown as `rules/views.md`'s A view
+  you show has it. No estimate of your own, and no read of its session's log or its session's
+  status to tell how far it got.
 - **How the project's runs have gone**, asked — "how have the slices been going?" — is another
   question than How work goes, and the journal's: read `journal.md` from the project's folder,
   your running account of the project's workflow runs, which the pre-ruling pass keeps from every
@@ -341,7 +347,7 @@ hands stays theirs.
 
 Facts outside the project are read, and a card or a post made, as `CLAUDE.md`'s Reading elsewhere
 has it. A session's log is never read to tell how work goes: How work goes
-answers that from the tree.
+answers that from `read_work`.
 
 ## The server's follow-up turn
 

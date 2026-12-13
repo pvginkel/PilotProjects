@@ -58,13 +58,20 @@ the create skill mends the draft on, and the plan skill calling `finish` itself 
 line once the sweep is clean, the finish decision put without it; and a work item's run in the
 tree: its cwd, state, kind and brief in timeline.json and the briefs/ folder in CLAUDE.md, the
 replaced one's brief file in the work item rule, the check before a promotion reading the workers'
-runs by their state in the promotion rule, which What is next points at, the chat saying the state
-as `items show` prints it, and a resume waiting on work already going, its blocks named through
-`add_researches`, which CLAUDE.md names by its arguments; and the tutorial of a view's state,
-rules/views.md, the chat's rule file and not the plan's: its sections, a state the chat wrote read
-through `read_view` and a link an address a tool handed back, no master data listed and
-describe_data's five parts named, each part it teaches with an example and every example writing
-parts it teaches, its whole views and a refusal read fault by fault."""
+runs by their state in the promotion rule, which What is next points at, and a resume waiting on
+work already going, its blocks named through `add_researches`, which CLAUDE.md names by its
+arguments; and the tutorial of a view's state, rules/views.md, the chat's rule file and not the
+plan's: its sections, a state the chat wrote read through `read_view` and a link an address a tool
+handed back, no master data listed and describe_data's five parts named, each part it teaches with
+an example and every example writing parts it teaches, its whole views and a refusal read fault by
+fault, the chat skill citing its rule on a view shown and restating none of it; and the projects'
+work read through the data tools: CLAUDE.md's Reading elsewhere naming `find_work`, `read_work`,
+`read_view` and `describe_data` with what each answers, a thing's token, the time left as Pilot's
+app shows it and a link into the dashboard an address a tool handed back, its "Nothing of another
+project" worded for writes, another project's figures read only to compare, and the chat
+answering how work goes, why it is slow and whether there are problems from `read_work`, each
+figure with its baseline, the time left as the tool gives it and the link, and no session's log
+read, in How work goes and in Grounding alike."""
 
 import importlib.util
 import itertools
@@ -406,6 +413,36 @@ READ_WHERE_IT_SITS = (
     "read one it lacks through the fleet's `read_file` in an environment holding its checkout, the"
     " environment and the folder `find_repositories` names for it, a running one first.",
 )
+# What the projects' work cost and how it went is read through the projects surface's four data
+# tools, each named with what it answers, the token the other three take, the ETA as Pilot's app
+# shows it, and a link into the dashboard an address a tool handed back, a view written as the
+# tutorial teaches (F61.5, F150.16 to F150.21, F150.23).
+DATA_TOOLS_READ = (
+    "What the projects' work cost and how it went, this project's and every other's, is read"
+    " through `pilot-projects`' four data tools:",
+    "`find_work` finds a thing — a project, a session of Pilot's, a work item's run, a part of its"
+    " work — by its name, its card or its number, and hands back its token, `<dimension>:<key>`,"
+    " which the other three take;",
+    "`read_work` answers how a thing goes, why it is slow and whether there are problems, each"
+    " figure against its project's peers and against every project's, and the time it still takes"
+    " as Pilot's app shows it, never one of your own;",
+    "`read_view` what a view of the dashboard shows, from its state;",
+    "and `describe_data` the master data a view's state is written from, one part at a call.",
+    "A link into the dashboard is an `address` a tool handed back, and a view you write is written"
+    " as `rules/views.md` teaches.",
+)
+# The invariant is worded for writes, as P-317 words it: a session writes its own project alone
+# and reads another project's figures through the data tools only to compare, a project's chat
+# setting a thing against its project's peers and against every project's (F61.5).
+NOTHING_OF_ANOTHER_PROJECT = (
+    "- Nothing of another project is written: a session writes in its own project alone, the"
+    " folder `$PILOT_PROJECT` names.",
+    "It reads another project's figures through `pilot-projects`' data tools, `find_work`,"
+    " `read_work`, `read_view` and `describe_data`, only to compare, since those tools read every"
+    " project in every chat: a project's chat sets a thing of its own against its project's peers"
+    " and against every project's.",
+)
+NOTHING_OF_ANOTHER_PROJECT_RETIRED = "only the folder `$PILOT_PROJECT` names is this session's"
 STAGE_PLACED = (
     "The work item's `repo` is the slice's repository, a slice a conversation asked for included"
     " (`rules/placement.md`'s Work born of a conversation), its `cwd` that repository's checkout,"
@@ -475,25 +512,39 @@ PILOT_CHAT_FRAME = (
 PILOT_CHAT_IN_THE_MAP = (
     "or, in a chat with Pilot, a session on no project that reads every project and changes"
     " nothing.",
-    "- Nothing of another project: only the folder `$PILOT_PROJECT` names is this session's. A chat"
-    " with Pilot, on no project, reads every project's folder and writes in none (`/chat`'s A chat"
-    " with Pilot).",
+    "A chat with Pilot, on no project, reads every project's folder and writes in none (`/chat`'s"
+    " A chat with Pilot).",
     "A finished project's chat has none of them, nor has a chat with Pilot: each reads only.",
     "it works on `$PILOT_PROJECT`'s folder, or on the one `--project <folder>` names before the"
     " verb, as a chat with Pilot, which has none, reads a project",
 )
-# "Is it still going?" answered from the tree, as design 3 §6.3 and §11 and D054 have it: the
-# item's line and its session log pointed to, and neither its session's log nor its status read,
-# in How work goes and in Grounding alike (P-186); the line an open work item's run's state as the
-# record holds it, after `open` (F74.1).
+# How work goes, why it is slow and whether there are problems, a Discuss on a running work item
+# among them, answered from `read_work` on the thing found by `find_work` (F26.5, F61.5, P-319):
+# each figure with its baseline, the ETA as the tool gives it and none of the chat's own (F150.23),
+# and the link a section's `address`; neither its session's log nor its status read, in How work
+# goes and in Grounding alike (P-186). The answer from the tree it replaces is gone.
 HOW_WORK_GOES = (
-    "say what the tree holds of the work item, open with its run's state, or done, when and how, as"
-    " `pilot.py items show <id>` prints its line",
-    "the state as the record holds it, nothing read into it",
+    "- **How work goes**, asked — \"is it still going?\", \"why is it taking so long?\", \"are"
+    " there problems?\" — a Discuss on a running work item among them, is answered from"
+    " `read_work`, on the thing asked about:",
+    "a work item's run found by `find_work` with its number on the timeline or its title and"
+    " `project` the project's folder",
+    "Answer from what it hands back, nothing read into it:",
+    "the time it still takes as the tool gives it, in the app's words, none where it gives none;",
+    "each figure with its baseline, its project's peers and every project's, their median and what"
+    " they are, a running thing's figures partial;",
+    "and the link, the `address` of the section you answer from.",
+    "No estimate of your own, and no read of its session's log or its session's status to tell how"
+    " far it got.",
+)
+HOW_WORK_GOES_RETIRED = (
+    "is not yours to answer",
+    "say what the tree holds of the work item",
     "point the person to its line and its session log on the timeline",
-    "no read of its session's log or its session's status to tell how far it got",
 )
 LOG_NOT_FOR_HOW_WORK_GOES = "A session's log is never read to tell how work goes"
+LOG_NOT_FOR_HOW_WORK_GOES_ANSWERED = "How work goes answers that from `read_work`."
+LOG_NOT_FOR_HOW_WORK_GOES_RETIRED = "How work goes answers that from the tree."
 # What `/plan`'s An item done takes on a person's ruling, which the chat carries out in its own
 # turn on a ruling or a close it records on an item of Pilot's own: PilotApp's RecordService
 # places no item_done job for a close through the chat (item 173).
@@ -898,7 +949,7 @@ WRITE_NOTABLE_IN_THE_MAP = (
     "Written only where the stage holds something notable, as `/pre-rule`'s The debrief says.",
 )
 # The chat reads the journal from the tree when a member asks how the project's runs have gone or
-# quotes it (F169.3, F38.3), apart from How work goes, which is one work item's state now; it
+# quotes it (F169.3, F38.3), apart from How work goes, which `read_work` answers of one thing; it
 # writes none of it and reads no debrief (F52.4), Pilot's lines on a notice standing in its row.
 JOURNAL_READ_BY_THE_CHAT = (
     "is another question than How work goes, and the journal's: read `journal.md` from the"
@@ -2593,6 +2644,9 @@ VIEW_SHOWN = (
     " a section's `address` of `read_work` or a row's `drill`, as the tool wrote it, never a state"
     " written by hand."
 )
+# The chat skill cites that rule at its one home and restates none of it (F150.20).
+VIEW_SHOWN_CITED = "as `rules/views.md`'s A view you show has it"
+VIEW_SHOWN_RESTATED = ("goes through `read_view` before it is shown", "never a state written by hand")
 VIEWS_LIST_NONE = (
     "is master data, read from `describe_data` when you write (The master data). This file lists"
     " none of it: its examples name a few only to show the form.",
@@ -2839,17 +2893,22 @@ class ChatSkillTest(unittest.TestCase):
             with self.subTest(rule):
                 self.assertIn(rule, text)
 
-    def test_how_work_goes_is_answered_from_the_tree_and_grounding_agrees(self) -> None:
+    def test_how_work_goes_is_answered_from_read_work_and_grounding_agrees(self) -> None:
         text = skill_file("chat").read_text()
-        _, _, rest = text.partition("- **How work goes**")
-        passage, _, _ = rest.partition("\n## ")
+        _, found, rest = section(text, "## Reading").partition("- **How work goes**")
+        passage, _, _ = (found + rest).partition("\n- **")
         passage = " ".join(passage.split())
         for form in HOW_WORK_GOES:
             with self.subTest(form):
                 self.assertIn(form, passage)
-        _, _, rest = text.partition("\n## Grounding\n")
-        grounding, _, _ = rest.partition("\n## ")
-        self.assertIn(LOG_NOT_FOR_HOW_WORK_GOES, " ".join(grounding.split()))
+        flat = " ".join(text.split())
+        for form in (*HOW_WORK_GOES_RETIRED, LOG_NOT_FOR_HOW_WORK_GOES_RETIRED):
+            with self.subTest(form):
+                self.assertNotIn(form, flat)
+        grounding = " ".join(section(text, "## Grounding").split())
+        for form in (LOG_NOT_FOR_HOW_WORK_GOES, LOG_NOT_FOR_HOW_WORK_GOES_ANSWERED):
+            with self.subTest(form):
+                self.assertIn(form, grounding)
 
     def test_a_ruling_on_an_item_of_pilot_s_own_is_carried_out_as_an_item_done_has_it(
         self,
@@ -3370,6 +3429,15 @@ class ViewsTest(unittest.TestCase):
         for path in CHAT_RULE_FILES:
             with self.subTest(path):
                 self.assertIn(f"`{path}`", applied)
+
+    def test_the_chat_skill_cites_the_rule_on_a_view_shown_and_carries_no_copy(self) -> None:
+        chat = " ".join(skill_file("chat").read_text().split())
+        self.assertIn(VIEW_SHOWN_CITED, chat)
+        self.assertIn("## A view you show", VIEWS_SECTIONS)
+        for form in VIEW_SHOWN_RESTATED:
+            with self.subTest(form):
+                self.assertIn(form, VIEW_SHOWN)
+                self.assertNotIn(form, chat)
 
 
 class WorkItemRuleTest(unittest.TestCase):
@@ -4327,6 +4395,25 @@ class ReadingElsewhereSyntaxTest(unittest.TestCase):
         for form in READ_WHERE_IT_SITS:
             with self.subTest(form):
                 self.assertIn(form, section)
+
+    def test_claude_md_s_reading_elsewhere_reads_the_work_through_the_four_data_tools(
+        self,
+    ) -> None:
+        text = " ".join(CLAUDE.read_text().split())
+        _, _, rest = text.partition("## Reading elsewhere ")
+        section, _, _ = rest.partition(" ## ")
+        for form in DATA_TOOLS_READ:
+            with self.subTest(form):
+                self.assertIn(form, section)
+
+    def test_claude_md_s_nothing_of_another_project_is_worded_for_writes(self) -> None:
+        text = " ".join(CLAUDE.read_text().split())
+        _, _, rest = text.partition("## The invariants ")
+        invariants, _, _ = rest.partition(" ## ")
+        for form in NOTHING_OF_ANOTHER_PROJECT:
+            with self.subTest(form):
+                self.assertIn(form, invariants)
+        self.assertNotIn(NOTHING_OF_ANOTHER_PROJECT_RETIRED, text)
 
 
 class SharedHomesTest(unittest.TestCase):

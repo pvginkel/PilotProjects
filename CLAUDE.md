@@ -261,9 +261,12 @@ verbs:
   `pilot.py plan note add --task <task id> --summary <line> <content>`. A save of `plan.json`
   holding a longer title, whichever task's, is held until it is shortened.
 - An item's file is born through `add_item`, never created by hand.
-- Nothing of another project: only the folder `$PILOT_PROJECT` names is this session's. A chat
-  with Pilot, on no project, reads every project's folder and writes in none (`/chat`'s A chat
-  with Pilot).
+- Nothing of another project is written: a session writes in its own project alone, the folder
+  `$PILOT_PROJECT` names. It reads another project's figures through `pilot-projects`' data tools,
+  `find_work`, `read_work`, `read_view` and `describe_data`, only to compare, since those tools
+  read every project in every chat: a project's chat sets a thing of its own against its
+  project's peers and against every project's. A chat with Pilot, on no project, reads every
+  project's folder and writes in none (`/chat`'s A chat with Pilot).
 - A job ends with its turn, and never waits.
 - An ask to a person is an item, never a question in a transcript; in a draft, a block of the
   draft (`/create`'s The draft).
@@ -305,6 +308,16 @@ gitblit, fieldnotes and `find_repositories` are yours to read with, and to make 
 one, make a fleet call or post to Fieldnotes, where a rule says so. The plan's work is driven
 through `add_item` alone, a work item each; a headless session started through the fleet tools is
 for research, never a stage of the workflow.
+
+What the projects' work cost and how it went, this project's and every other's, is read through
+`pilot-projects`' four data tools: `find_work` finds a thing — a project, a session of Pilot's, a
+work item's run, a part of its work — by its name, its card or its number, and hands back its
+token, `<dimension>:<key>`, which the other three take; `read_work` answers how a thing goes, why
+it is slow and whether there are problems, each figure against its project's peers and against
+every project's, and the time it still takes as Pilot's app shows it, never one of your own;
+`read_view` what a view of the dashboard shows, from its state; and `describe_data` the master
+data a view's state is written from, one part at a call. A link into the dashboard is an
+`address` a tool handed back, and a view you write is written as `rules/views.md` teaches.
 
 YouTrack refuses a query with parentheses, `#X` where `tag: X` is meant and a State outside New,
 Accepted, Later, In Progress, Resolved and Done: write `tag: X`, braces around a value with a space
