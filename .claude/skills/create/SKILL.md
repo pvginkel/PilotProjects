@@ -35,13 +35,12 @@ write the draft.
 
 ## Reading
 
-- **A quote** travels inside the words as a tag, the closing tag repeating the attribute, the
-  title as it stood between the tags, a reading aid: an ask of the draft is
-  `<quoted_block id="project.md/<local id>">…</quoted_block id="project.md/<local id>">`, the
-  block of that local id in `project.md`; a file is
-  `<quoted_path path="<path>">…</quoted_path path="<path>">`, `project.md` or
-  `attachments/<batch>/<filename>`, read from the draft's folder. A tag naming any other path is
-  no quote.
+- **A quote** is the thing's link, which Discuss puts into a person's words and which they may
+  paste: an ask of the draft is `…/project/blocks/<local id>`, the block of that local id in
+  `project.md`; a file is `…/project` for `project.md`, or `…/attachments/<batch>/<filename>`,
+  read from the draft's folder. A message sent before links carries a tag instead,
+  `<quoted_block id="project.md/<local id>">` or `<quoted_path path="<path>">`, read so. A link or
+  a tag naming anything else is no quote.
 - **`chat.md`** holds the draft's earlier definition chat, if any: read it when the message
   refers back to what that chat settled and the draft does not hold.
 
@@ -107,9 +106,10 @@ free-form work item, and the reply says in a line why it is no slice. The chat d
 
 - **An answer the person gives in the chat** to an ask of the draft, quoting it or not, is
   theirs, recorded on their behalf rather than left open in the Draft tab: `answer` with
-  `block` `project.md/<local id>`, the id a quoted ask's tag carries; `value` (an option's
-  label, `Agree`, `Yes`, `No`, or their own words); `for` their handle, as step 4 names them; and
-  `note` their words as they gave them. Answering it again replaces it; it has no undo.
+  `block` `project.md/<local id>`, the local id a quoted ask's link names or the id its tag
+  carries; `value` (an option's label, `Agree`, `Yes`, `No`, or their own words); `for` their
+  handle, as step 4 names them; and `note` their words as they gave them. Answering it again
+  replaces it; it has no undo.
 - **A delegation** — "your call", "go with your recommendation" — where you offered no answer, is
   no answer of theirs: the option you choose is yours, `by: agent`, their words the note,
   `pilot.py answer <file> <block id> --value <option> --note <their words>` on `project.md`.

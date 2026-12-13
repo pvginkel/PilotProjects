@@ -102,29 +102,34 @@ TREE_FILES = {
 }
 TREE_FOLDERS = ("items/", "inbox/", "attachments/", "briefs/")
 PATH_LIKE = re.compile(r"[^\s/]*(/[^\s/]*)*(\.(md|py|json|yaml|toml)|/)")
+# An extension alone, `.md`, names no file.
+EXTENSION = re.compile(r"\.[a-z]+")
 NOT_IN_REPO = {".git", ".venv", "__pycache__", ".ruff_cache"}
 # A fenced block, its fences included: no code span, and its backticks would shift the pairing.
 FENCED = re.compile(r"^[ \t]*```.*?^[ \t]*```[^\n]*$", re.MULTILINE | re.DOTALL)
 # A person's message as PilotApp's server sends it to the chat (its ChatService and BriefService):
-# the line naming its author, a quote's three tags, and the paths a quote by path names.
+# the line naming its author, and a quote: the thing's link, which Discuss puts and a person may
+# paste, read as CLAUDE.md's Writing reads a link; the files a link names; and the three tags a
+# message sent before links carries, naming the same things by the item's id (F185.3, F185.4).
 NAMING_LINE = '"The message, from <handle> (member|not a member):"'
+QUOTE_LINK = (
+    "A quote** is the thing's link, which Discuss puts into a person's words and which they may"
+    " paste themselves; read it as `CLAUDE.md`'s Writing reads a link."
+)
+QUOTED_FILES = (
+    "A link to `handbook`, `project` or `journal` names that file, and one to"
+    " `attachments/<batch>/<filename>` the attachment, read from the project's folder,"
+    " `handbook.md` in the brief on the turn the brief opens."
+)
 QUOTE_TAGS = (
-    '`<quoted_item id="<item id>">…</quoted_item id="<item id>">`',
-    '`<quoted_block id="<item id>/<local id>">…</quoted_block id="<item id>/<local id>">`',
-    '`<quoted_path path="<path>">…</quoted_path path="<path>">`',
+    'A message sent before links carries a tag instead, `<quoted_item id="…">`,'
+    ' `<quoted_block id="…/<local id>">` or `<quoted_path path="…">`, naming the same things by'
+    " the item's id: read it so."
 )
-QUOTED_PATHS = (
-    "`handbook.md`",
-    "`project.md`",
-    "`journal.md`",
-    "`attachments/<batch>/<filename>`",
-)
-# The list as the chat skill says it, in the order of the server's pattern (PilotApp's
-# chat_service.py, QUOTE_TAG).
-QUOTED_PATHS_LISTED = (
-    "A path is the file's in the project's folder — `handbook.md`, `project.md`, `journal.md` or"
-    " `attachments/<batch>/<filename>` — and you read it from there, `handbook.md` in the brief on"
-    " the turn the brief opens; a tag naming any other path is no quote."
+QUOTE_TAGS_RETIRED = (
+    "travels inside the words as a tag",
+    "a tag naming any other path is no quote",
+    "A further tag's item",
 )
 # The server names a message's author only when the message before was another person's, so the
 # chat skill takes a message without the line, and a ruling's `for`, from the latest such line.
@@ -247,15 +252,16 @@ HANDBOOK_AGAIN_ON_A_LATER_FIRING = (
 # QUOTED_BLOCK_HEADING, the item of the message's first tag, ChatService's `_quote`), and the
 # opening brief what changed since the latest earlier chat closed (CHANGED_HEADING).
 QUOTED_IN_THE_MESSAGE = (
-    "The item the message's first tag names, an item's or a block's, comes in the message itself,"
-    " the brief's and a later one's alike, before the line naming its author and the words",
+    "The item that the message's first link to an item or a block of this project names comes in"
+    " the message itself, the brief's and a later one's alike, before the line naming its author"
+    " and the words",
     "`The item the message quotes, as it stands now:`",
     "`The item whose block <local id> the message quotes, as it stands now:`",
     "then the item's line as `pilot.py items list` prints it, open, a work item's with its run's"
     " state after it, or `done <at> (<cause> by <handle>)`",
     "`<local id> · <kind>[ · <its section's heading>] · <answer line>`",
     "no `pilot.py items list` and no read of `timeline.json` finds it",
-    "A further tag's item the message does not carry: `pilot.py items show <id>` reads it.",
+    "A further link's item the message does not carry: `pilot.py items show <number>` reads it.",
     "after the item the words quote, as it stands, when they quote one (Reading's A quote)",
 )
 CHANGED_SINCE = (
@@ -462,6 +468,9 @@ PILOT_CHAT_READS_ONLY = (
     ' the project\'s chat or the person."'
 )
 PILOT_CHAT_MESSAGE = '"The message, from <handle>:"'
+# The line with the stage's address between them, which a link puts a project's folder after
+# (BriefService's STAGE_ADDRESS, F185.4).
+PILOT_CHAT_ADDRESS = '"The stage\'s address: https://<stage>/projects/"'
 # CLAUDE.md maps the kind to the chat skill, under the skill's section for it, and its brief
 # carries no project's state.
 PILOT_CHAT_MAPPED = (
@@ -484,8 +493,9 @@ PILOT_CHAT_FRAME = (
     f"The brief's kind line says so: {PILOT_CHAT_KIND_LINE}.",
     "in a session on no project: no `$PILOT_PROJECT`, no `pilot-store`, and your working directory"
     " this repo's root",
-    f"Under the kind line stands the line that you read only, {PILOT_CHAT_READS_ONLY}, then the"
-    f" line {PILOT_CHAT_MESSAGE} and the person's words.",
+    f"Under the kind line stands the stage's address, {PILOT_CHAT_ADDRESS}, which a link puts a"
+    " project's folder after (`CLAUDE.md`'s Writing), then the line that you read only,"
+    f" {PILOT_CHAT_READS_ONLY}, then the line {PILOT_CHAT_MESSAGE} and the person's words.",
     "A later message is its words alone, after that line when the chat's message before was"
     " another person's",
     "The line names no standing: the chat is no project's",
@@ -636,11 +646,17 @@ OFFERED_ANSWER_RETIRED = "you added it. The chat asks no closed question"
 # `project.md/<local id>`, the id pilot-store's `answer` takes for it, or a file by its path — and
 # its brief names the person who started the draft, the first message's author unless the line
 # names another.
-DRAFT_QUOTE_TAGS = (
-    '`<quoted_block id="project.md/<local id>">…</quoted_block id="project.md/<local id>">`',
-    '`<quoted_path path="<path>">…</quoted_path path="<path>">`',
+DRAFT_QUOTE = (
+    "A quote** is the thing's link, which Discuss puts into a person's words and which they may"
+    " paste: an ask of the draft is `…/project/blocks/<local id>`, the block of that local id in"
+    " `project.md`; a file is `…/project` for `project.md`, or `…/attachments/<batch>/<filename>`,"
+    " read from the draft's folder.",
+    'A message sent before links carries a tag instead, `<quoted_block id="project.md/<local id>">`'
+    ' or `<quoted_path path="<path>">`, read so.',
+    "A link or a tag naming anything else is no quote.",
+    "`block` `project.md/<local id>`, the local id a quoted ask's link names or the id its tag"
+    " carries",
 )
-DRAFT_QUOTED_PATHS = ("`project.md`", "`attachments/<batch>/<filename>`")
 DRAFT_LATEST_NAMING = (
     "A message without that line is from the person the latest such line named, the brief's"
     " included, and with none so far from the person who started the draft.",
@@ -826,7 +842,8 @@ NOTABLE_WRITTEN = (
     "A later call replaces the lines standing, a Retry's included, so that one call holds all you"
     " have to say.",
     "with no heading of its own over them and nothing saying which work item they are about",
-    '`<quoted_path path="journal.md">…</quoted_path path="journal.md">`',
+    "A line may point at the journal by its link, the project's link then `journal`, which the app"
+    " draws as the journal's name and opens.",
 )
 PLANNING_JOURNALS_ONLY = (
     "5. **A planning's pass journals only.** The notice is placed once the pass after the run has"
@@ -955,7 +972,7 @@ JOURNAL_READ_BY_THE_CHAT = (
     "is another question than How work goes, and the journal's: read `journal.md` from the"
     " project's folder, your running account of the project's workflow runs, which the pre-ruling"
     " pass keeps from every stage's debrief (`/pre-rule`'s The debrief), and answer from it; a"
-    " Discuss on it quotes it by its path (A quote).",
+    " Discuss on it quotes it by its link (A quote).",
     "No chat's brief carries it, so it is read from the tree each time it is asked about or quoted.",
     "Where it is empty, no stage has been journalled yet: say so.",
     "It is the pass's to write, never the chat's.",
@@ -1839,6 +1856,38 @@ SETUP_HANDBOOK = (
     "a ruled ask's outcome as a plain rule line",
     "that the write landed is not enough",
 )
+# The setup's plan: its tasks numbered by pilot.py, each add's answer naming the id, where the
+# setup gave the ids itself (DB 693).
+SETUP_TASK_IDS = (
+    "the tasks as the chat agreed them, in its order, with the ids `pilot.py` gives them —"
+    " `pilot.py plan task add --title <text>`, its answer naming the id —"
+)
+SETUP_TASK_IDS_RETIRED = "with ids you give"
+# A thing of Pilot's named by its link, written short from the line the brief carries, and a link
+# a person gives read as what it names, the id deciding, in CLAUDE.md's Writing (F185.3, F185.4);
+# and pilot.py's task add, which numbers a task past the plan's highest given no id (DB 693).
+WRITING_A_LINK = (
+    "A thing of Pilot's — a plan task, a plan note, an item, a block, the project's own documents,"
+    " an attachment, another project's thing — is named by its link, written short: the project's"
+    " link your brief gives, then the thing's path with the ids `pilot.py` prints, `items/271`,"
+    " `items/271/blocks/D2`, `plan/t5`, `plan/notes/n64`, `handbook`,"
+    " `attachments/2/tide-chart.pdf`.",
+    "On no project your brief gives the stage's address instead, and the link puts the project's"
+    " folder before the path.",
+    "You never compose the address, and you write no name beside the link: the app draws it as the"
+    " thing's name.",
+    "A block of the document you are writing is `[D2](#D2)`.",
+    "A card, a commit, a slice number and a run's own ids stay as written.",
+    "A link a person gives you names what its path names in that project's folder, `.md` added,"
+    " and `items/<number>` the item of that number whichever folder its file is in; the words after"
+    " an id are a reading aid, and the id decides.",
+)
+TASK_ADD_NUMBERED = (
+    "- `pilot.py plan task add [--id <task id>] --title <text> [--status pending|in_progress|done]"
+    " [--before <task id>|--after <task id>]`: add a task to the plan, last unless placed; given no"
+    " `--id`, it is numbered one past the plan's highest task number, removed tasks counted, and its"
+    " answer names the id"
+)
 # A work item's add_item fields and its brief, at home in one rule file that the skills starting
 # work cite and none copies.
 WORK_ITEMS = "rules/work-items.md"
@@ -1895,8 +1944,8 @@ GRANTS_APPENDED = (
 GRANTS_APPENDED_TO_THE_BRIEF = (
     "Pilot's server appends the rest to every work item's brief, a stage's and a promotion's"
     " included: the plan task it serves, the switch with the grants text it selects, read from"
-    " `rules/grants.md`'s In a worker's brief, the work's topic branch written into it, and the"
-    " handbook.",
+    " `rules/grants.md`'s In a worker's brief, the work's topic branch written into it, the"
+    " project's link, and the handbook.",
     "The brief you write is the work's own part alone: never copy the grants text or write the"
     " work's topic branch into it, and never paste the handbook.",
     "then the task in a line and the ticket, and nothing of what to do",
@@ -2484,9 +2533,11 @@ def code_spans(text: str) -> list[str]:
 
 def cited_paths(text: str) -> list[str]:
     """Every path-like word of the text's code spans, outside its fenced blocks: a file name
-    with an extension, or a folder ending in a slash."""
+    with an extension, never the extension alone, or a folder ending in a slash."""
     words = (word for span in code_spans(text) for word in span.split())
-    return [word for word in words if PATH_LIKE.fullmatch(word)]
+    return [
+        word for word in words if PATH_LIKE.fullmatch(word) and not EXTENSION.fullmatch(word)
+    ]
 
 
 def quoted_commands(text: str) -> list[str]:
@@ -2863,11 +2914,16 @@ class PassagesTest(unittest.TestCase):
 
 
 class ChatSkillTest(unittest.TestCase):
-    def test_the_chat_skill_reads_the_naming_line_and_every_quote_tag(self) -> None:
+    def test_the_chat_skill_reads_the_naming_line_a_quote_s_link_and_an_old_message_s_tags(
+        self,
+    ) -> None:
         text = " ".join(skill_file("chat").read_text().split())
-        for form in (NAMING_LINE, *QUOTE_TAGS, *QUOTED_PATHS, QUOTED_PATHS_LISTED):
+        for form in (NAMING_LINE, QUOTE_LINK, QUOTED_FILES, QUOTE_TAGS):
             with self.subTest(form):
                 self.assertIn(form, text)
+        for form in QUOTE_TAGS_RETIRED:
+            with self.subTest(form):
+                self.assertNotIn(form, text)
 
     def test_the_chat_reads_the_journal_from_the_tree_when_asked_how_the_runs_have_gone(
         self,
@@ -3096,10 +3152,15 @@ class CreateSkillTest(unittest.TestCase):
     def setUp(self) -> None:
         self.text = " ".join(skill_file("create").read_text().split())
 
-    def test_the_create_skill_reads_the_naming_line_and_the_draft_s_quote_tags(self) -> None:
-        for form in (NAMING_LINE, *DRAFT_QUOTE_TAGS, *DRAFT_QUOTED_PATHS):
+    def test_the_create_skill_reads_the_naming_line_a_quote_s_link_and_an_old_message_s_tags(
+        self,
+    ) -> None:
+        for form in (NAMING_LINE, *DRAFT_QUOTE):
             with self.subTest(form):
                 self.assertIn(form, self.text)
+        for form in QUOTE_TAGS_RETIRED:
+            with self.subTest(form):
+                self.assertNotIn(form, self.text)
         self.assertNotIn("journal", self.text)
 
     def test_the_create_skill_takes_for_from_the_latest_naming_line_or_the_starter(self) -> None:
@@ -3167,6 +3228,13 @@ class PlanSkillTest(unittest.TestCase):
         for rule in SETUP_HANDBOOK:
             with self.subTest(rule):
                 self.assertIn(rule, text)
+
+    def test_the_setup_adds_its_tasks_with_the_ids_pilot_py_gives_them(self) -> None:
+        text = skill_file("plan").read_text()
+        _, _, rest = text.partition("\n## The setup\n")
+        setup, _, _ = rest.partition("\n## ")
+        self.assertIn(SETUP_TASK_IDS, " ".join(setup.split()))
+        self.assertNotIn(SETUP_TASK_IDS_RETIRED, text)
 
     def test_the_plan_skill_names_each_mode_by_its_kind_line(self) -> None:
         text = " ".join(skill_file("plan").read_text().split())
@@ -4417,6 +4485,18 @@ class ReadingElsewhereSyntaxTest(unittest.TestCase):
 
 
 class SharedHomesTest(unittest.TestCase):
+    def test_claude_md_s_writing_names_a_thing_by_its_short_link_and_reads_one_given(
+        self,
+    ) -> None:
+        text = CLAUDE.read_text()
+        _, _, rest = text.partition("\n## Writing\n")
+        writing, _, _ = rest.partition("\n## ")
+        writing = " ".join(writing.split())
+        for form in WRITING_A_LINK:
+            with self.subTest(form):
+                self.assertIn(form, writing)
+        self.assertIn(TASK_ADD_NUMBERED, " ".join(text.split()))
+
     def test_claude_md_holds_what_every_session_shares_and_the_skills_point_at_it(self) -> None:
         claude = " ".join(CLAUDE.read_text().split())
         shared = (FOLLOW_UP, EFFECT_LINES, *READ_ELSEWHERE, *PROSE_ITEM_AND_COPY, *DRAFT_EXCEPTIONS)
@@ -4577,7 +4657,7 @@ class PathCheckTest(unittest.TestCase):
         self.assertEqual(
             cited_paths(
                 "`rules/grants.md`, `cexec python uv run tools/pilot.py <verb> …`, `items/`,"
-                " `owner/Name`, `--project`, `$PILOT_PROJECT`, `<environment>:<path>`"
+                " `owner/Name`, `--project`, `$PILOT_PROJECT`, `<environment>:<path>`, `.md`"
             ),
             ["rules/grants.md", "tools/pilot.py", "items/"],
         )

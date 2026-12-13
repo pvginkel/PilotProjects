@@ -192,7 +192,7 @@ class TestTheFrame(PilotCase):
 
     def test_a_usage_error_exits_2_naming_the_flag_and_writes_nothing(self) -> None:
         for args, flag in (
-            (("plan", "task", "add", "--title", "Bake"), "--id"),
+            (("plan", "task", "add", "--id", "t4"), "--title"),
             (
                 ("plan", "task", "add", "--id", "t4", "--title", "Bake", "--status", "later"),
                 "--status",
@@ -245,7 +245,7 @@ class TestTheFrame(PilotCase):
                 "pilot.py items show <id|path|seq> [--brief]",
                 "pilot.py items get <seq>",
                 (
-                    "pilot.py plan task add --id <task id> --title <text>"
+                    "pilot.py plan task add [--id <task id>] --title <text>"
                     " [--status pending|in_progress|done] [--before <task id>|--after <task id>]"
                 ),
                 "pilot.py plan task set <task id> [--title <text>] [--status pending|in_progress|done]",
@@ -1020,6 +1020,7 @@ class TestPlanTask(PilotCase):
         expected["tasks"].append(
             {"id": "t4", "title": "Crème brûlée cards", "status": "pending", "notes": []}
         )
+        expected["highest_task_number"] = 4
         self.assertEqual(self.plan_path.read_text(), canonical(expected))
 
     def test_add_places_the_task_before_or_after_another_with_its_status(self) -> None:
@@ -1062,6 +1063,107 @@ class TestPlanTask(PilotCase):
         ):
             with self.subTest(args=args):
                 self.assert_refused("plan", "task", "add", *args, says=(says,))
+
+    def test_add_without_an_id_numbers_the_task_past_the_plan_s_highest_removed_ones_counted(
+        self,
+    ) -> None:
+        """t4 to t7 were removed: the next task is t8, the mark moves with
+        it, and the task removed after it leaves the mark where it is."""
+        self.put_plan({**self.fixture_plan, "highest_task_number": 7})
+
+        completed = self.pilot("plan", "task", "add", "--title", "Bake", "--after", "t1")
+
+        self.assert_written(completed)
+        self.assertEqual(completed.stdout, "task t8 added, after t1: Bake (pending)\n")
+        self.assertEqual([task["id"] for task in self.plan()["tasks"]], ["t1", "t8", "t2", "t3"])
+        self.assertEqual(self.plan()["highest_task_number"], 8)
+        self.assertEqual(list(self.plan())[-1], "highest_task_number")
+
+        self.assert_written(self.pilot("plan", "task", "remove", "t8"))
+        self.assertEqual(self.plan()["highest_task_number"], 8)
+        completed = self.pilot("plan", "task", "add", "--title", "Ice", "--status", "done")
+
+        self.assert_written(completed)
+        self.assertEqual(completed.stdout, "task t9 added, last: Ice (done)\n")
+        self.assertEqual(self.plan()["highest_task_number"], 9)
+
+    def test_add_without_an_id_takes_a_task_s_number_over_the_mark_and_no_id_of_another_form(
+        self,
+    ) -> None:
+        """A task the mark has not counted yet, `t07` read as 7, and ids that
+        carry no `t<k>`, which count for nothing."""
+        for ids, mark, issued in (
+            (["t07"], 2, "t8"),
+            (["t12", "t3"], 4, "t13"),
+            (["task-40", "t4a", "T9", "t²", "t"], 2, "t3"),
+        ):
+            with self.subTest(ids=ids):
+                plan = json.loads(canonical(self.fixture_plan))
+                plan["highest_task_number"] = mark
+                plan["tasks"] = [
+                    {"id": task_id, "title": "Bake", "status": "pending", "notes": []}
+                    for task_id in ids
+                ]
+                self.put_plan(plan)
+
+                completed = self.pilot("plan", "task", "add", "--title", "Ice")
+
+                self.assert_written(completed)
+                self.assertEqual(completed.stdout, f"task {issued} added, last: Ice (pending)\n")
+                self.assertEqual(self.plan()["highest_task_number"], int(issued[1:]))
+
+    def test_add_with_an_id_raises_the_mark_to_its_number_and_never_lowers_it(self) -> None:
+        for task_id, mark in (("t9", 9), ("t5", 9), ("bake", 9), ("t010", 10)):
+            with self.subTest(task_id=task_id):
+                completed = self.pilot("plan", "task", "add", "--id", task_id, "--title", "Bake")
+
+                self.assert_written(completed)
+                self.assertEqual(completed.stdout, f"task {task_id} added, last: Bake (pending)\n")
+                self.assertEqual(self.plan()["highest_task_number"], mark)
+
+        completed = self.pilot("plan", "task", "add", "--title", "Ice")
+
+        self.assert_written(completed)
+        self.assertEqual(completed.stdout, "task t11 added, last: Ice (pending)\n")
+
+    def test_a_plan_without_the_task_mark_is_written_without_it_and_an_add_needs_an_id(
+        self,
+    ) -> None:
+        """A plan.json the server rendered before it kept the task mark, the
+        note's mark with it or not: an add with no id is refused, since its
+        removed tasks are not known, and every other write leaves the key
+        out."""
+        for dropped in (("highest_task_number",), ("highest_note_number", "highest_task_number")):
+            with self.subTest(dropped=dropped):
+                plan = json.loads(canonical(self.fixture_plan))
+                for key in dropped:
+                    del plan[key]
+                self.put_plan(plan)
+                kept = [key for key in self.fixture_plan if key not in dropped]
+
+                self.assert_refused(
+                    "plan",
+                    "task",
+                    "add",
+                    "--title",
+                    "Bake",
+                    says=(
+                        "--id: plan.json has no `highest_task_number`, which counts the plan's"
+                        " removed tasks, so no number past them is known: give the task's id,",
+                    ),
+                )
+                completed = self.pilot("plan", "task", "add", "--id", "t4", "--title", "Bake")
+
+                self.assert_written(completed)
+                self.assertEqual(completed.stdout, "task t4 added, last: Bake (pending)\n")
+                self.assertEqual(list(self.plan()), kept)
+                self.assert_written(self.pilot("plan", "task", "remove", "t4"))
+                self.assert_written(
+                    self.pilot("plan", "note", "add", "--summary", "Units", "Cups.")
+                )
+                self.assertEqual(list(self.plan()), kept)
+                listed = self.pilot("plan", "task", "list")
+                self.assertEqual(listed.returncode, 0, listed.stderr)
 
     def test_move_places_the_task_before_or_after_another(self) -> None:
         for args, order in (
@@ -1179,6 +1281,7 @@ class TestPlanTask(PilotCase):
 
     def test_a_writer_leaves_a_plan_canonical_in_the_record_s_order(self) -> None:
         shuffled = {
+            "highest_task_number": 3,
             "highest_note_number": 2,
             "notes": self.fixture_plan["notes"],
             "tasks": [
@@ -1208,9 +1311,10 @@ class TestPlanTask(PilotCase):
             (canonical({**self.fixture_plan, "repo": 5}), "`repo` of the plan is not a string"),
             *(
                 (
-                    canonical({**self.fixture_plan, "highest_note_number": mark}),
-                    "plan.json: `highest_note_number` of the plan is not a whole number",
+                    canonical({**self.fixture_plan, key: mark}),
+                    f"plan.json: `{key}` of the plan is not a whole number",
                 )
+                for key in ("highest_note_number", "highest_task_number")
                 for mark in ("7", None, True, 2.0, -5)
             ),
             (canonical(titled), "plan.json: `title` of a task is not a string"),
@@ -1310,7 +1414,7 @@ class TestPlanNote(PilotCase):
         self.assertTrue(completed.stdout.startswith("note n8 added on the plan\n"))
         self.assertEqual([note["id"] for note in self.plan()["notes"]], ["n2", "n8"])
         self.assertEqual(self.plan()["highest_note_number"], 8)
-        self.assertEqual(list(self.plan())[-1], "highest_note_number")
+        self.assertEqual(list(self.plan())[-2:], ["highest_note_number", "highest_task_number"])
 
         self.assert_written(self.pilot("plan", "note", "strike", "n8"))
         self.assertEqual(self.plan()["highest_note_number"], 8)
@@ -1355,7 +1459,9 @@ class TestPlanNote(PilotCase):
         self.assertTrue(completed.stdout.startswith("note n3 added on the plan\n"))
         self.assertNotIn("highest_note_number", self.plan())
         self.assert_written(self.pilot("plan", "task", "set", "t3", "--status", "in_progress"))
-        self.assertEqual(list(self.plan()), ["ticket", "repo", "tasks", "notes"])
+        self.assertEqual(
+            list(self.plan()), ["ticket", "repo", "tasks", "notes", "highest_task_number"]
+        )
         listed = self.pilot("plan", "note", "list")
         self.assertEqual(listed.returncode, 0, listed.stderr)
         self.assertIn("n3 · plan · Units\n", listed.stdout)

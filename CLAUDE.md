@@ -232,8 +232,9 @@ verbs:
   the item and its alert, a wait's firings, a done item's note
 - `pilot.py items get`: the item's fields as timeline.json has them, by its number on the
   timeline, its seq
-- `pilot.py plan task add --id <task id> --title <text> [--status pending|in_progress|done] [--before <task id>|--after <task id>]`:
-  add a task to the plan, last unless placed
+- `pilot.py plan task add [--id <task id>] --title <text> [--status pending|in_progress|done] [--before <task id>|--after <task id>]`:
+  add a task to the plan, last unless placed; given no `--id`, it is numbered one past the plan's
+  highest task number, removed tasks counted, and its answer names the id
 - `pilot.py plan task set <task id> [--title <text>] [--status pending|in_progress|done]`:
   change a task's title, status or both
 - `pilot.py plan task remove <task id>`:
@@ -280,6 +281,17 @@ Every document and item you write, and every answer line, follows the format ski
 `add_item`'s `markdown` or at the path `add_item` returns, a block's answer line by hand, or the
 draft. Not for `handbook.md`, `journal.md`, `plan.json`'s notes or a `pilot.py` write: `pilot.py`
 writes its answer lines and notes in their format itself.
+
+A thing of Pilot's — a plan task, a plan note, an item, a block, the project's own documents, an
+attachment, another project's thing — is named by its link, written short: the project's link your
+brief gives, then the thing's path with the ids `pilot.py` prints, `items/271`,
+`items/271/blocks/D2`, `plan/t5`, `plan/notes/n64`, `handbook`, `attachments/2/tide-chart.pdf`. On
+no project your brief gives the stage's address instead, and the link puts the project's folder
+before the path. You never compose the address, and you write no name beside the link: the app
+draws it as the thing's name. A block of the document you are writing is `[D2](#D2)`. A card, a
+commit, a slice number and a run's own ids stay as written. A link a person gives you names what
+its path names in that project's folder, `.md` added, and `items/<number>` the item of that number
+whichever folder its file is in; the words after an id are a reading aid, and the id decides.
 
 ## Memory
 

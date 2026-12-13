@@ -303,9 +303,8 @@ What you do with it, in this order:
    The notice shows them right under the stages' times, with no heading of its own over them and
    nothing saying which work item they are about, above the debriefs, which stand closed under
    Details: write them to be read first and alone, the lead first, naming the stage a line is
-   about where the notice carries more than one. A line may point at the journal by the tag
-   `<quoted_path path="journal.md">…</quoted_path path="journal.md">`, which the app draws as a
-   chip that opens it.
+   about where the notice carries more than one. A line may point at the journal by its link, the
+   project's link then `journal`, which the app draws as the journal's name and opens.
 5. **A planning's pass journals only.** The notice is placed once the pass after the run has
    ended, and carries both stages: what a planning holds goes into its journal entry, and the pass
    after the run, whose brief carries that entry, writes the lines on both. After the turn of a

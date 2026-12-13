@@ -15,7 +15,9 @@ its database. The app is `pvginkel/PilotApp`.
   `find_work`, `read_work`, `read_view` and `describe_data`, a link into the dashboard an address
   a tool handed back, the invariants, its "Nothing of another project" worded for writes, another
   project's figures read through the data tools only to compare, a chat with Pilot reading every
-  project's folder and writing in none, and how it writes.
+  project's folder and writing in none, and how it writes, a thing of Pilot's named by its link,
+  written short from the line the brief carries, and a link a person gives read as the thing it
+  names, the id deciding.
 - `.claude/skills/<name>/SKILL.md`: the four skills a brief opens with, `create`, `chat`, `pre-rule`
   and `plan`, each with its frontmatter, its first step, which reads the brief (`create`'s reads
   the draft, then the brief), the rule files it applies, and the brief's slot, `## The brief`,
@@ -23,7 +25,9 @@ its database. The app is `pvginkel/PilotApp`.
   project's state — the plan's tasks not done, the open items, the open notes whole — and the
   handbook from the brief on the turn it opens, with no listing run for them and no read of
   `handbook.md` first, and read the state fresh through `pilot.py`'s listings on a later turn,
-  which carries none; the chat takes the item a message quotes from the message. Between them, `chat`'s body is the project's chat's procedure on
+  which carries none; the chat takes the item a message quotes from the message, a quote being
+  the thing's link, which Discuss puts and a person may paste, and an old message's tag read as
+  before. Between them, `chat`'s body is the project's chat's procedure on
   Pilot's `pilot-store` tools and the brief the server composes, a ruling it records on an item of
   Pilot's own carried out in its own turn, with no job after it, an action of one the person hands
   to a worker claimed for that work item, an ask of Pilot's own called off through `cancel_ask` for
@@ -62,8 +66,9 @@ its database. The app is `pvginkel/PilotApp`.
   may post named in nothing the operator reads, and the pass after the writer
   answered, which asks nothing, then its hand-on to `plan` with no arguments, the brief read where
   the session opened with it, and `plan`'s the plan's upkeep in its modes, in the order a job
-  meets them: the setup, the first job at Create project, which asks what an unattended draft's
-  `## Left open` records as a decision item each; an action of Pilot's done, the `done` of
+  meets them: the setup, the first job at Create project, which adds the plan's tasks with the ids
+  `pilot.py` gives them and asks what an unattended draft's `## Left open` records as a decision
+  item each; an action of Pilot's done, the `done` of
   a claimed action after a turn of its run, of a worker's document or of an item of Pilot's own,
   which that `done` closes on
   its last open block, one left undone given Pilot's note on the block while its run still holds it,
@@ -122,7 +127,10 @@ its database. The app is `pvginkel/PilotApp`.
 - `tools/pilot.py`: the brain's editing scripts over one project's folder, `$PILOT_PROJECT`'s or
   the one `--project` names, by which a chat with Pilot reads any project; it calls neither
   `pilot-sync` nor Pilot, the hook's check after its `Bash` call reporting its writes.
-  `pilot.py --help` prints every verb's usage.
+  `pilot.py --help` prints every verb's usage. `plan task add` given no `--id` numbers the task
+  one past `plan.json`'s `highest_task_number`, removed tasks counted, and is refused on a
+  `plan.json` without the key, which it reads and writes back without it, as one without
+  `highest_note_number`.
 - `pyproject.toml` and `uv.lock`: a uv project, whose one dependency is `pilot-dsl`, PilotApp's
   block DSL (`backend/packages/pilot-dsl`), taken from GitHub at the commit `uv.lock` pins. A change
   to the grammar in PilotApp moves the pin by hand: the commit in `pyproject.toml`, then
@@ -213,4 +221,9 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   dashboard an address a tool handed back, its "Nothing of another project" worded for writes, and
   the chat answering how work goes from `read_work`, each figure with its baseline, the time left
   as the tool gives it and the link, and reading no session's log, in How work goes and in
-  Grounding alike.
+  Grounding alike, and a thing's link: `CLAUDE.md`'s Writing naming a thing by its short link and
+  reading one a person gives, and its line of `plan task add`, which numbers a task given no
+  `--id`; a quote read as the thing's link in the chat and create skills, an old message's tags
+  read so and their old wording gone; a debrief's line pointing at the journal by its link; the
+  setup adding its tasks with the ids `pilot.py` gives them; the stage's address in a chat with
+  Pilot's frame; and the project's link in what Pilot's server appends to a work item's brief.

@@ -58,27 +58,24 @@ for `handbook.md` or a `pilot.py` write (CLAUDE.md's Writing).
   tasks, the open items, the notes — is read fresh, through `pilot.py plan task list`,
   `pilot.py plan note list` and `pilot.py items list --open`, never taken from the opening
   brief's state; `handbook.md` is read again on the server's notice that it changed (step 3).
-- **A quote** travels inside the words as a tag, the closing tag repeating the attribute, the
-  title as it stood between the tags, a reading aid:
-  `<quoted_item id="<item id>">…</quoted_item id="<item id>">`,
-  `<quoted_block id="<item id>/<local id>">…</quoted_block id="<item id>/<local id>">` or
-  `<quoted_path path="<path>">…</quoted_path path="<path>">`. The item the message's first tag
-  names, an item's or a block's, comes in the message itself, the brief's and a later one's alike,
-  before the line naming its author and the words: `The item the message quotes, as it stands
-  now:`, or `The item whose block <local id> the message quotes, as it stands now:`, then the
-  item's line as `pilot.py items list` prints it, open, a work item's with its run's state after
-  it, or `done <at> (<cause> by <handle>)`, then
-  a line per block, `<local id> · <kind>[ · <its section's heading>] · <answer line>`. That is the
-  item as the record holds it when the message is sent, and you take it from there: no
-  `pilot.py items list` and no read of `timeline.json` finds it. Its file, at the path its line
-  names, holds the prose; and
+- **A quote** is the thing's link, which Discuss puts into a person's words and which they may
+  paste themselves; read it as `CLAUDE.md`'s Writing reads a link. The item that the message's
+  first link to an item or a block of this project names comes in the message itself, the brief's
+  and a later one's alike, before the line naming its author and the words: `The item the message
+  quotes, as it stands now:`, or `The item whose block <local id> the message quotes, as it stands
+  now:`, then the item's line as `pilot.py items list` prints it, open, a work item's with its
+  run's state after it, or `done <at> (<cause> by <handle>)`, then a line per block,
+  `<local id> · <kind>[ · <its section's heading>] · <answer line>`. That is the item as the record
+  holds it when the message is sent, and you take it from there: no `pilot.py items list` and no
+  read of `timeline.json` finds it. Its file, at the path its line names, holds the prose; and
   `pilot.py items show <id>` prints the item's line and its blocks with their answer lines, your
   note under the block it stands on, and your note on the item and its alert: a block quoted from
-  the app, a Discuss's, is read with your note on it. A further tag's item the message does not
-  carry: `pilot.py items show <id>` reads it. A path is the file's in the project's folder
-  — `handbook.md`, `project.md`, `journal.md` or `attachments/<batch>/<filename>` — and you read
-  it from there, `handbook.md` in the brief on the turn the brief opens; a tag naming any other
-  path is no quote.
+  the app, a Discuss's, is read with your note on it. A further link's item the message does not
+  carry: `pilot.py items show <number>` reads it. A link to `handbook`, `project` or `journal`
+  names that file, and one to `attachments/<batch>/<filename>` the attachment, read from the
+  project's folder, `handbook.md` in the brief on the turn the brief opens. A message sent before
+  links carries a tag instead, `<quoted_item id="…">`, `<quoted_block id="…/<local id>">` or
+  `<quoted_path path="…">`, naming the same things by the item's id: read it so.
 - **`chat.md`** holds every chat of the project and, beside them, every conversation with a
   session outside Pilot, oldest first, each under a heading of its own. A chat stands under "##
   Chat · opened <stamp>": the people's messages, Pilot's replies and the effect lines where their
@@ -106,7 +103,7 @@ for `handbook.md` or a `pilot.py` write (CLAUDE.md's Writing).
   question than How work goes, and the journal's: read `journal.md` from the project's folder,
   your running account of the project's workflow runs, which the pre-ruling pass keeps from every
   stage's debrief (`/pre-rule`'s The debrief), and answer from it; a Discuss on it quotes it by
-  its path (A quote). No chat's brief carries it, so it is read from the tree each time it is
+  its link (A quote). No chat's brief carries it, so it is read from the tree each time it is
   asked about or quoted. Where it is empty, no stage has been journalled yet: say so. It is the
   pass's to write, never the chat's. A debrief itself is in no file, and you read none. A
   debrief's notice a message quotes has no file either: your lines on the debriefs it carries are
@@ -302,16 +299,17 @@ differences:
 The brief's kind line says so: `Pilot's brief · a chat with Pilot · <UTC stamp>`. A person talks
 to you, Pilot's brain, about any project or the fleet, in a session on no project: no
 `$PILOT_PROJECT`, no `pilot-store`, and your working directory this repo's root. Under the kind
-line stands the line that you read only, "You read only — no `pilot-store`, nothing under `/work`
-you can write. Answer from the tree, the records and the fleet tools; what you would change, say
-so and name where it is done, the project's chat or the person.", then the line "The message,
-from <handle>:" and the person's words. A later message is its words alone, after that line when
-the chat's message before was another person's; a message without it is from the person the
-latest such line named, the brief's included. The line names no standing: the chat is no
-project's, and nobody in it a member or not. The brief carries no project's state, no handbook,
-no switch and no earlier chat, a message quotes no item, and a chat resumed after its close is
-sent no brief again, its conversation holding the first. Steps 2 and 3 hold, with these
-differences:
+line stands the stage's address, "The stage's address: https://<stage>/projects/", which a link
+puts a project's folder after (`CLAUDE.md`'s Writing), then the line that you read only, "You read
+only — no `pilot-store`, nothing under `/work` you can write. Answer from the tree, the records
+and the fleet tools; what you would change, say so and name where it is done, the project's chat
+or the person.", then the line "The message, from <handle>:" and the person's words. A later
+message is its words alone, after that line when the chat's message before was another person's;
+a message without it is from the person the latest such line named, the brief's included. The
+line names no standing: the chat is no project's, and nobody in it a member or not. The brief
+carries no project's state, no handbook, no switch and no earlier chat, a message quotes no item,
+and a chat resumed after its close is sent no brief again, its conversation holding the first.
+Steps 2 and 3 hold, with these differences:
 
 - **Every project's folder is yours to read**, `/work/Projects/<folder>` in the store's tree: the
   records, `timeline.json`, `plan.json` and the tree's `/work/Projects/reference.json`, `chat.md`

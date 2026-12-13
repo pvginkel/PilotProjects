@@ -179,10 +179,10 @@ draft, and starts the work that can start.
    naming `handbook.md` — a line dropped or reverted, a fault that holds the save — and the
    handbook written again until it names none; that the write landed is not enough.
 3. **The plan**, `plan.json`, through `pilot.py`'s plan verbs: the tasks as the chat agreed
-   them, in its order, with ids you give, `t1`, `t2`, … —
-   `pilot.py plan task add --id <task id> --title <text>` — a task's title naming the task alone, in
-   25 words at most (`CLAUDE.md`'s invariants), and what it waits on, where the draft agreed an
-   order, a note on it, `pilot.py plan note add --task <task id> --summary <line> <content>`, as is a
+   them, in its order, with the ids `pilot.py` gives them — `pilot.py plan task add --title <text>`,
+   its answer naming the id — a task's title naming the task alone, in 25 words at most
+   (`CLAUDE.md`'s invariants), and what it waits on, where the draft agreed an order, a note on it,
+   `pilot.py plan note add --task <task id> --summary <line> <content>`, as is a
    person's request for Fable the draft quotes on a task's line (`rules/placement.md`'s The model
    and the effort); and the
    ticket and the repository where the draft names them,

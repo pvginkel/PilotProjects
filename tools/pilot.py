@@ -77,15 +77,18 @@ TITLE_RULE = (
 )
 
 # The highest number of an `n<k>` note id the plan has ever held, struck notes included, which
-# the engine renders last in plan.json and ignores in a save (F57.5). A plan.json rendered before
-# PilotApp kept it has none, and a write leaves it out of such a file: a server of before then
-# holds a save that carries it.
-MARK = "highest_note_number"
-# A note id that carries a number, as the engine reads one (PilotApp's engine/plan.py).
-_NUMBERED = re.compile(r"n([0-9]+)")
+# the engine renders in plan.json and ignores in a save (F57.5); and the highest number of a
+# `t<k>` task id it has ever held, removed tasks counted, rendered after it and ignored as well
+# (DB 693). A plan.json rendered before PilotApp kept one has none of it, and a write leaves it out
+# of such a file: a server of before then holds a save that carries it.
+NOTE_MARK = "highest_note_number"
+TASK_MARK = "highest_task_number"
+# A note id and a task id that carry a number, as the engine reads one (PilotApp's engine/plan.py).
+_NUMBERED_NOTE = re.compile(r"n([0-9]+)")
+_NUMBERED_TASK = re.compile(r"t([0-9]+)")
 
 # plan.json's keys in the record's order (PilotApp's docs/projection.md).
-_PLAN_KEYS = ("ticket", "repo", "tasks", "notes", MARK)
+_PLAN_KEYS = ("ticket", "repo", "tasks", "notes", NOTE_MARK, TASK_MARK)
 _TASK_KEYS = ("id", "title", "status", "notes")
 _NOTE_KEYS = ("id", "summary", "content", "refs", "created")
 
@@ -525,7 +528,9 @@ def _read_plan(project: Project) -> dict[str, Any]:
             raise Refused(f"{PLAN}: {what} has the key `{stray[0]}`, which the record's has not")
         read = {key: value.get(key) for key in keys}
         for key, held in read.items():
-            if key not in ("tasks", "notes", "refs", MARK) and not isinstance(held, str | None):
+            if key not in ("tasks", "notes", "refs", NOTE_MARK, TASK_MARK) and not isinstance(
+                held, str | None
+            ):
                 raise Refused(f"{PLAN}: `{key}` of {what} is not a string")
         return read
 
@@ -551,14 +556,15 @@ def _read_plan(project: Project) -> dict[str, Any]:
         return read
 
     plan = shaped(data, _PLAN_KEYS, "the plan")
-    if MARK not in data:
-        del plan[MARK]
-    elif (
-        not isinstance(plan[MARK], int)
-        or isinstance(plan[MARK], bool)
-        or plan[MARK] < 0
-    ):
-        raise Refused(f"{PLAN}: `{MARK}` of the plan is not a whole number")
+    for mark in (NOTE_MARK, TASK_MARK):
+        if mark not in data:
+            del plan[mark]
+        elif (
+            not isinstance(plan[mark], int)
+            or isinstance(plan[mark], bool)
+            or plan[mark] < 0
+        ):
+            raise Refused(f"{PLAN}: `{mark}` of the plan is not a whole number")
     tasks = []
     for task in listed(plan["tasks"], "`tasks`"):
         task = shaped(task, _TASK_KEYS, "a task")
@@ -628,9 +634,12 @@ def _title(value: str) -> str:
 
 def _task_add(project: Project, args: argparse.Namespace) -> int:
     def edit(plan: dict[str, Any]) -> str:
-        task_id = _text(args.id, "--id")
-        if any(task["id"] == task_id for task in plan["tasks"]):
-            raise Refused(f"--id: the plan has a task `{task_id}` already")
+        if args.id is None:
+            task_id = f"t{_new_task_number(plan)}"
+        else:
+            task_id = _text(args.id, "--id")
+            if any(task["id"] == task_id for task in plan["tasks"]):
+                raise Refused(f"--id: the plan has a task `{task_id}` already")
         title = _title(args.title)
         task = {"id": task_id, "title": title, "status": args.status, "notes": []}
         tasks = plan["tasks"]
@@ -643,9 +652,28 @@ def _task_add(project: Project, args: argparse.Namespace) -> int:
         else:
             index, where = len(tasks), "last"
         tasks.insert(index, task)
+        number = _number(_NUMBERED_TASK, task_id)
+        if TASK_MARK in plan and number is not None:
+            plan[TASK_MARK] = max(plan[TASK_MARK], number)
         return f"task {task_id} added, {where}: {task['title']} ({task['status']})"
 
     return _edit_plan(project, edit)
+
+
+def _new_task_number(plan: dict[str, Any]) -> int:
+    """The number of a task added with no id, `t<k>`: `k` one above the
+    higher of the plan's task mark and its tasks' own numbers, so that a
+    removed task's id is never issued again; an id of any other form counts
+    for nothing. A plan without the mark holds no trace of its removed tasks,
+    so it is refused: a task saved under a removed task's id is that task
+    returning (DB 693)."""
+    if TASK_MARK not in plan:
+        raise Refused(
+            f"--id: {PLAN} has no `{TASK_MARK}`, which counts the plan's removed tasks, so no"
+            " number past them is known: give the task's id, one no task of the plan has had"
+        )
+    numbers = [_number(_NUMBERED_TASK, task["id"]) for task in plan["tasks"]]
+    return max([plan[TASK_MARK], *(k for k in numbers if k is not None)]) + 1
 
 
 def _task_move(project: Project, args: argparse.Namespace) -> int:
@@ -741,11 +769,11 @@ def _new_note(
     open notes' own numbers, so that a struck note's id is never issued
     again; an id of any other form counts for nothing. Where the plan has
     the mark, it is moved to `k`."""
-    numbers = [_note_number(note["id"]) for _, note in _all_notes(plan)]
-    number = max([plan.get(MARK, 0), *(k for k in numbers if k is not None)]) + 1
+    numbers = [_number(_NUMBERED_NOTE, note["id"]) for _, note in _all_notes(plan)]
+    number = max([plan.get(NOTE_MARK, 0), *(k for k in numbers if k is not None)]) + 1
     note_id = f"n{number}"
-    if MARK in plan:
-        plan[MARK] = number
+    if NOTE_MARK in plan:
+        plan[NOTE_MARK] = number
     owner.append(
         {
             "id": note_id,
@@ -758,10 +786,10 @@ def _new_note(
     return note_id
 
 
-def _note_number(note_id: str | None) -> int | None:
-    """The number an `n<k>` id carries, its digits read in decimal; none for
-    an id of any other form."""
-    numbered = None if note_id is None else _NUMBERED.fullmatch(note_id)
+def _number(form: re.Pattern[str], given: str | None) -> int | None:
+    """The number an `n<k>` note id or a `t<k>` task id carries, as `form`
+    has it, its digits read in decimal; none for an id of any other form."""
+    numbered = None if given is None else form.fullmatch(given)
     return None if numbered is None else int(numbered[1])
 
 
@@ -1245,9 +1273,18 @@ def build_parser() -> argparse.ArgumentParser:
     task = plan.add_parser("task", help="the plan's tasks").add_subparsers(
         dest="task_verb", required=True, metavar="<verb>"
     )
-    add = verb(task, "add", _task_add, "add a task to the plan, last unless placed")
+    add = verb(
+        task,
+        "add",
+        _task_add,
+        "add a task to the plan, last unless placed; given no `--id`, it is numbered one past the"
+        " plan's highest task number, removed tasks counted, and its answer names the id",
+    )
     add.add_argument(
-        "--id", required=True, metavar="<task id>", help="the task's id, new to the plan"
+        "--id",
+        metavar="<task id>",
+        help=f"the task's id, new to the plan; when not given, t<number>, one above the higher of"
+        f" {PLAN}'s `{TASK_MARK}` and the tasks' own, refused on a {PLAN} without it",
     )
     add.add_argument(
         "--title",
@@ -1290,7 +1327,7 @@ def build_parser() -> argparse.ArgumentParser:
         "add",
         _note_add,
         f"add a note on a task or on the plan; its id is n<number>, one above the higher of {PLAN}'s"
-        f" `{MARK}` and the open notes' own, never a struck note's",
+        f" `{NOTE_MARK}` and the open notes' own, never a struck note's",
     )
     note_add.add_argument(
         "--task", metavar="<task id>", help="the task the note is on; the plan's own when not given"

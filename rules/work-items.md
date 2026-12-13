@@ -53,9 +53,9 @@ first line, then the task in a line and the ticket, and nothing of what to do, w
 
 Pilot's server appends the rest to every work item's brief, a stage's and a promotion's included:
 the plan task it serves, the switch with the grants text it selects, read from `rules/grants.md`'s
-In a worker's brief, the work's topic branch written into it, and the handbook. The brief you write
-is the work's own part alone: never copy the grants text or write the work's topic branch into it,
-and never paste the handbook.
+In a worker's brief, the work's topic branch written into it, the project's link, and the
+handbook. The brief you write is the work's own part alone: never copy the grants text or write the
+work's topic branch into it, and never paste the handbook.
 
 What a brief says by its work's kind has its home beside that kind's rules:
 
