@@ -663,12 +663,16 @@ DRAFT_LATEST_NAMING = (
     "`for` their handle, as step 4 names them",
 )
 # pilot-store's `answer` on a draft's ask and `attach_file` hung on nothing (PilotApp's
-# pilot_mcp/tools.py), and the one link the Draft tab opens, relative to the draft's folder.
+# pilot_mcp/tools.py), and a thing of Pilot's linked in the draft by its short link as CLAUDE.md's
+# Writing has it, an ask of the draft by its anchor (slice 081 close-out D4).
 DRAFT_CALLS = (
     "`answer` with `block` `project.md/<local id>`",
     "`attach_file`: `source` `<environment>:<path>`",
     "and no `to`, so that it hangs on nothing until Create project hangs it on the opening",
-    "`[words](attachments/<batch>/<filename>)`, relative to the draft's folder",
+    "- **A link** names a thing of Pilot's by its short link, as `CLAUDE.md`'s Writing has it, which"
+    " the Draft tab draws as the thing's name: an attachment the project's link your brief gives,"
+    " then `attachments/<batch>/<filename>`, its path as `timeline.json`'s `attachments` lists it;"
+    " another project's thing as that section writes it. An ask of the draft is `[D2](#D2)`.",
 )
 # What the create skill never does: Create project is the operator's.
 CREATE_IS_THE_OPERATORS = (

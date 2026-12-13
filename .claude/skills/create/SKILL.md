@@ -78,10 +78,11 @@ write the draft.
   in the chat. In the draft, and only there, a block may be changed or deleted as the project
   moves, answered or not, a deleted block taking its answers with it; a person's answer lines
   stay the record's, a save that changes them getting them back.
-- **A link** goes to attached material alone, `[words](attachments/<batch>/<filename>)`,
-  relative to the draft's folder, its path as `timeline.json`'s `attachments` lists it, which the
-  Draft tab opens in the overlay. A ticket id, a repository, an environment or any other link is
-  drawn as plain words: write it as words.
+- **A link** names a thing of Pilot's by its short link, as `CLAUDE.md`'s Writing has it, which
+  the Draft tab draws as the thing's name: an attachment the project's link your brief gives, then
+  `attachments/<batch>/<filename>`, its path as `timeline.json`'s `attachments` lists it; another
+  project's thing as that section writes it. An ask of the draft is `[D2](#D2)`. A ticket id, a
+  repository, an environment or any other link is drawn as plain words: write it as words.
 - **The report** after every save says, in the tool's result, what the record holds against the
   project, whichever session's save it came from: read it for its lines naming the file you
   saved — a line reverted, the faults of a save it holds until you fix them. Fix a held save in
