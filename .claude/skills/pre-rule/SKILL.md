@@ -148,8 +148,9 @@ Per published document, one after the other:
      close claims it on its Yes (`/plan`'s An item done).
    - **Claimed**, an action Pilot may run under the grants that a work item does, as
      `rules/routing.md`'s The claim has it: the work item first, through `add_item` as
-     `rules/work-items.md` has it, its `claims` the block's id, `<item id>/<local id>`, beside
-     every other action that work does; then the claim,
+     `rules/work-items.md` has it, a stage's for a preflight fix that names a `/dev:` command
+     (`rules/stages.md`'s What a stage registers), its `claims` the block's id,
+     `<item id>/<local id>`, beside every other action that work does; then the claim,
      `pilot.py answer <file> <block id> --value "Pilot does it" --note <its work item>`, the note
      naming the work item by its title.
    - **Researched**, a block whose choice waits on a fact nobody read that the store does not hold

@@ -47,9 +47,9 @@ line names, has its brief name the branch, `pilot/<project>/<task>` of the earli
 and to delete once the work has landed on the branch it was meant for (`rules/grants.md`'s
 never-asked list).
 
-A stage of the workflow takes a brief of its own shape: its command and the slice's number as the
-first line, then the task in a line and the ticket, and nothing of what to do, which its skill has
-(`rules/stages.md`).
+A stage of the workflow takes a brief of its own shape: its command as the first line, the slice's
+number after it where the command takes one, then the task in a line and the ticket, and nothing
+of what to do, which its skill has (`rules/stages.md`).
 
 Pilot's server appends the rest to every work item's brief, a stage's and a promotion's included:
 the plan task it serves, the switch with the grants text it selects, read from `rules/grants.md`'s

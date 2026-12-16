@@ -105,8 +105,8 @@ its database. The app is `pvginkel/PilotApp`.
   brief file, which the new one's can start from), `placement.md` (a work
   item's repository, one that is no environment's own placed among those `find_repositories`
   names, work born of a conversation placed by it, a design, model and effort),
-  `stages.md` (the workflow's stages from Pilot, a slice or a work item and taking a slice among
-  them), `promote.md` (the check before a promotion, which reads the workers' runs by their
+  `stages.md` (the workflow's stages from Pilot, a slice or a work item, taking a slice and a
+  preflight fix that names a `/dev:` command, claimed, among them), `promote.md` (the check before a promotion, which reads the workers' runs by their
   state, `held`, `starting`, `running` or `idle` holding it and `stopped` or `failed` holding
   nothing, no job of Pilot's counted, and a promotion's procedure, which its brief carries) and
   `views.md` (a view's state, the query language of Pilot's dashboard that the projects surface's
@@ -227,4 +227,9 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   `--id`; a quote read as the thing's link in the chat and create skills, an old message's tags
   read so and their old wording gone; a debrief's line pointing at the journal by its link; the
   setup adding its tasks with the ids `pilot.py` gives them; the stage's address in a chat with
-  Pilot's frame; and the project's link in what Pilot's server appends to a work item's brief.
+  Pilot's frame; and the project's link in what Pilot's server appends to a work item's brief;
+  and a preflight fix that names a `/dev:` command: claimed in `rules/stages.md` as a stage whose
+  brief opens with that command, no list kept of which command fixes what, the claim held through
+  its run and the same fix asked again the operator's, `rules/routing.md`'s The claim naming it, a
+  stage's brief in `rules/work-items.md` taking the slice's number only where its command does,
+  and the pre-rule and plan skills starting it as a stage.

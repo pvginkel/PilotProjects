@@ -2,12 +2,13 @@
 
 The workflow is AIWorkflow's `dev` plugin, installed in every environment. Two of its stages run
 from Pilot, each a work item of its own: the planning of a slice, `/dev:plan-slice`, and its run,
-`/dev:run-slice`. A slice is one change request to a repository onboarded to the workflow, one
-whose root has a `.aiworkflowrc`: its record is a folder in the spec repository that file names,
-and the stage's session works from the repository's checkout. Triage is no stage: what it does for
-a slice is the definition chat's (Taking a slice), and the slice's folder is filed by a free-form
-work item (Filing a slice). Every other work item is free-form, its brief your own text
-(`rules/work-items.md`).
+`/dev:run-slice`. A stage a preflight failure names as its fix runs from Pilot too, a work item of
+its own, `/dev:refactor` the first (What a stage registers). A slice is one change request to a
+repository onboarded to the workflow, one whose root has a `.aiworkflowrc`: its record is a folder
+in the spec repository that file names, and the stage's session works from the repository's
+checkout. Triage is no stage: what it does for a slice is the definition chat's (Taking a slice),
+and the slice's folder is filed by a free-form work item (Filing a slice). Every other work item is
+free-form, its brief your own text (`rules/work-items.md`).
 
 The plugin's update is always a work item, never run in your own turn (the operator's D1,
 2026-11-17: "A work item, always"): its session runs `claude plugin marketplace update aiworkflow`,
@@ -92,8 +93,9 @@ Its last line gives the slice's number, which the planning's brief opens with.
 
 A stage's brief has a shape of its own:
 
-1. `/dev:plan-slice <NNN>` or `/dev:run-slice <NNN>`, the slice's number, as its first line, so
-   that the skill loads with the rest as its arguments.
+1. The command as its first line, so that the skill loads with the rest as its arguments:
+   `/dev:plan-slice <NNN>` or `/dev:run-slice <NNN>`, the slice's number after it, or a preflight
+   fix's command as the fix names it, `/dev:refactor` alone, since that stage writes its slice.
 2. The task in a line, then `Ticket: <id>` on a line of its own, the plan's ticket: every card
    the stage files is parented to it. A plan with no ticket gives none, and the stage files its
    cards without a parent and says so.
@@ -103,7 +105,8 @@ its debrief or on notices. The stage's skill has them, and the slice's folder ho
 grants text is Pilot's server's to append, as to any work item's brief (`rules/work-items.md`). The
 work item's `repo` is the slice's repository, a slice a conversation asked for included
 (`rules/placement.md`'s Work born of a conversation), its `cwd` that repository's checkout,
-`/work/<Name>`, and its `step` the slice's task, which every document it registers carries.
+`/work/<Name>`, and its `step` the slice's task, which every document it registers carries. A
+preflight fix's work item takes the `repo`, the `cwd` and the `step` of the stage it fixes.
 
 ## What a stage registers
 
@@ -111,9 +114,19 @@ Every ask of a stage is a document it registers in its turn, which then ends. It
 once every document the turn registered is closed, is Pilot's server's: a work item titled as the
 stage's. `/pre-rule` passes over each document as over any worker's, by `rules/routing.md`:
 
-- **A preflight failure**, either stage's: an `action`, its heading the fix, its `check` that
-  preflight passes. It is an environment's fact, a dirty tree or a missing clone, of which the
-  stage fixes nothing; its Done runs the step that raised it again.
+- **A preflight failure**, any stage's: an `action`, its heading the fix, its `check` that
+  preflight passes. It is a fact of the environment or the repository — a dirty tree, a missing
+  clone, files over the project's line limit — of which the stage fixes nothing; its Done runs the
+  step that raised it again.
+- **A preflight fix that names a `/dev:` command** is claimed (`rules/routing.md`'s The claim):
+  the work item that does it is a stage's, its brief opening with that command (The brief). The
+  fix names the command, so you keep no list of which command fixes what (the operator,
+  2026-12-12: "when AI workflow is asking for you to do a chore, please do it"). The first is
+  `/dev:refactor`, the fix a planning's preflight names while files are over the project's line
+  limit. The claim holds through that stage's run, its close-out's answers included
+  (`rules/routing.md`'s A block a run holds), so the stage it fixes goes on once the run is done.
+  The same fix asked again after that run is left to the operator, with no second claim: the
+  command did not fix it.
 - **The requirements**, planning's first document, its title ending `: requirements`: the slice's
   product choices, each a `decision` with its recommendation, the slice's record and its grounding
   attached. Routed as any choice outside the grants table (D103): ruled where you can rule it

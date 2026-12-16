@@ -4089,6 +4089,41 @@ PLUGIN_UPDATE = (
 )
 
 
+# A stage's preflight failure whose fix names a `/dev:` command is claimed, its work item a stage's
+# whose brief opens with that command, Pilot keeping no list of which command fixes what; the
+# claim holds through that run, its close-out's answers included, and the same fix asked again
+# after it is the operator's (P-606, the operator's "when AI workflow is asking for you to do a
+# chore, please do it", 2026-12-12). The routing rule's claim names it, and the skills that start
+# claimed work start it as a stage.
+PREFLIGHT_FIX = (
+    "- **A preflight fix that names a `/dev:` command** is claimed (`rules/routing.md`'s The"
+    " claim): the work item that does it is a stage's, its brief opening with that command (The"
+    " brief).",
+    "The fix names the command, so you keep no list of which command fixes what (the operator,"
+    ' 2026-12-12: "when AI workflow is asking for you to do a chore, please do it").',
+    "The claim holds through that stage's run, its close-out's answers included"
+    " (`rules/routing.md`'s A block a run holds), so the stage it fixes goes on once the run is"
+    " done.",
+    "The same fix asked again after that run is left to the operator, with no second claim",
+    "or a preflight fix's command as the fix names it, `/dev:refactor` alone, since that stage"
+    " writes its slice.",
+    "A preflight fix's work item takes the `repo`, the `cwd` and the `step` of the stage it fixes.",
+)
+PREFLIGHT_FIX_RETIRED = "It is an environment's fact, a dirty tree or a missing clone"
+PREFLIGHT_FIX_CLAIM = (
+    "A stage's preflight failure whose fix names a `/dev:` command is one, its work item a stage's"
+    " whose brief opens with that command (`rules/stages.md`'s What a stage registers)."
+)
+PREFLIGHT_FIX_BRIEF = (
+    "its command as the first line, the slice's number after it where the command takes one"
+)
+PREFLIGHT_FIX_STARTED = {
+    "pre-rule": "a stage's for a preflight fix that names a `/dev:` command (`rules/stages.md`'s"
+    " What a stage registers)",
+    "plan": "and for a preflight fix that names a `/dev:` command, claimed (`rules/stages.md`)",
+}
+
+
 class StagesRuleTest(unittest.TestCase):
     def setUp(self) -> None:
         self.text = " ".join((ROOT / "rules" / "stages.md").read_text().split())
@@ -4140,6 +4175,26 @@ class StagesRuleTest(unittest.TestCase):
         )
         section, _, _ = rest.partition("\n## ")
         self.assertIn(HAND_OVER_IN_A_STAGE, " ".join(section.split()))
+
+    def test_a_preflight_fix_that_names_a_command_is_claimed_as_a_stage(self) -> None:
+        _, _, rest = self.text.partition("## What a stage registers ")
+        registers, _, _ = rest.partition(" ## A fate in a stage's document ")
+        for form in PREFLIGHT_FIX[:4]:
+            with self.subTest(form):
+                self.assertIn(form, registers)
+        for form in PREFLIGHT_FIX[4:]:
+            with self.subTest(form):
+                self.assertIn(form, self.text)
+        self.assertNotIn(PREFLIGHT_FIX_RETIRED, self.text)
+        routing = " ".join((ROOT / "rules" / "routing.md").read_text().split())
+        _, _, rest = routing.partition(f"{OWN_ACTION_SECTION} ")
+        claim, _, _ = rest.partition(" ## ")
+        self.assertIn(PREFLIGHT_FIX_CLAIM, claim)
+        work_items = " ".join((ROOT / "rules" / "work-items.md").read_text().split())
+        self.assertIn(PREFLIGHT_FIX_BRIEF, work_items)
+        for name, form in PREFLIGHT_FIX_STARTED.items():
+            with self.subTest(skill=name):
+                self.assertIn(form, " ".join(skill_file(name).read_text().split()))
 
     def test_the_stage_s_brief_says_nothing_of_its_debrief_or_of_notices(self) -> None:
         self.assertIn(STAGE_BRIEF_SILENT, self.text)

@@ -35,7 +35,9 @@ brief's switch line.
 An action Pilot may run under the grants that a work item does is claimed: a worker's document's,
 as the routes have it, or an open action of an item you added, in `items/`, that a work item does
 — one you put to the operator and find a work item can do under the grants, or one a person hands
-to a worker in the chat. The block is named in `claims` on the `add_item` of the work item that
+to a worker in the chat. A stage's preflight failure whose fix names a `/dev:` command is one, its
+work item a stage's whose brief opens with that command (`rules/stages.md`'s What a stage
+registers). The block is named in `claims` on the `add_item` of the work item that
 does it, added in the same turn, then `pilot.py answer` with `--value "Pilot does it"`, the note
 naming that work item in words. It stays open and Pilot's, out of the badge, through that work's
 run (A block a run holds), and the job after the work's turn writes its `done`, the paste-back

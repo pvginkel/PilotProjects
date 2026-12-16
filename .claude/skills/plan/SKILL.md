@@ -71,8 +71,9 @@ line by hand — is `/dev:document-format`'s, loaded before you write one; `plan
   and a single task done by a free-form work item otherwise.
 - **Work** is a work item, its fields and its brief as `rules/work-items.md` has them, its brief the
   work's own part alone, since Pilot's server appends the grants text the switch selects: a stage of
-  the workflow for a slice's planning and its run, filed first by a work item of its own
-  (`rules/stages.md`), and free-form from a brief of yours otherwise, each placed by
+  the workflow for a slice's planning and its run, filed first by a work item of its own, and for a
+  preflight fix that names a `/dev:` command, claimed (`rules/stages.md`), and free-form from a
+  brief of yours otherwise, each placed by
   `rules/placement.md` and what the handbook says of the project's repositories. A work item you
   replace with another, its task changed by a ruling or its brief outdated, is closed for good
   with it, never left stopped beside it: the other's `add_item` with `replaces` and `reason`, as
