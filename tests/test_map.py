@@ -1180,13 +1180,16 @@ REQUIREMENT_SAFELY_CITED = (
     " routing's choice row has it"
 )
 REQUIREMENT_SAFELY_RETIRED = "where it is theirs, as routing's last row has it"
-# A close-out's ask to correct design/database.md to what was built is Pilot's to accept, auto
-# pilot on or off, on the operator's standing word of 2026-11-07, and the stages' rule that keeps
-# such an edit for the operator's word names it as its one exception (P-353, the store's memory
-# note close-out-handling; the operator's "Absorb with the exception", 2026-11-15).
+# A close-out's ask to correct design/database.md or a page of design/database/ to what was built
+# is Pilot's to accept, auto pilot on or off, on the operator's standing word of 2026-11-07, and the
+# stages' rule that keeps such an edit for the operator's word names it as its one exception
+# (P-353, the store's memory note close-out-handling; the operator's "Absorb with the exception",
+# 2026-11-15). The data model is the folder's pages, the old page their index, so both are named
+# (P-612, the operator's Agree of 2026-12-16).
 DATABASE_CORRECTION_ROUTED = (
-    "| a close-out's ask to correct design/database.md to what was built — an attribute's line, an"
-    " assertion, an entity's note: the record brought in line with the build, the product unchanged"
+    "| a close-out's ask to correct design/database.md or a page of design/database/ to what was"
+    " built — an attribute's line, an assertion, an entity's note: the record brought in line with"
+    " the build, the product unchanged"
     " | answered, auto pilot on or off: `Agree`, or the option that makes the edit, the note saying"
     " it stands on the operator's standing word, in at most two sentences.",
     'It is a correction (D015), even where the entry says "on the operator\'s word" (the operator,'
@@ -1194,14 +1197,14 @@ DATABASE_CORRECTION_ROUTED = (
     ' 2026-11-15: "Absorb with the exception", to "Pilot accepts a database.md correction, and'
     ' stages.md names the exception").',
     "An entry whose ruling picks between behaviours or changes the code is routed by the other rows,"
-    " even where one option edits design/database.md; a change to the record's conventions stays in"
-    " the grants' kept column. |",
+    " even where one option edits design/database.md or a page of design/database/; a change to the"
+    " record's conventions stays in the grants' kept column. |",
 )
 DATABASE_CORRECTION_STAGES = (
     "is made on theirs alone: a fix now you chose for it comes back in a new document. The one"
-    " exception is a correction of design/database.md to what was built, which the operator's"
-    " standing word lets you accept, auto pilot on or off: the fix now you chose for it is made"
-    " (`rules/routing.md`'s routes)."
+    " exception is a correction of design/database.md or a page of design/database/ to what was"
+    " built, which the operator's standing word lets you accept, auto pilot on or off: the fix now"
+    " you chose for it is made (`rules/routing.md`'s routes)."
 )
 # How BriefService ends a claimed or researched block's line once the server's reading handed it
 # back to the person (PilotApp's brief_service.py, HANDED_BACK): theirs, never done or routed.
