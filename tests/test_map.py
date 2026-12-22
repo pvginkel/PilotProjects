@@ -1,7 +1,7 @@
 """The brain's map as its sessions load it — CLAUDE.md, the rule files and the four skills: each
 skill named as its folder and its brief last, the brief read first with the project's state and the
 handbook in it, no listing run for what it carries and the state read fresh on a later turn, a
-chat's quoted item taken from its message, the format skill cited by
+chat's quoted item and what changed in the record taken from its message, the format skill cited by
 its name, pilot.py's verbs as its parser has them, the tool calls the hook locks around, every
 pilot.py command line it quotes one the parser takes, every path the map cites in place, the chat
 skill and the create skill reading a person's message as PilotApp's server sends it, the create
@@ -86,6 +86,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".claude" / "skills"
 CLAUDE = ROOT / "CLAUDE.md"
+CONFIG = ROOT / ".kubecoder" / "config.yaml"
 SKILL_NAMES = {"create", "chat", "pre-rule", "plan"}
 FORMAT_SKILL = "/dev:document-format"
 BRIEF = "## The brief\n\n$ARGUMENTS"
@@ -182,7 +183,9 @@ STATE_RETIRED = (
 )
 # A later turn of a session carries no brief and no state (BriefService's `message_from` and
 # `wait_follow_up`, ChatService's `_send`), so what it acts on is read fresh through the listings,
-# never taken from the opening brief: in the map, and in each skill for the later turns it has.
+# never taken from the opening brief: in the map, and in each skill for the later turns it has. A
+# later message of a project's chat alone brings what changed in the record since the chat's
+# message before it (`what_changed`), before the item it quotes.
 LATER_TURN_IN_THE_MAP = (
     "The brief's state is the record's as the brief was composed, and it serves the turn the brief"
     " opens.",
@@ -191,6 +194,8 @@ LATER_TURN_IN_THE_MAP = (
     "what such a turn acts on is read fresh, through `pilot.py plan task list`,"
     " `pilot.py plan note list` and `pilot.py items list --open`, never taken from the opening"
     " brief.",
+    "Of these turns, only a later message of the project's chat brings what changed in the record"
+    " since the chat's message before it, as `/chat`'s A later message has it.",
 )
 LATER_TURN = {
     "plan": (
@@ -214,8 +219,14 @@ LATER_TURN = {
     "chat": (
         "A later message carries no brief and no state: what it has you act on is read fresh"
         " (Reading's A later message).",
-        "- **A later message** carries no brief and no state: at most the server's notice, the item"
-        " it quotes and the line naming its author.",
+        "after the item the words quote, as it stands, when they quote one (Reading's A quote),"
+        " after what changed in the record since the chat's message before it, when anything did"
+        " (Reading's A later message), and after the server's `<store_notification>`",
+        "- **A later message** carries no brief and no state: at most the server's notice, what"
+        " changed in the record since the chat's message before it, the item it quotes and the line"
+        " naming its author.",
+        "What changed comes under the heading of the brief's list and reads as that does (The"
+        " brief's state); where nothing did, there is no list.",
         "is read fresh, through `pilot.py plan task list`, `pilot.py plan note list` and"
         " `pilot.py items list --open`, never taken from the opening brief's state",
     ),
@@ -249,8 +260,9 @@ HANDBOOK_AGAIN_ON_A_LATER_FIRING = (
 )
 # A project chat's message that quotes an item or a block carries the item as it stands, on its
 # opening brief and on a later turn alike (BriefService's `quoted`, QUOTED_HEADING and
-# QUOTED_BLOCK_HEADING, the item of the message's first tag, ChatService's `_quote`), and the
-# opening brief what changed since the latest earlier chat closed (CHANGED_HEADING).
+# QUOTED_BLOCK_HEADING, the item of the message's first tag, ChatService's `_quote`), and before it
+# what changed in the record since the chat message before (`what_changed`, its CHANGED_HEADING,
+# LISTED_MAX and line for the rest), which on the opening brief is the last of the chat before.
 QUOTED_IN_THE_MESSAGE = (
     "The item that the message's first link to an item or a block of this project names comes in"
     " the message itself, the brief's and a later one's alike, before the line naming its author"
@@ -265,10 +277,24 @@ QUOTED_IN_THE_MESSAGE = (
     "after the item the words quote, as it stands, when they quote one (Reading's A quote)",
 )
 CHANGED_SINCE = (
-    "`What changed in the record since it closed, oldest first:`",
+    "`What changed in the record since the chat message before this one, oldest first:`, counted"
+    " from the last message of the chat before, not from its close",
     "an item added or closed, a block answered or done, a note added or struck, the project paused"
-    " or resumed",
+    " or resumed, the newest 30, after the line `<n> earlier changes not listed` where there were"
+    " more.",
     "No line dates a task's status: the tasks' own lines have it as it stands.",
+)
+CHANGED_SINCE_IN_THE_STEPS = (
+    "when the latest earlier chat closed; what changed in the record since the last message of the"
+    " chat before;"
+)
+CHANGED_SINCE_RETIRED = ("in the record since it closed", "what changed in the record since;")
+# The store is never stopped because it is the store (PilotApp's `is_a_store`): KubeCoder's
+# exemption keeps it outside the node's cap, and an environment Pilot started is stopped whatever
+# its exemption says.
+STORE_EXEMPTION = (
+    "Outside the node's environment cap, so it always starts (KC-159). What keeps Pilot's server"
+    " from ever stopping it is that it is the store, not this exemption. capacityExempt: true"
 )
 # A conversation with a session outside Pilot, as PilotApp's server writes it: the kind line of
 # its brief (BriefService's CONVERSATION_KIND_LINE, then its caller), the line over the brief's
@@ -2854,9 +2880,7 @@ class BriefStateTest(unittest.TestCase):
         mode, _, _ = rest.partition("\n## ")
         self.assertIn(HANDBOOK_AGAIN_ON_A_LATER_FIRING, " ".join(mode.split()))
 
-    def test_the_chat_takes_a_quoted_item_from_its_message_and_what_changed_from_its_brief(
-        self,
-    ) -> None:
+    def test_the_chat_takes_a_quoted_item_and_what_changed_from_its_message(self) -> None:
         text = skill_file("chat").read_text()
         _, _, rest = text.partition("\n## Reading\n")
         reading, _, _ = rest.partition("\n## ")
@@ -2865,7 +2889,15 @@ class BriefStateTest(unittest.TestCase):
             with self.subTest(form):
                 self.assertIn(form, reading)
         steps, _, _ = text.partition("\nThe rules it applies:")
-        self.assertIn(QUOTED_IN_THE_MESSAGE[-1], " ".join(steps.split()))
+        for form in (QUOTED_IN_THE_MESSAGE[-1], CHANGED_SINCE_IN_THE_STEPS):
+            with self.subTest(form):
+                self.assertIn(form, " ".join(steps.split()))
+        for form in CHANGED_SINCE_RETIRED:
+            with self.subTest(retired=form):
+                self.assertNotIn(form, " ".join(text.split()))
+
+    def test_the_store_s_exemption_is_no_reason_it_is_never_stopped(self) -> None:
+        self.assertIn(STORE_EXEMPTION, " ".join(CONFIG.read_text().replace("# ", "").split()))
 
 
 class GrantsReadTest(unittest.TestCase):

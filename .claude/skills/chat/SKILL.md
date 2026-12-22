@@ -12,24 +12,25 @@ conversation), and so does a person's chat with Pilot on no project, under its o
 Pilot).
 
 1. Read the brief, below: the switch that holds for this session and a pause; the project's
-   state and its handbook (Reading's The brief's state); when the latest earlier chat closed and
-   what changed in the record since; the item the message quotes, as it stands (Reading's A
-   quote); and who wrote, whether they are a member, and their words. A finished project's brief
-   has its finish line in place of the switch, and you read only (The finished project). A brief
-   whose kind line reads "a conversation with a session in <environment name> (<environment id>,
-   session <name>)" is no person's: A conversation holds for the whole session, before anything
-   below. A brief whose kind line reads "a chat with Pilot" is on no project: A chat with Pilot
-   holds for the whole session, before anything below.
+   state and its handbook (Reading's The brief's state); when the latest earlier chat closed; what
+   changed in the record since the last message of the chat before; the item the message quotes, as
+   it stands (Reading's A quote); and who wrote, whether they are a member, and their words. A
+   finished project's brief has its finish line in place of the switch, and you read only (The
+   finished project). A brief whose kind line reads "a conversation with a session in <environment
+   name> (<environment id>, session <name>)" is no person's: A conversation holds for the whole
+   session, before anything below. A brief whose kind line reads "a chat with Pilot" is on no
+   project: A chat with Pilot holds for the whole session, before anything below.
 2. Read what the message points at (Reading), then answer it: record what it rules (Recording),
    do what it asks within the grants (Acting), and say in the reply what the record now holds.
 3. End your turn. Each later message is a turn of its own, answered from step 2: the person's
    words verbatim, after the line "The message, from <handle> (member|not a member):" when the
    chat's message before was another person's, after the item the words quote, as it stands, when
-   they quote one (Reading's A quote), and after the server's `<store_notification>` that the
-   handbook changed, when it has one: read `handbook.md` again then, before you answer. A message
-   without that line is from the person the latest such line named, the brief's included. A later
-   message carries no brief and no state: what it has you act on is read fresh (Reading's A later
-   message).
+   they quote one (Reading's A quote), after what changed in the record since the chat's message
+   before it, when anything did (Reading's A later message), and after the server's
+   `<store_notification>` that the handbook changed, when it has one: read `handbook.md` again
+   then, before you answer. A message without that line is from the person the latest such line
+   named, the brief's included. A later message carries no brief and no state: what it has you act
+   on is read fresh (Reading's A later message).
 
 The rules it applies: `rules/grants.md`, `rules/routing.md`, `rules/work-items.md`,
 `rules/placement.md`, `rules/stages.md` for a slice of the workflow, `rules/promote.md` for a
@@ -46,18 +47,23 @@ for `handbook.md` or a `pilot.py` write (CLAUDE.md's Writing).
   open notes' ids; `The open items, …`; `The open plan notes, whole, …`, each with its content and
   the blocks it names, as they stand; the deferrals without a home; and
   `The project's handbook, handbook.md, whole:`. After the line naming the latest earlier chat
-  comes `What changed in the record since it closed, oldest first:`, a line a change under its
-  stamp: an item added or closed, a block answered or done, a note added or struck, the project
-  paused or resumed. No line dates a task's status: the tasks' own lines have it as it stands. On
-  the turn the brief opens you read them there: no `pilot.py plan task list`,
-  `pilot.py plan note list` or `pilot.py items list --open` is run for what the brief carries,
-  and `handbook.md` is not read first.
-- **A later message** carries no brief and no state: at most the server's notice, the item it
-  quotes and the line naming its author. A chat stays open while its messages keep coming, and
-  workers, jobs and people change the record meanwhile. What a later message has you act on — the
-  tasks, the open items, the notes — is read fresh, through `pilot.py plan task list`,
-  `pilot.py plan note list` and `pilot.py items list --open`, never taken from the opening
-  brief's state; `handbook.md` is read again on the server's notice that it changed (step 3).
+  comes `What changed in the record since the chat message before this one, oldest first:`,
+  counted from the last message of the chat before, not from its close: a line a change under its
+  stamp, an item added or closed, a block answered or done, a note added or struck, the project
+  paused or resumed, the newest 30, after the line `<n> earlier changes not listed` where there
+  were more. No line dates a task's status: the tasks' own lines have it as it stands. On the turn
+  the brief opens you read them there: no `pilot.py plan task list`, `pilot.py plan note list` or
+  `pilot.py items list --open` is run for what the brief carries, and `handbook.md` is not read
+  first.
+- **A later message** carries no brief and no state: at most the server's notice, what changed in
+  the record since the chat's message before it, the item it quotes and the line naming its
+  author. What changed comes under the heading of the brief's list and reads as that does (The
+  brief's state); where nothing did, there is no list. A chat stays open while its messages keep
+  coming, and workers, jobs and people change the record meanwhile. What a later message has you
+  act on — the tasks, the open items, the notes — is read fresh, through
+  `pilot.py plan task list`, `pilot.py plan note list` and `pilot.py items list --open`, never
+  taken from the opening brief's state; `handbook.md` is read again on the server's notice that it
+  changed (step 3).
 - **A quote** is the thing's link, which Discuss puts into a person's words and which they may
   paste themselves; read it as `CLAUDE.md`'s Writing reads a link. The item that the message's
   first link to an item or a block of this project names comes in the message itself, the brief's

@@ -35,6 +35,8 @@ project as files. This page is what holds in every session; what to do is the sk
   Pilot's server — carries no brief and no state, and workers, jobs and people changed the record
   meanwhile: what such a turn acts on is read fresh, through `pilot.py plan task list`,
   `pilot.py plan note list` and `pilot.py items list --open`, never taken from the opening brief.
+  Of these turns, only a later message of the project's chat brings what changed in the record
+  since the chat's message before it, as `/chat`'s A later message has it.
 
 ## The server's notices
 

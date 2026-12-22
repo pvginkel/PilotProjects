@@ -8,8 +8,9 @@ capabilities:
   # The brain starts and resumes sessions in the managed projects'
   # environments.
   fleetAdmin: true
-  # Outside the node's environment cap, so it always starts; Pilot's server
-  # reads the exemption and never stops it (KC-159).
+  # Outside the node's environment cap, so it always starts (KC-159). What
+  # keeps Pilot's server from ever stopping it is that it is the store, not
+  # this exemption.
   capacityExempt: true
 
 # pilot-sync keeps /work/Projects, the record's tree, in step with Pilot's
