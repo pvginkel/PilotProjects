@@ -25,9 +25,10 @@ its database. The app is `pvginkel/PilotApp`.
   project's state — the plan's tasks not done, the open items, the open notes whole — and the
   handbook from the brief on the turn it opens, with no listing run for them and no read of
   `handbook.md` first, and read the state fresh through `pilot.py`'s listings on a later turn,
-  which carries none; the chat takes the item a message quotes from the message, a quote being
-  the thing's link, which Discuss puts and a person may paste, and an old message's tag read as
-  before. Between them, `chat`'s body is the project's chat's procedure on
+  which carries none; the chat takes what changed in the record since the message before from the
+  message, the brief's and each later one's, and the item a message quotes from it too, a quote
+  being the thing's link, which Discuss puts and a person may paste, and an old message's tag read
+  as before. Between them, `chat`'s body is the project's chat's procedure on
   Pilot's `pilot-store` tools and the brief the server composes, a ruling it records on an item of
   Pilot's own carried out in its own turn, with no job after it, an action of one the person hands
   to a worker claimed for that work item, an ask of Pilot's own called off through `cancel_ask` for
@@ -158,8 +159,8 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   shape: the skills named as their folders with the brief last, the brief read first, its state
   and handbook lines as the server writes them, no listing run for what it carries on the turn it
   opens, each listing a skill quotes placed on a later turn or on what the brief leaves out, the
-  quoted item's lines in a chat's message, the handbook read again in a chat on the server's
-  notice and on a wait's later firing,
+  quoted item's lines and what changed in the record in a chat's message, the handbook read again
+  in a chat on the server's notice and on a wait's later firing,
   the format skill cited by its name,
   the paths they cite there, `CLAUDE.md`'s verb lines equal to `pilot.py`'s own and its tools those
   the hook locks around, every `pilot.py` command line they quote a verb and options its parser
