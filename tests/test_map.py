@@ -2517,6 +2517,20 @@ INFRA_PLACED = (
     "is their convention for a person at a terminal: for Pilot's work the ruling"
     " `rules/grants.md`'s An operator action Pilot can run itself quotes stands",
 )
+# What the brief of work that writes a secret says beyond its path: a check that reads no value,
+# since Ansible's CLAUDE.md allows `bao kv get` only by the operator's permission for each path, the
+# secret kept between calls in a tmpfs file and given to a command on stdin (P-655; the operator,
+# 2026-12-22).
+SECRET_BRIEFED = (
+    "its check of the write reads no value: `bao kv metadata get` for the leaf's version, `kc"
+    " catalog` for a catalog key, never a check that needs `bao kv get`, which Ansible's"
+    " `CLAUDE.md` allows only with the operator's permission for each path",
+    "a secret a later step needs again is held in a 0600 file on tmpfs, in a folder of its own,"
+    " `mktemp -d /dev/shm/<task>.XXXXXX`, and shredded after, never in a shell variable, which the"
+    " Bash tool does not keep between calls",
+    "a command takes a secret on stdin, never as an argument of a `kubectl exec`, which the API"
+    " server's audit log records",
+)
 # The grants' lists by their names, the spec-repo push granted for good where "a standing grant"
 # is the kept column's alone.
 GRANTS_LISTS = (
@@ -3878,7 +3892,7 @@ class PlacementRuleTest(unittest.TestCase):
                 self.assertIn(form, section)
         self.assertNotIn("bao kv put", grants)
         placement = " ".join((ROOT / PLACEMENT).read_text().split())
-        for form in INFRA_PLACED:
+        for form in INFRA_PLACED + SECRET_BRIEFED:
             with self.subTest(form):
                 self.assertIn(form, placement)
 

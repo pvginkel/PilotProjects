@@ -37,6 +37,17 @@ Ansible environment reads no other. For a secret, the brief names its OpenBao pa
 operator's keystroke" is their convention for a person at a terminal: for Pilot's work the ruling
 `rules/grants.md`'s An operator action Pilot can run itself quotes stands.
 
+The brief of work that writes a secret says three things more:
+
+- its check of the write reads no value: `bao kv metadata get` for the leaf's version, `kc catalog`
+  for a catalog key, never a check that needs `bao kv get`, which Ansible's `CLAUDE.md` allows only
+  with the operator's permission for each path;
+- a secret a later step needs again is held in a 0600 file on tmpfs, in a folder of its own,
+  `mktemp -d /dev/shm/<task>.XXXXXX`, and shredded after, never in a shell variable, which the Bash
+  tool does not keep between calls;
+- a command takes a secret on stdin, never as an argument of a `kubectl exec`, which the API
+  server's audit log records.
+
 ## Work born of a conversation
 
 Work born of a conversation — a work item you start in a turn of a conversation with a session
