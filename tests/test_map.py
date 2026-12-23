@@ -2192,6 +2192,15 @@ PROMOTE_DEPLOY_COMMIT = (
     " promotes the deploy repository's tip, which a later build may have moved past",
     '--data-urlencode "commit=<the deploy commit>"',
 )
+# A build that skipped its work is green and pinned nothing, and the one its description names can
+# have skipped too, so the commit is taken from the last build back that has a pin line (P-663).
+PROMOTE_SKIPPED_BUILD = (
+    "A build whose description opens with `Skipped:`, read with `api/json?tree=description` in"
+    " place of `consoleText`, pinned nothing, and its console has no pin line: read the console of"
+    " the build its description names instead.",
+    "That one can have skipped too: go on until one has a pin line, and pass the commit on it.",
+    "nothing but docs or environment configuration changed in between",
+)
 PROMOTE_BRIEF_COMMIT = (
     "step 2 naming the application, its commit, the application's alone, never the deploy"
     " repository's, which the promotion takes from the build, and what follows it"
@@ -3762,7 +3771,7 @@ class PromoteRuleTest(unittest.TestCase):
         _, _, section = (ROOT / PROMOTE).read_text().partition(f"\n{PROMOTE_SECTION}\n")
         (block,) = re.findall(r"^```text\n(.*?)^```$", section, re.MULTILINE | re.DOTALL)
         block = " ".join(block.split())
-        for form in PROMOTE_DEPLOY_COMMIT:
+        for form in PROMOTE_DEPLOY_COMMIT + PROMOTE_SKIPPED_BUILD:
             with self.subTest(form):
                 self.assertIn(form, block)
         work_items = " ".join((ROOT / WORK_ITEMS).read_text().split())

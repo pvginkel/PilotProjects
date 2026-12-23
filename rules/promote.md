@@ -49,7 +49,11 @@ A promotion to production, the same in every project:
   "$JENKINS_URL/job/<App>/job/Build-Main/<n>/consoleText"`, `<n>` the build track_build.py's
   summary names. Pass that commit: never the application's, which the job refuses as not on
   `main`, and never none, which promotes the deploy repository's tip, which a later build may
-  have moved past.
+  have moved past. A build whose description opens with `Skipped:`, read with
+  `api/json?tree=description` in place of `consoleText`, pinned nothing, and its console has no pin
+  line: read the console of the build its description names instead. That one can have skipped too:
+  go on until one has a pin line, and pass the commit on it. It is still the right one to promote,
+  since nothing but docs or environment configuration changed in between.
 - What else is running: Pilot started this work where the project's rules on other work running
   let it, and that check is Pilot's, never yours: a session you see running holds nothing. The
   job's own builds are yours to read: `curl -fsS -u "$JENKINS_USER:$JENKINS_TOKEN"
