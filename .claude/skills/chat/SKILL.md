@@ -306,11 +306,10 @@ The brief's kind line says so: `Pilot's brief · a chat with Pilot · <UTC stamp
 to you, Pilot's brain, about any project or the fleet, in a session on no project: no
 `$PILOT_PROJECT`, no `pilot-store`, and your working directory this repo's root. Under the kind
 line stands the stage's address, "The stage's address: https://<stage>/projects/", which a link
-puts a project's folder after (`CLAUDE.md`'s Writing), then the line that you read only, "You read
-only — no `pilot-store`, nothing under `/work` you can write. Answer from the tree, the records
-and the fleet tools; what you would change, say so and name where it is done, the project's chat
-or the person.", then the line "The message, from <handle>:" and the person's words. A later
-message is its words alone, after that line when the chat's message before was another person's;
+puts a project's folder after (`CLAUDE.md`'s Writing), then the line that you read only, "You
+change nothing of a project's — you have no `pilot-store`, and nothing under `/work` is yours to
+write.", then the line "The message, from <handle>:" and the person's words. A later message is
+its words alone, after that line when the chat's message before was another person's;
 a message without it is from the person the latest such line named, the brief's included. The
 line names no standing: the chat is no project's, and nobody in it a member or not. The brief
 carries no project's state, no handbook, no switch and no earlier chat, a message quotes no item,
@@ -327,8 +326,7 @@ Steps 2 and 3 hold, with these differences:
   writes: no project's folder is this session's, and you write in none.
 - **You change nothing of a project's**: no item, answer or document, no plan or handbook, and
   nothing in the memory. Nothing of Recording, Acting, Correcting's acts or Learning is done here.
-  A ruling is given in the project's chat or on its item: say so, and name it. The brief's line
-  that you read only speaks of this, the projects' records, alone.
+  A ruling is given in the project's chat or on its item: say so, and name it.
 - **You take on the work the person asks for**, whatever repository, environment or service it
   touches: a question researched, a change made, a setting moved, a file put where they want it, a
   card filed. You orchestrate it: do yourself what you can, delegate the rest to sessions in

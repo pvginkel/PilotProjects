@@ -482,16 +482,14 @@ STAGE_PLACED = (
 )
 STAGE_PLACED_RETIRED = "started in a conversation's turn"
 # A chat with Pilot on no project, as PilotApp's server writes its brief (F181.3, design 7 §8's
-# brief and box for a brain session on no project): `/chat`, the kind line, the line that it reads
-# only — a finished project's chat's finish line without its finish, naming where a change is done
-# (F181.2) — then the sender's line, which names no standing, and the words.
+# brief and box for a brain session on no project): `/chat`, the kind line, the line that it changes
+# nothing of a project's (F181.2), then the sender's line, which names no standing, and the words.
 PILOT_CHAT_SECTION = "## A chat with Pilot"
 PILOT_CHAT_KIND = "a chat with Pilot"
 PILOT_CHAT_KIND_LINE = f"`Pilot's brief · {PILOT_CHAT_KIND} · <UTC stamp>`"
-PILOT_CHAT_READS_ONLY = (
-    '"You read only — no `pilot-store`, nothing under `/work` you can write. Answer from the tree,'
-    " the records and the fleet tools; what you would change, say so and name where it is done,"
-    ' the project\'s chat or the person."'
+PILOT_CHAT_CHANGES_NO_PROJECT = (
+    '"You change nothing of a project\'s — you have no `pilot-store`, and nothing under `/work` is'
+    ' yours to write."'
 )
 PILOT_CHAT_MESSAGE = '"The message, from <handle>:"'
 # The line with the stage's address between them, which a link puts a project's folder after
@@ -523,7 +521,7 @@ PILOT_CHAT_FRAME = (
     " this repo's root",
     f"Under the kind line stands the stage's address, {PILOT_CHAT_ADDRESS}, which a link puts a"
     " project's folder after (`CLAUDE.md`'s Writing), then the line that you read only,"
-    f" {PILOT_CHAT_READS_ONLY}, then the line {PILOT_CHAT_MESSAGE} and the person's words.",
+    f" {PILOT_CHAT_CHANGES_NO_PROJECT}, then the line {PILOT_CHAT_MESSAGE} and the person's words.",
     "A later message is its words alone, after that line when the chat's message before was"
     " another person's",
     "The line names no standing: the chat is no project's",
@@ -539,7 +537,6 @@ PILOT_CHAT_FRAME = (
     "- **You change nothing of a project's**: no item, answer or document, no plan or handbook, and"
     " nothing in the memory. Nothing of Recording, Acting, Correcting's acts or Learning is done"
     " here.",
-    "The brief's line that you read only speaks of this, the projects' records, alone.",
     "- **You take on the work the person asks for**, whatever repository, environment or service it"
     " touches",
     "delegate the rest to sessions in KubeCoder environments, several at once where the work"
