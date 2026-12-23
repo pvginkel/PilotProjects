@@ -44,9 +44,10 @@ its database. The app is `pvginkel/PilotApp`.
   request and never a ruling, what needs the operator an item, the work it starts placed by
   repository and never in the session's environment by `rules/placement.md`, and a person's chat
   with Pilot on no project under a frame of its own, every project's folder read through the
-  folders, `pilot.py --project` and the projects surface, nothing changed and a change asked for
-  named where it is done, the project's chat or the person, `create`'s the
-  definition chat's, which writes the draft with the person or, on a draft a call started
+  folders, `pilot.py --project` and the projects surface, no project changed, the work the person
+  asks for taken on and delegated to sessions in KubeCoder environments, a project started from a
+  draft written with them where the work needs one, and what is a project's named where it is done,
+  `create`'s the definition chat's, which writes the draft with the person or, on a draft a call started
   unattended, from the brief alone, no ask left open, what the brief leaves open recorded in
   `## Left open` for the setup and the draft mended on the server's refusal turn, `pre-rule`'s the
   pass over what a worker's turn registered, each open block routed by `rules/routing.md`, its
@@ -197,8 +198,9 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   which the work item's field line and a stage's brief follow, and a chat with Pilot on no
   project: its kind line mapped to the chat skill, the skill's frame for it beside the
   conversation's, the brief's lines as the server writes them, every project's folder read and
-  nothing changed, `CLAUDE.md`'s "Nothing of another project" holding for its writes, and a
-  `pilot.py` line naming its folder by `--project` checked as any other, and the debrief's
+  no project changed, the work asked for there taken on, `CLAUDE.md`'s "Nothing of another
+  project" holding for its writes, and a `pilot.py` line naming its folder by `--project` checked
+  as any other, and the debrief's
   notice: the server's in `CLAUDE.md`'s `add_item` line, placed once the pass has ended, its row
   carrying Pilot's lines and no debrief, its form none of `add_item`'s in the fixtures'
   `reference.json`, read only on a member's word in `CLAUDE.md` and the chat skill, and the place

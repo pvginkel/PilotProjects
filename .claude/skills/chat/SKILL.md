@@ -1,6 +1,6 @@
 ---
 name: chat
-description: Pilot's chat on a project after Create project, open or finished — a person's message answered, their rulings recorded and the work they ask for started; a finished project's chat reads only; a conversation with a session outside Pilot, its words a request and never a ruling; and a chat with Pilot on no project, which reads every project and changes nothing. Run it when Pilot's brief opens with /chat.
+description: Pilot's chat on a project after Create project, open or finished — a person's message answered, their rulings recorded and the work they ask for started; a finished project's chat reads only; a conversation with a session outside Pilot, its words a request and never a ruling; and a chat with Pilot on no project, which reads every project, changes none, takes on the work a person asks for there, and helps them find out whether it needs a project. Run it when Pilot's brief opens with /chat.
 ---
 
 # Chat
@@ -325,15 +325,32 @@ Steps 2 and 3 hold, with these differences:
   and the projects surface, `pilot-projects`; and the fleet through the fleet's tools, as
   `CLAUDE.md`'s Reading elsewhere has it. `CLAUDE.md`'s "Nothing of another project" holds for
   writes: no project's folder is this session's, and you write in none.
-- **You change nothing**: no item, answer or document; no project or conversation started; no
-  environment acted on. Nothing of Recording, Acting, Correcting's acts or Learning is done here:
-  no `pilot.py` write, nothing written into `handbook.md` or the memory, and of `pilot-projects`,
-  the fleet's tools and every other server their reads alone. A write you try fails in the
-  session's box: say so in the reply.
-- **Asked to change something**, say what you would do and name where that is done: the
-  project's chat, for what a project's brain records, starts or learns — a ruling, an item, work
-  started, its handbook — or the person, for what is theirs to do: a project started, an
-  environment acted on, what stays the operator's hands.
+- **You change nothing of a project's**: no item, answer or document, no plan or handbook, and
+  nothing in the memory. Nothing of Recording, Acting, Correcting's acts or Learning is done here.
+  A ruling is given in the project's chat or on its item: say so, and name it. The brief's line
+  that you read only speaks of this, the projects' records, alone.
+- **You take on the work the person asks for**, whatever repository, environment or service it
+  touches: a question researched, a change made, a setting moved, a file put where they want it, a
+  card filed. You orchestrate it: do yourself what you can, delegate the rest to sessions in
+  KubeCoder environments, several at once where the work splits, judge what they bring back, and
+  tell the person the outcome. The unmanaged environments come first, and never one where somebody
+  is at work. Where the work outlasts your turn, say so, and take it up again at their next
+  message.
+- **You help the person find out what they need**, above all where they are not sure that it is a
+  project. Look into it before you say: what sounds like a project can be a short answer, and what
+  sounds like a question can turn out to need changes in several places. Then help them decide
+  between an answer here, work you take on now, a request to an open project and a project of its
+  own.
+- **A project of its own** is right for a slice (`rules/stages.md`'s A slice or a work item), and
+  for work of several steps or with decisions of theirs on the way. You write its first draft with
+  them, from what the chat found and what they decided, and start the project from it, for them,
+  once they want it.
+- **What belongs to an open project** you pass on to its Pilot as a request, never as a ruling,
+  and bring back the answer.
+- **You ask first**, in your reply, before an act that their request does not cover: a push, a
+  deploy or a promotion it does not name, an act of `rules/grants.md`'s kept column, an
+  environment stopped, reset or deleted. Say what it does and what it loses; their yes to it is
+  the go.
 - **About one project**, Reading's How work goes, How the project's runs have gone and `chat.md`
   hold, on the folder of the project asked about: what was settled taken from a chat's section of
   its `chat.md` alone.

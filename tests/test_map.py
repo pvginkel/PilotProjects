@@ -38,10 +38,10 @@ placement rule, which the work item's field line and a stage's brief follow; and
 on no project: its kind line mapped to the chat skill, the skill's frame for it beside the
 conversation's, the line that it reads only and the sender's line as PilotApp's server writes them,
 every project's folder read through the folders, pilot.py's `--project` and the projects surface,
-nothing changed, and the map's "Nothing of another project" holding for its writes; and the
-debrief's notice, the server's, which no `add_item` makes and whose row carries Pilot's lines and
-no debrief, read only on a member's word, the operator reading a debrief in it and behind the
-Debrief; and
+no project changed, the work a person asks for there delegated to headless sessions, and the map's
+"Nothing of another project" holding for its writes; and the debrief's notice, the server's, which
+no `add_item` makes and whose row carries Pilot's lines and no debrief, read only on a member's
+word, the operator reading a debrief in it and behind the Debrief; and
 Pilot's notes and alerts: the pre-rule and plan skills saying in the same words that one is written
 by exception alone and none of a debrief, the pass's note on a block left to a person, the note on
 a claimed action left undone written while its run holds it, the job an offer's taking places, by
@@ -513,8 +513,10 @@ PILOT_CHAT_ENTERED = (
 )
 # The frame, as F181.2 and F181.3 have it: the brief's lines, a resume sent no brief again (F181.4),
 # every project's folder read through the folders, pilot.py's reads by `--project` and the projects
-# surface, and the fleet through its tools; nothing changed, and a change asked for said and named
-# where it is done.
+# surface, and the fleet through its tools; nothing of a project's changed, the work the person asks
+# for taken on and delegated, the person helped to find out whether it needs a project, one drafted
+# with them and started, and what their request does not cover asked in the reply. The section says
+# what the chat may do, never which tool does it (P-656; the operator, 2026-12-23).
 PILOT_CHAT_FRAME = (
     f"The brief's kind line says so: {PILOT_CHAT_KIND_LINE}.",
     "in a session on no project: no `$PILOT_PROJECT`, no `pilot-store`, and your working directory"
@@ -534,23 +536,40 @@ PILOT_CHAT_FRAME = (
     " projects surface, `pilot-projects`; and the fleet through the fleet's tools",
     "`CLAUDE.md`'s \"Nothing of another project\" holds for writes: no project's folder is this"
     " session's, and you write in none.",
-    "- **You change nothing**: no item, answer or document; no project or conversation started; no"
-    " environment acted on.",
-    "Nothing of Recording, Acting, Correcting's acts or Learning is done here",
-    "A write you try fails in the session's box: say so in the reply.",
-    "- **Asked to change something**, say what you would do and name where that is done: the"
-    " project's chat, for what a project's brain records, starts or learns",
-    "or the person, for what is theirs to do",
+    "- **You change nothing of a project's**: no item, answer or document, no plan or handbook, and"
+    " nothing in the memory. Nothing of Recording, Acting, Correcting's acts or Learning is done"
+    " here.",
+    "The brief's line that you read only speaks of this, the projects' records, alone.",
+    "- **You take on the work the person asks for**, whatever repository, environment or service it"
+    " touches",
+    "delegate the rest to sessions in KubeCoder environments, several at once where the work"
+    " splits, judge what they bring back, and tell the person the outcome",
+    "The unmanaged environments come first, and never one where somebody is at work.",
+    "- **You help the person find out what they need**, above all where they are not sure that it"
+    " is a project.",
+    "You write its first draft with them, from what the chat found and what they decided, and start"
+    " the project from it, for them, once they want it.",
+    "- **What belongs to an open project** you pass on to its Pilot as a request, never as a"
+    " ruling",
+    "- **You ask first**, in your reply, before an act that their request does not cover: a push, a"
+    " deploy or a promotion it does not name, an act of `rules/grants.md`'s kept column, an"
+    " environment stopped, reset or deleted.",
 )
+# The words of the chat that acted on no environment, gone from the whole map (P-656).
+PILOT_CHAT_RETIRED = ("environment acted on", "reads every project and changes nothing")
 # The map's "Nothing of another project" holds for the chat's writes and lets it read every
 # project's folder; it has no `pilot-store`, as a finished project's chat has none; and pilot.py
 # reads a project by `--project` where no `$PILOT_PROJECT` names one (F181.3).
 PILOT_CHAT_IN_THE_MAP = (
-    "or, in a chat with Pilot, a session on no project that reads every project and changes"
-    " nothing.",
+    "or, in a chat with Pilot, a session on no project that reads every project, changes none, and"
+    " delegates the work a person asks for there.",
     "A chat with Pilot, on no project, reads every project's folder and writes in none (`/chat`'s"
     " A chat with Pilot).",
-    "A finished project's chat has none of them, nor has a chat with Pilot: each reads only.",
+    "A finished project's chat has none of them, nor has a chat with Pilot: each only reads the"
+    " record.",
+    "A chat with Pilot, which has no items, asks in its reply.",
+    "a headless session started through the fleet tools is for research, or for the work a chat"
+    " with Pilot delegates (`/chat`'s A chat with Pilot), never a stage of the workflow.",
     "it works on `$PILOT_PROJECT`'s folder, or on the one `--project <folder>` names before the"
     " verb, as a chat with Pilot, which has none, reads a project",
 )
@@ -3202,7 +3221,7 @@ class ChatWithPilotTest(unittest.TestCase):
         steps, _, _ = body.partition("\nThe rules it applies:")
         self.assertIn(PILOT_CHAT_ENTERED, " ".join(steps.split()))
 
-    def test_the_frame_stands_beside_the_conversation_s_reading_and_changing_nothing(self) -> None:
+    def test_the_frame_stands_beside_the_conversation_s_changing_no_project(self) -> None:
         text = skill_file("chat").read_text()
         headings = [line for line in text.splitlines() if line.startswith("## ")]
         self.assertEqual(headings.count(PILOT_CHAT_SECTION), 1)
@@ -3221,6 +3240,12 @@ class ChatWithPilotTest(unittest.TestCase):
         for form in PILOT_CHAT_IN_THE_MAP:
             with self.subTest(form):
                 self.assertIn(form, claude)
+
+    def test_the_map_no_longer_says_that_it_acts_on_no_environment(self) -> None:
+        for source, text in the_map().items():
+            for form in PILOT_CHAT_RETIRED:
+                with self.subTest(source=source, form=form):
+                    self.assertNotIn(form, " ".join(text.split()))
 
 
 class CreateSkillTest(unittest.TestCase):
