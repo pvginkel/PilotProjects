@@ -67,6 +67,12 @@ A promotion to production, the same in every project:
   --data-urlencode "commit=<the deploy commit>"`.
   Then wait on it through production's roll:
   `timeout 1800 track_build.py <App>/Promote-PRD --buildnr <n> --diagnose`.
+- A promotion that restarts your own environment, as `KubeCoder/Promote-PRD` restarts every running
+  environment on production: the restart cuts your turn off, and Pilot resumes this work after it,
+  with its brief whole again. Before you start the job, write what you hand on under `/work`, since
+  `/tmp` is lost, the number of the build your start makes above all; resumed, read it there and
+  follow that build, never starting a second. Call no `queue_resume_nudge`: it refuses a headless
+  session.
 - Production, read: kubectl runs in the `iac` tool container, `cexec iac kubectl …`, on the
   default kubeconfig, whose context `prd` is production's; a read is all a promotion needs of it.
   The stage's pods and the image each runs show what production now runs; PilotApp's:

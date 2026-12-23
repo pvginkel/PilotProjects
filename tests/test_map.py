@@ -2205,6 +2205,19 @@ PROMOTE_BRIEF_COMMIT = (
     "step 2 naming the application, its commit, the application's alone, never the deploy"
     " repository's, which the promotion takes from the build, and what follows it"
 )
+# A promotion that restarts the worker's own environment: Pilot resumes the work with its brief
+# whole (PilotApp's docs/sessions.md, the restart's turn), so what the worker hands on goes under
+# `/work`, and no step calls the nudge, which refuses a headless session (P-654; the operator,
+# 2026-12-22).
+PROMOTE_RESTART = (
+    "A promotion that restarts your own environment, as `KubeCoder/Promote-PRD` restarts every"
+    " running environment on production: the restart cuts your turn off, and Pilot resumes this"
+    " work after it, with its brief whole again.",
+    "Before you start the job, write what you hand on under `/work`, since `/tmp` is lost, the"
+    " number of the build your start makes above all; resumed, read it there and follow that build,"
+    " never starting a second.",
+    "Call no `queue_resume_nudge`: it refuses a headless session.",
+)
 # A promotion's work item publishes one step with a kind, so that Pilot prices it as any other
 # step (F156.9): pending first, in a call of its own, since Pilot knows no listing of a step first
 # published active on a work item's first list, and its timing then counts in no estimate.
@@ -3753,7 +3766,7 @@ class PromoteRuleTest(unittest.TestCase):
         _, _, section = text.partition(f"\n{PROMOTE_SECTION}\n")
         (block,) = re.findall(r"^```text\n(.*?)^```$", section, re.MULTILINE | re.DOTALL)
         block = " ".join(block.split())
-        for form in PROMOTE_TEXT:
+        for form in PROMOTE_TEXT + PROMOTE_RESTART:
             with self.subTest(form):
                 self.assertIn(form, block)
 
