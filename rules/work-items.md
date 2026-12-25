@@ -44,8 +44,10 @@ its job needs and never Fable, since a sub-agent called with no model runs on th
 
 A task whose input is work an earlier task left on its topic branch, which that task's turn's last
 line names, has its brief name the branch, `pilot/<project>/<task>` of the earlier task, to fetch,
-and to delete once the work has landed on the branch it was meant for (`rules/grants.md`'s
-never-asked list).
+and to delete once the work has landed on the branch it was meant for. Work that had not passed the
+repository's own checks before a push has no branch: that line names the git bundle that keeps it
+in the shared folder, and the brief names the bundle to fetch from (`rules/grants.md`'s never-asked
+list).
 
 A stage of the workflow takes a brief of its own shape: its command as the first line, the slice's
 number after it where the command takes one, then the task in a line and the ticket, and nothing

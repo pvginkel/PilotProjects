@@ -18,9 +18,13 @@ switch it was briefed under when the switch moves meanwhile; the brief says whic
   worker or a job of Pilot's own — never asked and never held;
 - the topic-branch push: before a turn that leaves its environment free to be reset, a worker
   pushes what it committed there alone and may not push to its branch yet to the work's topic
-  branch, `pilot/<project>/<task>`, which no pipeline builds or deploys; the task that takes it
-  deletes the branch once its work has landed, which loses nothing and is no irreversible act
-  (the operator, 2026-11-15: "Topic branch", P-293);
+  branch, `pilot/<project>/<task>`, which no pipeline builds or deploys, once the repository's own
+  checks before a push have passed on it; the task that takes it deletes the branch once its work
+  has landed, which loses nothing and is no irreversible act; what has not passed those checks, or
+  what the worker's skill holds back, is kept as a git bundle in the shared folder,
+  `/home/ubuntu/.pilot-xfer/<project>/<task>/`, named in the turn's last line (the operator,
+  2026-11-15: "Topic branch", P-293, narrowed 2026-12-25: "Agree", to "Checks first, and what
+  hasn't passed them is kept as a file in the shared home");
 - the attachment hand-over, until P-475's attachment design lands: attachment material — a file
   the project holds as an attachment, or one of another environment, that a work item needs in its
   own environment and no tool carries there — copied into the home every environment shares, to
@@ -126,10 +130,11 @@ push that takes other commits with it, a prd apply or a promotion, an operator a
 yourself.
 Before a turn that ends with none of your registered documents open, after which this environment
 may be reset, leave no work committed here alone: push what may not go to its branch yet to the
-topic branch, and name it in your turn's last line, so that the next task fetches it. Follow each
-push of yours that deploys to its roll first, `track_build.py <job> --hash <sha>` run in the
-background, and give its result in that line, so that Pilot's next step starts on the deploy as it
-stands.
+topic branch once the repository's own checks before a push have passed on it. Where they have not,
+or your skill says so, keep it as a git bundle in the folder below. Name either in your turn's last
+line, so that the next task fetches it. Follow each push of yours that deploys to its roll first,
+`track_build.py <job> --hash <sha>` run in the background, and give its result in that line, so that
+Pilot's next step starts on the deploy as it stands.
 Until P-475's attachment design lands, attachment material, files carried between sessions rather
 than work, goes through `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task of this
 work's topic branch, `pilot/<project>/<task>`, in the home every session shares, never through a
@@ -149,10 +154,11 @@ Pre-approved for this session, done without asking: reads, diagnosis, commits, a
 repository, a push to this work's topic branch, `pilot/<project>/<task>`.
 Before a turn that ends with none of your registered documents open, after which this environment
 may be reset, leave no work committed here alone: push what may not go to its branch yet to the
-topic branch, and name it in your turn's last line, so that the next task fetches it. Follow each
-push of yours that deploys to its roll first, `track_build.py <job> --hash <sha>` run in the
-background, and give its result in that line, so that Pilot's next step starts on the deploy as it
-stands.
+topic branch once the repository's own checks before a push have passed on it. Where they have not,
+or your skill says so, keep it as a git bundle in the folder below. Name either in your turn's last
+line, so that the next task fetches it. Follow each push of yours that deploys to its roll first,
+`track_build.py <job> --hash <sha>` run in the background, and give its result in that line, so that
+Pilot's next step starts on the deploy as it stands.
 Until P-475's attachment design lands, attachment material, files carried between sessions rather
 than work, goes through `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task of this
 work's topic branch, `pilot/<project>/<task>`, in the home every session shares, never through a

@@ -140,14 +140,18 @@ stage's. `/pre-rule` passes over each document as over any worker's, by `rules/r
   leaves them live, with its recommendation. Stop here leaves the stage stopped where it stood,
   and a later work item of the same command takes it up.
 - **The run's pushes**, the run's first document while the switch is off and a push of its
-  repositories deploys: one `decision`, whose Agree lets the run push as it goes. It is the granted
-  column's, the operator's while auto pilot is off. Any other answer holds the pushes, and the
-  close-out carries each held push as an action, the granted column's: put to the operator as a
-  confirmation and, on their Yes, made by a work item of Pilot's, never by them
+  repositories deploys: one `decision`, whose Agree lets the run push once it is built and
+  reviewed. It is the granted column's, the operator's while auto pilot is off. Any other answer
+  holds the pushes, and the close-out carries each held push as an action, the granted column's: put
+  to the operator as a confirmation and, on their Yes, made by a work item of Pilot's, never by them
   (`rules/routing.md`'s routes; the operator, 2026-11-15: "Confirmation, then an agent", to "On
   your Yes Pilot claims the action and a work item does it").
 - **The run's question**, mid-run: a block the run waits on, the plan attached, routed as any
-  block.
+  block. A check that holds a push is the operator's, and so is a push that would take another run's
+  commits along: `Accept it`, `Retire it` and `Let them out` count from a person alone, never from
+  you. Given in the chat, `Accept it` is recorded with no note, since words beside it can make the
+  check refuse it. A push nobody was asked about, which a run or its fixes pass asks for midway
+  while auto pilot is off, is the run's push ask again, the granted column's.
 - **The close-out**, the run's last document: what the run hands over beyond its scope, a section
   each. An `action` is one only a person's hands do, or a held push (above), a `decision` a
   product choice, and every
@@ -170,13 +174,15 @@ is notable in the debrief's notice (`/pre-rule`'s The debrief).
 - **fold into <NNN>**: the finding added as an ask to that slice's record, a slice not yet
   planned; one planned or running refuses it.
 - **fix now**: made in the stage's fixes pass, once your answers are in: the run's wrap-up makes
-  it on a branch of its own, it is gated and pushed. One that does not land is filed as a card,
-  parented to the brief's ticket, with no new document. An edit a rule of the project keeps for
-  the operator's word, which the wrap-up asks for, is made on theirs alone: a fix now you chose
-  for it comes back in a new document. The one exception is a correction of design/database.md or
-  a page of design/database/ to what was built, which the operator's standing word lets you
-  accept, auto pilot on or off: the fix now you chose for it is made (`rules/routing.md`'s
-  routes).
+  it on a branch of its own, it is gated and goes out as the slice did, its checks, build and
+  rollout followed. One that does not land is filed as a card, parented to the brief's ticket. The
+  pass stops on a document of its own where a check holds its push, an entry is due before it, a
+  repo nobody was asked about would go out with auto pilot off, or a build or a rollout fails. An
+  edit a rule of the project keeps for the operator's word, which the wrap-up asks for, is made on
+  theirs alone: a fix now you chose for it comes back in a new document. The one exception is a
+  correction of design/database.md or a page of design/database/ to what was built, which the
+  operator's standing word lets you accept, auto pilot on or off: the fix now you chose for it is
+  made (`rules/routing.md`'s routes).
 - **close**: nothing done; the note is the reason, kept in the record.
 - **deferred**, your deferral with its `to`, as routing's Deferral has it: final for the stage,
   which closes the finding as Pilot's and keeps nothing to bring it back. The plan note is its one
@@ -194,7 +200,7 @@ is notable in the debrief's notice (`/pre-rule`'s The debrief).
 ## The stage's, not yours
 
 - The slice card's moves: planned at planning's end, in progress at the run's start, delivered
-  once merged, and done once the close-out's answers are carried out.
+  once the run is complete, and done once the close-out's answers are carried out.
 - The slice's folder and the spec repository: the stage commits and pushes them.
 - The halt: Pilot's halt file stops a stage's loop at its next safe point, and the nudge after it
   carries the stage on.

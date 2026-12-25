@@ -2473,13 +2473,19 @@ PUSH_AFTER_APPROVAL_BRIEF = "A push they approve is yours to make, never theirs.
 # may not go to its branch yet goes to the work's topic branch, never asked, which the server writes
 # into the grants text, the next task's brief names to fetch, and that task deletes once landed
 # (P-293, the operator's "Topic branch", 2026-11-15; "Never asked" and "The task deletes it",
-# 2026-11-16, Pilot v1.1 task t34).
+# 2026-11-16, Pilot v1.1 task t34). Only what has passed the repository's own checks before a push
+# goes there: the rest is kept as a git bundle in the shared folder, which the brief names (the
+# operator's "Agree", 2026-12-25, tail redesign task t12).
 TOPIC_BRANCH_ENTRY = (
     "- the topic-branch push: before a turn that leaves its environment free to be reset, a worker"
     " pushes what it committed there alone and may not push to its branch yet to the work's topic"
-    " branch, `pilot/<project>/<task>`, which no pipeline builds or deploys; the task that takes it"
-    " deletes the branch once its work has landed, which loses nothing and is no irreversible act"
-    ' (the operator, 2026-11-15: "Topic branch", P-293);'
+    " branch, `pilot/<project>/<task>`, which no pipeline builds or deploys, once the repository's"
+    " own checks before a push have passed on it; the task that takes it deletes the branch once its"
+    " work has landed, which loses nothing and is no irreversible act; what has not passed those"
+    " checks, or what the worker's skill holds back, is kept as a git bundle in the shared folder,"
+    " `/home/ubuntu/.pilot-xfer/<project>/<task>/`, named in the turn's last line (the operator,"
+    ' 2026-11-15: "Topic branch", P-293, narrowed 2026-12-25: "Agree", to "Checks first, and what'
+    " hasn't passed them is kept as a file in the shared home\");"
 )
 TOPIC_BRANCH_WRITTEN_IN = (
     "The server writes the work's topic branch into it, in place of `pilot/<project>/<task>`: the"
@@ -2490,14 +2496,17 @@ TOPIC_BRANCH_PRE_APPROVED = "a push to this work's topic branch, `pilot/<project
 TOPIC_BRANCH_BRIEF = (
     "Before a turn that ends with none of your registered documents open, after which this"
     " environment may be reset, leave no work committed here alone: push what may not go to its"
-    " branch yet to the topic branch, and name it in your turn's last line, so that the next task"
-    " fetches it."
+    " branch yet to the topic branch once the repository's own checks before a push have passed on"
+    " it. Where they have not, or your skill says so, keep it as a git bundle in the folder below."
+    " Name either in your turn's last line, so that the next task fetches it."
 )
 TOPIC_BRANCH_IN_THE_BRIEF = (
     "A task whose input is work an earlier task left on its topic branch, which that task's turn's"
     " last line names, has its brief name the branch, `pilot/<project>/<task>` of the earlier task,"
-    " to fetch, and to delete once the work has landed on the branch it was meant for"
-    " (`rules/grants.md`'s never-asked list).",
+    " to fetch, and to delete once the work has landed on the branch it was meant for.",
+    "Work that had not passed the repository's own checks before a push has no branch: that line"
+    " names the git bundle that keeps it in the shared folder, and the brief names the bundle to"
+    " fetch from (`rules/grants.md`'s never-asked list).",
 )
 # A worker's turn that ends its work follows each push of its own that deploys to its roll with the
 # host's track_build.py first, its result in the turn's last line, which the job after the turn
