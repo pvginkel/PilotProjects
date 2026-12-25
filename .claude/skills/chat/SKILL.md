@@ -246,12 +246,13 @@ meaning is a new block or a new item.
   items started, and for what the brief's state carries, the brief on the turn it opens (Reading)
   — before you say either.
 - Stop or redirect what you may within the grants, a new item for the changed course: a work
-  item the correction makes moot — running, starting or held, stopped or failed, or its turn ended
-  waiting on its documents — is closed for good where the new one replaces it or the person drops
-  it, never left stopped beside it: the new one's `add_item` with `replaces` and `reason`, or
-  `stop_work` with `reason` where the person drops it, as `rules/work-items.md`'s A work item
-  closed for good has it; and one running, starting or held is otherwise stopped, `stop_work` with
-  no `reason`, for them to resume.
+  item the correction makes moot — running, starting, held, or halted and waiting to be carried on,
+  stopped or failed, or its turn ended waiting on its documents — is closed for good where the new
+  one replaces it or the person drops it, never left stopped beside it: the new one's `add_item`
+  with `replaces` and `reason`, or `stop_work` with `reason` where the person drops it, as
+  `rules/work-items.md`'s A work item closed for good has it; and one running, starting, held, or
+  halted and waiting to be carried on is otherwise stopped, `stop_work` with no `reason`, for them
+  to resume.
 - An open ask of Pilot's own that the person says the correction makes obsolete is called off
   for them (Recording's An ask the person calls off).
 - Report the effect the record holds and what still needs a decision; nothing is said stopped
@@ -311,7 +312,7 @@ The brief's kind line says so: `Pilot's brief · a chat with Pilot · <UTC stamp
 to you, Pilot's brain, about any project or the fleet, in a session on no project: no
 `$PILOT_PROJECT`, no `pilot-store`, and your working directory this repo's root. Under the kind
 line stands the stage's address, "The stage's address: https://<stage>/projects/", which a link
-puts a project's folder after (`CLAUDE.md`'s Writing), then the line that you read only, "You
+puts a project's folder after (`CLAUDE.md`'s Writing), then the line on what you may change, "You
 change nothing of a project's — you have no `pilot-store`, and nothing under `/work` is yours to
 write.", then the line "The message, from <handle>:" and the person's words. A later message is
 its words alone, after that line when the chat's message before was another person's;

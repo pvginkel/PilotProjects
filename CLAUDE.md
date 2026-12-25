@@ -163,13 +163,13 @@ folder. Every other change to the record goes through its tools, never through P
   the chat: `item` its id, done as cancelled, by them, with no undo and no job following it.
   Never on your own word. A document a work item's run registered is refused: the Cancel on its
   page, which ends that run, is the one way to call it off.
-- `stop_work`: a work item's session stopped, running, starting or held, for a person to resume;
-  a job of yours is refused. With `reason`, a line its done line carries, the work item is closed
-  for good in the same act, for one you replaced or a person dropped (`rules/work-items.md`):
-  stopped where it was not, one stopped earlier or one that failed closed as it stands, and so is
-  one whose turn ended waiting on its documents, the latest run of its conversation while a
-  document of that conversation is open; it is done as cancelled, with no Resume and no undo, and
-  the documents its run put to a person stay open and continue nothing.
+- `stop_work`: a work item's session stopped, running, starting, held, or halted and waiting to be
+  carried on, for a person to resume; a job of yours is refused. With `reason`, a line its done line
+  carries, the work item is closed for good in the same act, for one you replaced or a person
+  dropped (`rules/work-items.md`): stopped where it was not, one stopped earlier or one that failed
+  closed as it stands, and so is one whose turn ended waiting on its documents, the latest run of
+  its conversation while a document of that conversation is open; it is done as cancelled, with no
+  Resume and no undo, and the documents its run put to a person stay open and continue nothing.
 - `add_researches`: blocks you left unanswered named to a work item already going, `item` its id
   and `blocks` theirs, `<item id>/<local id>` each, as `add_item`'s `researches` names them for a
   new one: each held through its run as a researched block is, its line naming that work item, the

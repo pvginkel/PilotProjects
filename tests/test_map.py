@@ -539,7 +539,7 @@ PILOT_CHAT_FRAME = (
     "in a session on no project: no `$PILOT_PROJECT`, no `pilot-store`, and your working directory"
     " this repo's root",
     f"Under the kind line stands the stage's address, {PILOT_CHAT_ADDRESS}, which a link puts a"
-    " project's folder after (`CLAUDE.md`'s Writing), then the line that you read only,"
+    " project's folder after (`CLAUDE.md`'s Writing), then the line on what you may change,"
     f" {PILOT_CHAT_CHANGES_NO_PROJECT}, then the line {PILOT_CHAT_MESSAGE} and the person's words.",
     "A later message is its words alone, after that line when the chat's message before was"
     " another person's",
@@ -2128,14 +2128,14 @@ OWN_CARD_CLOSED = (
 # other, its `replaces` (P-280), the other's brief able to start from the replaced one's file (F74),
 # and what the other leaves out of its placement, `cwd`, model and effort taken from it (P-543).
 STOP_TOOL = (
-    "- `stop_work`: a work item's session stopped, running, starting or held, for a person to"
-    " resume; a job of yours is refused. With `reason`, a line its done line carries, the work"
-    " item is closed for good in the same act, for one you replaced or a person dropped"
-    " (`rules/work-items.md`): stopped where it was not, one stopped earlier or one that failed"
-    " closed as it stands, and so is one whose turn ended waiting on its documents, the latest run"
-    " of its conversation while a document of that conversation is open; it is done as cancelled,"
-    " with no Resume and no undo, and the documents its run put to a person stay open and continue"
-    " nothing."
+    "- `stop_work`: a work item's session stopped, running, starting, held, or halted and waiting"
+    " to be carried on, for a person to resume; a job of yours is refused. With `reason`, a line"
+    " its done line carries, the work item is closed for good in the same act, for one you replaced"
+    " or a person dropped (`rules/work-items.md`): stopped where it was not, one stopped earlier or"
+    " one that failed closed as it stands, and so is one whose turn ended waiting on its documents,"
+    " the latest run of its conversation while a document of that conversation is open; it is done"
+    " as cancelled, with no Resume and no undo, and the documents its run put to a person stay open"
+    " and continue nothing."
 )
 REPLACES_IN_THE_MAP = (
     "`replaces`, with `reason`, the work item it takes the place of, closed for good first in the"
@@ -2177,12 +2177,13 @@ REPLACED_RETIRED = (
 )
 REPLACED_CITED = "as `rules/work-items.md`'s A work item closed for good has it"
 REPLACED_BY_THE_CHAT = (
-    "a work item the correction makes moot — running, starting or held, stopped or failed, or its"
-    " turn ended waiting on its documents — is closed for good where the new one replaces it or"
-    " the person drops it, never left stopped beside it: the new one's `add_item` with `replaces`"
-    " and `reason`, or `stop_work` with `reason` where the person drops it",
-    "and one running, starting or held is otherwise stopped, `stop_work` with no `reason`, for them"
-    " to resume",
+    "a work item the correction makes moot — running, starting, held, or halted and waiting to be"
+    " carried on, stopped or failed, or its turn ended waiting on its documents — is closed for"
+    " good where the new one replaces it or the person drops it, never left stopped beside it: the"
+    " new one's `add_item` with `replaces` and `reason`, or `stop_work` with `reason` where the"
+    " person drops it",
+    "and one running, starting, held, or halted and waiting to be carried on is otherwise stopped,"
+    " `stop_work` with no `reason`, for them to resume",
     "nothing is said stopped or closed before `stop_work` answered its effect,"
     ' "Stopped · <title>" or "Closed · <title>", or the replacing `add_item` its own',
 )
