@@ -13,8 +13,9 @@ free-form, its brief your own text (`rules/work-items.md`).
 The plugin's update is always a work item, never run in your own turn (the operator's D1,
 2026-11-17: "A work item, always"): its session runs `claude plugin marketplace update aiworkflow`,
 then `claude plugin update dev@aiworkflow --yes`. The home is shared, so one update reaches every
-environment of every project; a session already running keeps the version it started with, and one
-started after has the new one.
+environment of every project; a session already running keeps the version it started with, but a
+stage's loop, which stops at its next dispatch and goes on under the new one, and a session started
+after has the new one.
 
 ## A slice or a work item
 
@@ -31,9 +32,10 @@ every code change through a slice still bind: there it is a slice, whatever the 
 
 - A slice is filed, planned, then run: a task each, in that order, the next started once the one
   before is done.
-- Planning is done when its work item's last line gives the plan's path and its phases. The run
-  is done when its close-out is answered and carried out, or at once where it had nothing to ask,
-  its last line saying so.
+- Planning is done when its work item's last message gives the plan's path and its phases. One
+  that registered no document says under it what the plan cut or moved: check that against the
+  plan's notes. The run is done when its close-out is answered and carried out, or at once where
+  it had nothing to ask, its last line saying so.
 - One stage of a slice at a time: its loop holds the slice while it lives, and a second is
   refused. Two slices go at once, each in a work item and an environment of its own, unless one
   must follow the other: a slice is planned only once every slice its record `needs:` is done,
@@ -145,18 +147,25 @@ stage's. `/pre-rule` passes over each document as over any worker's, by `rules/r
   holds the pushes, and the close-out carries each held push as an action, the granted column's: put
   to the operator as a confirmation and, on their Yes, made by a work item of Pilot's, never by them
   (`rules/routing.md`'s routes; the operator, 2026-11-15: "Confirmation, then an agent", to "On
-  your Yes Pilot claims the action and a work item does it").
+  your Yes Pilot claims the action and a work item does it"). No check of the project's has read
+  those commits: the work item's brief copies the action's *Before you push* paragraph whole. Where
+  it gives commands, the work item pushes only once they end in `clear`, and registers a hit, never
+  passes it.
 - **The run's question**, mid-run: a block the run waits on, the plan attached, routed as any
   block. A check that holds a push is the operator's, and so is a push that would take another run's
   commits along: `Accept it`, `Retire it` and `Let them out` count from a person alone, never from
   you. Given in the chat, `Accept it` is recorded with no note, since words beside it can make the
   check refuse it. A push nobody was asked about, which a run or its fixes pass asks for midway
-  while auto pilot is off, is the run's push ask again, the granted column's.
-- **The close-out**, the run's last document: what the run hands over beyond its scope, a section
-  each. An `action` is one only a person's hands do, or a held push (above), a `decision` a
-  product choice, and every
-  other finding a `decision` whose proposal is its fate (below). The run's record, the plan and
-  its verification are attached. A run with nothing to ask registers none and is done.
+  while auto pilot is off, is the run's push ask again, the granted column's. A close-out entry due
+  before the push or before Acceptance is asked mid-run too: it takes one of its own options and
+  none of the fates below. `Go on` over a secret, or over a text that must not go out, is the
+  operator's. `deferred` on any ask a run waits on leaves the run stopped.
+- **The close-out**, the document at the run's end: what the run hands over beyond its scope, a
+  section each. An `action` is one only a person's hands do, a push the run held or could not make
+  (above), or a rollout that failed, each routed as any action (`rules/routing.md`'s routes); a
+  `decision` a product choice, and every other finding a `decision` whose proposal is its fate
+  (below). The run's record, the plan and its verification are attached. A run with nothing to ask
+  registers none and is done.
 
 ## A fate in a stage's document
 
@@ -174,15 +183,15 @@ is notable in the debrief's notice (`/pre-rule`'s The debrief).
 - **fold into <NNN>**: the finding added as an ask to that slice's record, a slice not yet
   planned; one planned or running refuses it.
 - **fix now**: made in the stage's fixes pass, once your answers are in: the run's wrap-up makes
-  it on a branch of its own, it is gated and goes out as the slice did, its checks, build and
-  rollout followed. One that does not land is filed as a card, parented to the brief's ticket. The
-  pass stops on a document of its own where a check holds its push, an entry is due before it, a
-  repo nobody was asked about would go out with auto pilot off, or a build or a rollout fails. An
-  edit a rule of the project keeps for the operator's word, which the wrap-up asks for, is made on
-  theirs alone: a fix now you chose for it comes back in a new document. The one exception is a
-  correction of design/database.md or a page of design/database/ to what was built, which the
-  operator's standing word lets you accept, auto pilot on or off: the fix now you chose for it is
-  made (`rules/routing.md`'s routes).
+  it on a branch of its own, it is gated and goes out as the slice did, its checks run, its build
+  and rollout followed where the repository names how. One that does not land is filed as a card,
+  parented to the brief's ticket. The pass stops on a document of its own where a check holds its
+  push, an entry is due before it, a repo nobody was asked about would go out with auto pilot off,
+  or a build or a rollout fails. An edit a rule of the project keeps for the operator's word, which
+  the wrap-up asks for, is made on theirs alone: a fix now you chose for it comes back in a new
+  document. The one exception is a correction of design/database.md or a page of design/database/ to
+  what was built, which the operator's standing word lets you accept, auto pilot on or off: the fix
+  now you chose for it is made (`rules/routing.md`'s routes).
 - **close**: nothing done; the note is the reason, kept in the record.
 - **deferred**, your deferral with its `to`, as routing's Deferral has it: final for the stage,
   which closes the finding as Pilot's and keeps nothing to bring it back. The plan note is its one

@@ -66,6 +66,7 @@ What a brief says by its work's kind has its home beside that kind's rules:
   The repository, by the work's nature;
 - a research: `rules/routing.md`'s Due diligence, step 4;
 - a promotion: item 3 above, `rules/promote.md`;
+- a held push: `rules/stages.md`'s What a stage registers;
 - a slice's filing: `rules/stages.md`'s Filing a slice.
 
 ## The answer

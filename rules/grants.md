@@ -29,11 +29,13 @@ switch it was briefed under when the switch moves meanwhile; the brief says whic
   the project holds as an attachment, or one of another environment, that a work item needs in its
   own environment and no tool carries there — copied into the home every environment shares, to
   the receiving work's folder, `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task
-  of its topic branch, and never pushed to a repository; the task that takes it deletes the folder
-  once its work has landed, which loses nothing (the operator, 2026-12-05: "every Claude session
-  has access to the same /home/ubuntu folder. I think I'd prefer we just use a temporary folder in
-  there if it's just to exchange a few files.", and "Use /home/ubuntu/.pilot-xfer/ and then the
-  project and the task.", P-539);
+  of its topic branch, and never pushed to a repository; the task that takes it deletes what it took
+  once its work has landed, which loses nothing, and never the folder, which may hold a git bundle
+  of commits that are out nowhere else (the operator, 2026-12-05: "every Claude session has access
+  to the same /home/ubuntu folder. I think I'd prefer we just use a temporary folder in there if
+  it's just to exchange a few files.", and "Use /home/ubuntu/.pilot-xfer/ and then the project and
+  the task.", P-539, narrowed 2026-12-25: "Agree", to "Make all thirteen corrections, then update
+  Pilot's store");
 - waits;
 - Pilot's own acts on the tracker and on Fieldnotes: a card made, a comment on one, a card's close
   and a Fieldnotes post (the operator, 2026-11-15: "Never asked", to "The tracker and Fieldnotes
@@ -42,7 +44,8 @@ switch it was briefed under when the switch moves meanwhile; the brief says whic
 **Granted**, the granted column: asked while auto pilot is off, done under it.
 
 - a push that deploys;
-- a push with riders: other commits than the session's own going out with it;
+- a push with riders: other commits than the session's own going out with it, but another run's,
+  which a run's `Let them out` lets go on a person's word alone (`rules/stages.md`);
 - a prd apply or a promotion;
 - an operator action Pilot can run itself.
 

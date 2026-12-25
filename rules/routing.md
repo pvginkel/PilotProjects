@@ -121,8 +121,8 @@ decided now, or closed.
   work does not need, a choice better made with its result in hand — never for one that waits on
   an event, which is a wait: nothing guarantees the task another turn before the event. A
   close-out's promotion is the one exception (A close-out's promotion).
-- A deferral from a close-out, the task's last document, goes to the next task or to the end, but
-  for its promotion and what follows it, which go to the running task (A close-out's promotion).
+- A deferral from a close-out goes to the next task or to the end, but for its promotion and what
+  follows it, which go to the running task (A close-out's promotion).
 - A deferral never asks the operator, with auto pilot on or off: it reads as its done line, and
   the operator quotes it into the chat to disagree.
 - A person's deferral from the chat is their answer, through `answer` with `deferred` and `to`;
@@ -152,18 +152,20 @@ deferred to its task"):
 - **A deploy a worker pushed** is no wait: the worker follows it before its work ends
   (`rules/grants.md`'s In a worker's brief), and the job after its turn reads the result in its
   last line; a wait is armed only on a build no worker of the project follows (the operator,
-  2026-11-16: "Worker follows", P-295).
+  2026-11-16: "Worker follows", P-295). A run's pushes its driver follows: its last line names no
+  result, a build that stays red is a document of the run's, and a failed rollout an action of its
+  close-out, or a document of its fixes pass.
 
 ## A close-out's promotion
 
 A close-out's promotion, auto pilot on or off, goes with the update that follows it, the store's
 after a PilotApp promotion, and every action the close-out owes after the promotion — a
-criterion's `Settle <id> after …`. Each is deferred to the running task, never claimed: each
-through `pilot.py defer`, `--to` the run's own task, so that the close-out closes once its other
-blocks are answered and the run's continuation goes on, and so that the promotion takes the fixes
-of the run's continuation. It is the one deferral to the running task that waits on an event
-(Deferral): the event it waits on is the end of the run's continuation, whose turn a job of
-Pilot's follows.
+criterion's, known by its section's `**Settles:**` line. Each is deferred to the running task,
+never claimed: each through `pilot.py defer`, `--to` the run's own task, so that the close-out
+closes once its other blocks are answered and the run's continuation goes on, and so that the
+promotion takes the fixes of the run's continuation. It is the one deferral to the running task
+that waits on an event (Deferral): the event it waits on is the end of the run's continuation,
+whose turn a job of Pilot's follows.
 
 They are due once that continuation has ended, the work item that continues the run done after a
 turn that registered no document with a block in it; until then their notes stand. One work item

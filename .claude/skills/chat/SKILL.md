@@ -124,7 +124,8 @@ for `handbook.md` or a `pilot.py` write (CLAUDE.md's Writing).
   (member|not a member):" names them, the brief's or a later message's (step 3), and `note` their
   words as they gave them, or, on a yes to an answer you offered, the note you offered unless they
   give words of their own (Acting's Asked about an open block). It replaces the block's answer, yours included, while the item is
-  open; the answer to an item's one block is its Done.
+  open; the answer to an item's one block is its Done. On a run's document,
+  `rules/stages.md`'s The run's question says which answers take no note and no delegation.
 - **Done, Read and Reviewed** a person gives go through `mark` with `for` them: `done` on a
   document, its unanswered blocks answered with their recommendations; `read` on a notice, and on
   a debrief's notice, which you read only so, on a member's word, never on your own; `reviewed` on

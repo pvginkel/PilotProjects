@@ -1426,7 +1426,8 @@ HELD_PUSH_ROUTED = (
 HELD_PUSH_STAGES = (
     "the close-out carries each held push as an action, the granted column's: put to the operator as"
     " a confirmation and, on their Yes, made by a work item of Pilot's, never by them",
-    "An `action` is one only a person's hands do, or a held push (above)",
+    "An `action` is one only a person's hands do, a push the run held or could not make (above), or"
+    " a rollout that failed, each routed as any action (`rules/routing.md`'s routes)",
 )
 HELD_PUSH_PASS = (
     "- **Confirmed first**, an action of the granted column while auto pilot is off, a run's held"
@@ -2257,7 +2258,7 @@ PROMOTION_SECTION = "## A close-out's promotion"
 PROMOTION_ROUTED = (
     "A close-out's promotion, auto pilot on or off, goes with the update that follows it, the"
     " store's after a PilotApp promotion, and every action the close-out owes after the promotion —"
-    " a criterion's `Settle <id> after …`",
+    " a criterion's, known by its section's `**Settles:**` line",
     "with auto pilot off, its confirmation is asked then, and the work item starts on its Yes.",
     "deferred to the running task, never claimed: each through `pilot.py defer`, `--to` the run's"
     " own task, so that the close-out closes once its other blocks are answered and the run's"
@@ -2276,9 +2277,8 @@ PROMOTION_POINTED = (
     "| the run's end: a close-out's promotion and what follows it | a note on the running task, due"
     " once the run's continuation has ended (A close-out's promotion) |",
     "A close-out's promotion is the one exception (A close-out's promotion).",
-    "A deferral from a close-out, the task's last document, goes to the next task or to the end, but"
-    " for its promotion and what follows it, which go to the running task (A close-out's"
-    " promotion).",
+    "A deferral from a close-out goes to the next task or to the end, but for its promotion and what"
+    " follows it, which go to the running task (A close-out's promotion).",
 )
 PROMOTION_CITED = "`rules/routing.md`'s A close-out's promotion"
 # A criterion owed after an act of Pilot's own in the store stays out of the promotion's work item,
@@ -4187,7 +4187,8 @@ PLUGIN_UPDATE = (
     ' 2026-11-17: "A work item, always"): its session runs `claude plugin marketplace update'
     " aiworkflow`, then `claude plugin update dev@aiworkflow --yes`. The home is shared, so one"
     " update reaches every environment of every project; a session already running keeps the"
-    " version it started with, and one started after has the new one."
+    " version it started with, but a stage's loop, which stops at its next dispatch and goes on under"
+    " the new one, and a session started after has the new one."
 )
 
 
