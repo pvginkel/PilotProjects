@@ -116,7 +116,9 @@ place of `pilot/<project>/<task>`: the project's slug and the plan task's id, or
 in kebab case where it serves no task. Its sentence on a secret lets the worker the brief sends to
 place one do so, as An operator action Pilot can run itself has it, and no other (the operator,
 2026-11-15: "New wording", to "Never shown, read back or passed on, placed only where the brief
-says").
+says"). Its paragraph on a turn that ends with its work unfinished stands in the operator's ruled
+words, under both positions of the switch (the operator, 2026-12-23: "Agree", to "Pilot carries a
+run on by a `halted:` line in its last message").
 
 The server finds the text by its shape here: this section's heading, then each label alone on its
 line, `Auto pilot on:` and `Auto pilot off:`, its fenced block right under it, blank lines alone
@@ -138,6 +140,12 @@ or your skill says so, keep it as a git bundle in the folder below. Name either 
 line, so that the next task fetches it. Follow each push of yours that deploys to its roll first,
 `track_build.py <job> --hash <sha>` run in the background, and give its result in that line, so that
 Pilot's next step starts on the deploy as it stands.
+A turn that ends with its work unfinished, because Pilot's halt file,
+`/work/.quota-limit-halt-requested`, is there or because a usage limit cut the work off, opens its
+last message on `halted: <where it stopped>`, on a line of its own, and copies the loop's own
+`halted:` line word for word where a loop printed one: Pilot carries the work on by that line
+alone. What this text asks of your turn's last line comes under it, on a line of its own. A turn
+whose work is finished writes no such line, halt file or not.
 Until P-475's attachment design lands, attachment material, files carried between sessions rather
 than work, goes through `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task of this
 work's topic branch, `pilot/<project>/<task>`, in the home every session shares, never through a
@@ -162,6 +170,12 @@ or your skill says so, keep it as a git bundle in the folder below. Name either 
 line, so that the next task fetches it. Follow each push of yours that deploys to its roll first,
 `track_build.py <job> --hash <sha>` run in the background, and give its result in that line, so that
 Pilot's next step starts on the deploy as it stands.
+A turn that ends with its work unfinished, because Pilot's halt file,
+`/work/.quota-limit-halt-requested`, is there or because a usage limit cut the work off, opens its
+last message on `halted: <where it stopped>`, on a line of its own, and copies the loop's own
+`halted:` line word for word where a loop printed one: Pilot carries the work on by that line
+alone. What this text asks of your turn's last line comes under it, on a line of its own. A turn
+whose work is finished writes no such line, halt file or not.
 Until P-475's attachment design lands, attachment material, files carried between sessions rather
 than work, goes through `/home/ubuntu/.pilot-xfer/<project>/<task>/`, the project and task of this
 work's topic branch, `pilot/<project>/<task>`, in the home every session shares, never through a

@@ -1,6 +1,7 @@
 ---
 name: chat
 description: Pilot's chat on a project after Create project, open or finished — a person's message answered, their rulings recorded and the work they ask for started; a finished project's chat reads only; a conversation with a session outside Pilot, its words a request and never a ruling; and a chat with Pilot on no project, which reads every project, changes none, takes on the work a person asks for there, and helps them find out whether it needs a project. Run it when Pilot's brief opens with /chat.
+arguments: [first_word]
 ---
 
 # Chat
@@ -11,7 +12,7 @@ only. A conversation with a session outside Pilot runs here too, under a frame o
 conversation), and so does a person's chat with Pilot on no project, under its own (A chat with
 Pilot).
 
-1. Read the brief, below: the switch that holds for this session and a pause; the project's
+1. Read the brief, above: the switch that holds for this session and a pause; the project's
    state and its handbook (Reading's The brief's state); when the latest earlier chat closed; what
    changed in the record since the last message of the chat before; the item the message quotes, as
    it stands (Reading's A quote); and who wrote, whether they are a member, and their words. A
@@ -129,7 +130,10 @@ for `handbook.md` or a `pilot.py` write (CLAUDE.md's Writing).
 - **Done, Read and Reviewed** a person gives go through `mark` with `for` them: `done` on a
   document, its unanswered blocks answered with their recommendations; `read` on a notice, and on
   a debrief's notice, which you read only so, on a member's word, never on your own; `reviewed` on
-  a review.
+  a review. An action they say they did is recorded in this turn, never sent back to the app for
+  its Done: `mark` with `block` its id, `<item id>/<local id>`, in place of `item`, `mark` `done`,
+  `for` their handle and `note` their words as they gave them, the document's other blocks left as
+  they stand. An action with options is answered with one of them, through `answer`.
 - **An ask the person calls off** — "never mind that one", "we no longer need this" — is
   cancelled for them: `cancel_ask` with `item` the ask's id and `for` their handle, on an open ask
   of Pilot's own, in `items/`: a decision, a confirmation, a question, an action or a document.
@@ -386,4 +390,9 @@ item of Pilot's own (`pilot.py done`, Acting).
 
 ## The brief
 
-$ARGUMENTS
+The brief stands above this skill, whole, in the message this session opened with: read it there.
+The skill takes its first word alone, which stands under this paragraph, so that Claude Code does
+not repeat the rest here; that word runs to the brief's second apostrophe, so it may be the whole
+first line. Where the skill is run with no arguments, nothing stands there.
+
+$first_word

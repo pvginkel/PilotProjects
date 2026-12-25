@@ -1,6 +1,7 @@
 ---
 name: create
 description: Pilot's definition chat on a draft project — the conversation that writes the draft, project.md, with the person who started it, until the operator creates the project; on a draft a call started unattended, the draft written from the brief alone and created by Pilot's server at the turn's end. Run it when Pilot's brief opens with /create.
+arguments: [first_word]
 ---
 
 # Create
@@ -15,7 +16,7 @@ attaches the material it needs.
 1. Read `project.md`, the draft, and what the brief says was attached to it — `timeline.json`'s
    `attachments` lists each file. The draft is empty from the plus; one that is not was written by
    an earlier definition chat, the draft archived and brought back, and `chat.md` holds that chat.
-2. Read the brief, below: who started the draft and whether they are a member, the attachments
+2. Read the brief, above: who started the draft and whether they are a member, the attachments
    so far, and the message. It has no switch, no notes and no handbook: a draft has none, and
    its grants start at Create project. On a draft a call started unattended, the line after the
    attachments, `Unattended: the draft is created when your turn ends, and nobody will answer an
@@ -111,6 +112,10 @@ free-form work item, and the reply says in a line why it is no slice. The chat d
   carries; `value` (an option's label, `Agree`, `Yes`, `No`, or their own words); `for` their
   handle, as step 4 names them; and `note` their words as they gave them. Answering it again
   replaces it; it has no undo.
+- **Done on an action of the draft** that the person says they did is theirs too, recorded in this
+  turn: `mark` with `block` `project.md/<local id>`, `mark` `done`, `for` their handle and `note`
+  their words as they gave them. An action with options is answered with one of them, through
+  `answer`, and an action already done takes no second Done.
 - **A delegation** — "your call", "go with your recommendation" — where you offered no answer, is
   no answer of theirs: the option you choose is yours, `by: agent`, their words the note,
   `pilot.py answer <file> <block id> --value <option> --note <their words>` on `project.md`.
@@ -195,12 +200,17 @@ end. The chat shows your reply to it as the rest of your last one.
 
 ## Not this skill's
 
-No item is added, no work started and nothing marked: a draft has no timeline of items and no
-plan until Create project, and the setup, `/plan`, starts what the draft agrees. `handbook.md`
-and `plan.json` are the setup's, written from the draft. The words that started the draft, the
-first definition chat's first message, become the opening at Create, verbatim: the draft does not
-restate them.
+No item is added, no work started and nothing marked but an action of the draft that a person did
+(Recording): a draft has no timeline of items and no plan until Create project, and the setup,
+`/plan`, starts what the draft agrees. `handbook.md` and `plan.json` are the setup's, written from
+the draft. The words that started the draft, the first definition chat's first message, become the
+opening at Create, verbatim: the draft does not restate them.
 
 ## The brief
 
-$ARGUMENTS
+The brief stands above this skill, whole, in the message this session opened with: read it there.
+The skill takes its first word alone, which stands under this paragraph, so that Claude Code does
+not repeat the rest here; that word runs to the brief's second apostrophe, so it may be the whole
+first line. Where the skill is run with no arguments, nothing stands there.
+
+$first_word

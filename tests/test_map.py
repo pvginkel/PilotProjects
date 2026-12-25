@@ -1,8 +1,8 @@
 """The brain's map as its sessions load it — CLAUDE.md, the rule files and the four skills: each
-skill named as its folder and its brief last, the brief read first with the project's state and the
-handbook in it, no listing run for what it carries and the state read fresh on a later turn, a
-chat's quoted item and what changed in the record taken from its message, the format skill cited by
-its name, pilot.py's verbs as its parser has them, the tool calls the hook locks around, every
+skill named as its folder, its last section saying that the brief stands above it and taking its
+first word alone, the brief read first with the project's state and the handbook in it, no listing
+run for what it carries and the state read fresh on a later turn, a chat's quoted item and what
+changed in the record taken from its message, the format skill cited by its name, pilot.py's verbs as its parser has them, the tool calls the hook locks around, every
 pilot.py command line it quotes one the parser takes, every path the map cites in place, the chat
 skill and the create skill reading a person's message as PilotApp's server sends it, the create
 skill naming a draft's ask and its material as pilot-store takes them, the pre-rule skill reading
@@ -25,8 +25,10 @@ no file of the map refusing a wait, a work item's fields and brief in one rule f
 starting work cite, the brief the work's own part alone, its grants text appended by PilotApp's
 server from the grants' section in the shape that server reads, the job after a worker's turn mapped
 to the pass or, where the run left it nothing, to the plan alone, the pass handing on to the plan
-with no arguments, the chat's cancel of an ask of Pilot's own by `cancel_ask`'s arguments, the
-chat's alone, and a replaced or dropped work item closed through `add_item`'s `replaces`, which
+with no arguments, the paragraph of both switch texts on a turn that ends with its work unfinished
+in the operator's words, a person's Done on one action recorded through `mark` with its block in
+CLAUDE.md, the chat and the create skill, the chat's cancel of an ask of Pilot's own by
+`cancel_ask`'s arguments, the chat's alone, and a replaced or dropped work item closed through `add_item`'s `replaces`, which
 gives the new one what it leaves out of the replaced one's placement, cwd, model and effort, or
 `stop_work`'s `reason`, a failed one and one waiting on its documents among them, in that rule
 file, which the chat's correction and the plan's jobs cite; and each rule a consolidation gave
@@ -89,7 +91,24 @@ CLAUDE = ROOT / "CLAUDE.md"
 CONFIG = ROOT / ".kubecoder" / "config.yaml"
 SKILL_NAMES = {"create", "chat", "pre-rule", "plan"}
 FORMAT_SKILL = "/dev:document-format"
-BRIEF = "## The brief\n\n$ARGUMENTS"
+# The brief is the arguments of the command its session opens with, so it stands above the skill
+# already, and Claude Code appends the arguments whole to a skill whose text takes none of them.
+# Each skill therefore takes the first alone, as a named argument, which is empty where `/pre-rule`
+# hands on to `/plan` with none, where an indexed one would stay as it is written. Claude Code
+# splits arguments as a shell does, so that the first of a brief runs to its second apostrophe,
+# which stands in its second line at the latest, "The project's link:" or "The stage's address:"
+# (PilotApp's BriefService, `_address`).
+BRIEF_ARGUMENT = "first_word"
+BRIEF_ABOVE = (
+    "The brief stands above this skill, whole, in the message this session opened with: read it"
+    " there. The skill takes its first word alone, which stands under this paragraph, so that"
+    " Claude Code does not repeat the rest here; that word runs to the brief's second apostrophe,"
+    " so it may be the whole first line. Where the skill is run with no arguments, nothing stands"
+    " there."
+)
+# What Claude Code puts an argument in the place of: all of them, one by its index, or one by the
+# name the front matter's `arguments` gives it.
+PLACEHOLDER = re.compile(rf"\$(?:ARGUMENTS\b|\d|{BRIEF_ARGUMENT}\b)")
 # A project's folder in the store's tree (PilotApp's docs/projection.md), with chat.md, and the
 # tree root's reference.json: the map cites them relative to the folder, never this repo.
 TREE_FILES = {
@@ -158,7 +177,7 @@ STATE_SKILLS = tuple(sorted(STATE_IN_THE_BRIEF))
 # On the turn the brief opens, the skills and the map take the state and the handbook from it: no
 # listing is run for what it carries, and no skill reads the handbook's file first (the operator's
 # "State and handbook", 2026-11-17, on P-402).
-BRIEF_FIRST = "Read the brief, below:"
+BRIEF_FIRST = "Read the brief, above:"
 NO_LISTING = (
     "no `pilot.py plan task list`, `pilot.py plan note list` or `pilot.py items list --open` is run"
     " for what"
@@ -716,6 +735,28 @@ DRAFT_CALLS = (
     " then `attachments/<batch>/<filename>`, its path as `timeline.json`'s `attachments` lists it;"
     " another project's thing as that section writes it. An ask of the draft is `[D2](#D2)`.",
 )
+# A person's Done on one action, in their words, recorded through pilot-store's `mark` with the
+# action's `block` in place of `item` (PilotApp's pilot_mcp/tools_store.py; P-652): CLAUDE.md's
+# `mark` line, the chat's Recording and, on an action of a draft, the create skill's. An action with
+# options is answered with one of them.
+ACTION_DONE_IN_THE_MAP = (
+    "with `block`, `<item id>/<local id>`, in place of `item`, their Done on that one action, once"
+    " they say in the chat that they did it, `for` them and their words as the `note`, an action"
+    " with options answered through `answer` instead;"
+)
+ACTION_DONE_BY_THE_CHAT = (
+    "An action they say they did is recorded in this turn, never sent back to the app for its Done:"
+    " `mark` with `block` its id, `<item id>/<local id>`, in place of `item`, `mark` `done`, `for`"
+    " their handle and `note` their words as they gave them, the document's other blocks left as"
+    " they stand. An action with options is answered with one of them, through `answer`."
+)
+ACTION_DONE_IN_A_DRAFT = (
+    "- **Done on an action of the draft** that the person says they did is theirs too, recorded in"
+    " this turn: `mark` with `block` `project.md/<local id>`, `mark` `done`, `for` their handle and"
+    " `note` their words as they gave them. An action with options is answered with one of them,"
+    " through `answer`, and an action already done takes no second Done."
+)
+DRAFT_MARKS_ALONE = "nothing marked but an action of the draft that a person did (Recording)"
 # What the create skill never does: Create project is the operator's.
 CREATE_IS_THE_OPERATORS = (
     "**Create project is the operator's**: never ask for it, and never say the draft is"
@@ -1271,8 +1312,7 @@ HAND_ON_NO_BRIEF = (
 )
 HAND_ON_READ = (
     "Entered from `/pre-rule` once its pass is done, in the same session, this skill comes with no"
-    " arguments and nothing is below: the brief is the one the session opened with, above, and you"
-    " read it there."
+    " arguments: the brief is the one the session opened with, above, and you read it there."
 )
 HAND_ON_RETIRED = ("its arguments the brief", "the brief as you got it", "as the job received it")
 # The job after a worker's turn opens on `/plan` where its run left the pass nothing (PilotApp's
@@ -1294,7 +1334,7 @@ NOTHING_FOR_THE_PASS = (
 )
 PLAN_OPENED_ON = (
     "A worker's turn ended whose run left the pass nothing opens on this skill itself, its brief"
-    " below, with no pass before it (What is next)."
+    " above it, with no pass before it (What is next)."
 )
 PLAN_START = (
     "A worker's turn ended opens on `/plan` where its run registered no document, gave no debrief"
@@ -2517,6 +2557,24 @@ DEPLOY_FOLLOWED_BRIEF = (
     " run in the background, and give its result in that line, so that Pilot's next step starts on"
     " the deploy as it stands."
 )
+# A worker's turn that a halt or a usage limit cut off opens its last message on a `halted:` line,
+# by which alone PilotApp's server carries the work on (its halted_line.py), in both switch texts:
+# the operator's paragraph word for word ("Agree", 2026-12-23), theirs to change, and one of its own
+# before the one on attachment material.
+HALTED_BRIEF = (
+    "A turn that ends with its work unfinished, because Pilot's halt file,"
+    " `/work/.quota-limit-halt-requested`, is there or because a usage limit cut the work off, opens"
+    " its last message on `halted: <where it stopped>`, on a line of its own, and copies the loop's"
+    " own `halted:` line word for word where a loop printed one: Pilot carries the work on by that"
+    " line alone. What this text asks of your turn's last line comes under it, on a line of its own."
+    " A turn whose work is finished writes no such line, halt file or not."
+)
+AFTER_HALTED_BRIEF = "Until P-475's attachment design lands, "
+HALTED_BRIEF_RULED = (
+    "Its paragraph on a turn that ends with its work unfinished stands in the operator's ruled"
+    ' words, under both positions of the switch (the operator, 2026-12-23: "Agree", to "Pilot'
+    ' carries a run on by a `halted:` line in its last message").'
+)
 DEPLOY_NO_WAIT = (
     "- **A deploy a worker pushed** is no wait: the worker follows it before its work ends"
     " (`rules/grants.md`'s In a worker's brief), and the job after its turn reads the result in its"
@@ -2844,13 +2902,18 @@ class SkillsTest(unittest.TestCase):
                 self.assertEqual(meta["name"], name)
                 self.assertIn(f"/{name}", meta["description"])
 
-    def test_the_brief_is_last_under_its_heading(self) -> None:
+    def test_the_brief_stands_above_and_the_last_section_takes_its_first_word_alone(self) -> None:
         for name in SKILL_NAMES:
             with self.subTest(name):
                 text = skill_file(name).read_text()
-                self.assertTrue(text.endswith(BRIEF + "\n"))
-                self.assertEqual(text.count("## The brief"), 1)
-                self.assertEqual(text.count("$ARGUMENTS"), 1)
+                meta, _ = front_matter(text)
+                self.assertEqual(meta["arguments"], [BRIEF_ARGUMENT])
+                _, _, last = text.rpartition("\n## ")
+                self.assertEqual(
+                    [" ".join(part.split()) for part in last.split("\n\n")],
+                    ["The brief", BRIEF_ABOVE, f"${BRIEF_ARGUMENT}"],
+                )
+                self.assertEqual(PLACEHOLDER.findall(text), [f"${BRIEF_ARGUMENT}"])
 
     def test_every_skill_but_create_reads_the_brief_first_and_no_handbook_before_it(self) -> None:
         for name in STATE_SKILLS:
@@ -3137,6 +3200,16 @@ class ChatSkillTest(unittest.TestCase):
         self.assertIn(CANCEL_TOOL, claude)
         self.assertIn(CANCEL_EFFECT, claude)
 
+    def test_a_person_s_done_on_one_action_is_recorded_through_mark_with_its_block(self) -> None:
+        _, _, rest = CLAUDE.read_text().partition("\n- `mark`: ")
+        line, _, _ = rest.partition("\n- ")
+        self.assertIn(ACTION_DONE_IN_THE_MAP, " ".join(line.split()))
+        recording = section(skill_file("chat").read_text(), "## Recording")
+        _, found, rest = recording.partition(CANCEL_BESIDE)
+        self.assertTrue(found)
+        bullet, _, _ = rest.partition("\n- ")
+        self.assertIn(ACTION_DONE_BY_THE_CHAT, " ".join(bullet.split()))
+
     def test_cancel_ask_is_named_by_the_map_and_the_chat_skill_alone(self) -> None:
         named = {source for source, text in the_map().items() if CANCEL_ASK in text}
         self.assertEqual(named, CANCEL_FILES)
@@ -3278,6 +3351,12 @@ class CreateSkillTest(unittest.TestCase):
         for call in DRAFT_CALLS:
             with self.subTest(call):
                 self.assertIn(call, self.text)
+
+    def test_the_create_skill_records_a_person_s_done_on_an_action_of_the_draft(self) -> None:
+        text = skill_file("create").read_text()
+        recording = " ".join(section(text, "## Recording").split())
+        self.assertIn(ACTION_DONE_IN_A_DRAFT, recording)
+        self.assertIn(DRAFT_MARKS_ALONE, " ".join(section(text, "## Not this skill's").split()))
 
     def test_the_create_skill_leaves_create_project_to_the_operator(self) -> None:
         self.assertIn(CREATE_IS_THE_OPERATORS, self.text)
@@ -3689,6 +3768,24 @@ class WorkItemRuleTest(unittest.TestCase):
         _, _, rest = routing.partition(f"\n{WAIT_SECTION}\n")
         section, _, _ = rest.partition("\n## ")
         self.assertIn(DEPLOY_NO_WAIT, " ".join(section.split()))
+
+    def test_a_turn_cut_off_opens_its_last_message_on_the_halted_line_in_the_ruled_words(
+        self,
+    ) -> None:
+        text = (ROOT / "rules" / "grants.md").read_text()
+        _, _, rest = text.partition(f"\n{GRANTS_SECTION}\n")
+        intro, _, _ = rest.partition("```text")
+        self.assertIn(HALTED_BRIEF_RULED, " ".join(intro.split()))
+        for label, block in switch_grants(text).items():
+            with self.subTest(label):
+                before, _, after = block.partition(HALTED_BRIEF.partition(",")[0])
+                paragraph, _, _ = after.partition(AFTER_HALTED_BRIEF)
+                self.assertTrue(before.endswith("\n"))
+                self.assertTrue(paragraph.endswith("\n"))
+                self.assertEqual(
+                    " ".join(paragraph.split()),
+                    HALTED_BRIEF.removeprefix(HALTED_BRIEF.partition(",")[0]),
+                )
 
     def test_a_worker_leaves_no_work_committed_in_its_environment_alone(self) -> None:
         text = (ROOT / "rules" / "grants.md").read_text()

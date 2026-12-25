@@ -1,6 +1,7 @@
 ---
 name: pre-rule
 description: Pilot's pass over what a worker's turn registered — each document's open blocks routed by the routing rules, answered, deferred, claimed or asked of their writer by Pilot or left to the operator, in the order the brief lists them, Pilot's note on a block or an alert on a document only by exception, a document Pilot settled whole marked Done, the stage's full debrief, where the brief carries one, read against the project's journal, the journal kept and only what is notable written as Pilot's lines in the debrief's notice, with no card, note or notice of it; and the pass after the writer answered, asking nothing — then /plan for what is next. Run it when Pilot's brief opens with /pre-rule.
+arguments: [first_word]
 ---
 
 # Pre-rule
@@ -13,7 +14,7 @@ pass keeps the project's journal from it and writes the operator only what is no
 debrief). A worker's turn whose run left the pass nothing — no document registered, no debrief and
 no researched block — opens on `/plan` itself, and this skill is not run for it.
 
-1. Read the brief, below: its kind line, `Pilot's brief · a worker's turn ended · …`, or
+1. Read the brief, above: its kind line, `Pilot's brief · a worker's turn ended · …`, or
    `Pilot's brief · the writer answered · …` after the writer's answer (The writer answered); its
    switch line, the grants that hold for this session; a pause; the work item's line — its title,
    its task, its repository, its environment and session, its turn's end and its last line; then
@@ -353,4 +354,9 @@ journalled, lines in its notice"; a fieldnote you posted is not named. Then `/pl
 
 ## The brief
 
-$ARGUMENTS
+The brief stands above this skill, whole, in the message this session opened with: read it there.
+The skill takes its first word alone, which stands under this paragraph, so that Claude Code does
+not repeat the rest here; that word runs to the brief's second apostrophe, so it may be the whole
+first line. Where the skill is run with no arguments, nothing stands there.
+
+$first_word

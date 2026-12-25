@@ -1,6 +1,7 @@
 ---
 name: plan
 description: Pilot's upkeep of a project's plan and its work — the setup from the draft, an action Pilot claimed done when its work ends, what is next after a worker's turn, an item of Pilot's own done or an offer of Pilot's taken, the work that offer starts, a wait's firings, placement, the confirmations, the sweep and the finish decision. Run it when Pilot's brief opens with /plan, or when /pre-rule hands on to it.
+arguments: [first_word]
 ---
 
 # Plan
@@ -10,7 +11,7 @@ work ends, what is next after a worker's turn, after an item of yours is done an
 yours is taken, the work that offer starts, a wait's firings, the sweep before the finish and the
 finish decision, in the mode the brief names.
 
-1. Read the brief, below: its kind line, `Pilot's brief · <the kind> · …`, names the mode —
+1. Read the brief, above: its kind line, `Pilot's brief · <the kind> · …`, names the mode —
    `Pilot's brief · the setup · …`, The setup; `Pilot's brief · a worker's turn ended · …` and
    `Pilot's brief · the writer answered · …`, What is next, An action of Pilot's done first where
    the brief names claimed actions or its work item is a close-out's promotion's or does an action
@@ -22,12 +23,12 @@ finish decision, in the mode the brief names.
    trigger's item's, the plan's tasks not done, the open items, the open notes whole, your return
    list and the deferrals without a home — and the handbook, whole, which you read here and not
    from the store (In every mode's What is there first). Entered from `/pre-rule` once its pass is
-   done, in the same session, this skill comes with no arguments and nothing is below: the brief is
-   the one the session opened with, above, and you read it there. A worker's turn ended whose run
-   left the pass nothing opens on this skill itself, its brief below, with no pass before it (What
-   is next). A later turn of a wait's run, `Another firing of "<title>" since your last run:` and
-   its lines, has no brief: A wait's firings again, on those firings, what it acts on read fresh
-   (In every mode's A later turn).
+   done, in the same session, this skill comes with no arguments: the brief is the one the session
+   opened with, above, and you read it there. A worker's turn ended whose run left the pass nothing
+   opens on this skill itself, its brief above it, with no pass before it (What is next). A later
+   turn of a wait's run, `Another firing of "<title>" since your last run:` and its lines, has no
+   brief: A wait's firings again, on those firings, what it acts on read fresh (In every mode's A
+   later turn).
 2. Do the mode's work, then end your turn with one line saying what it did. A job never waits
    and never asks in its own transcript: a question to a person is an item.
 
@@ -466,4 +467,9 @@ notices. The job is done when that turn ends.
 
 ## The brief
 
-$ARGUMENTS
+The brief stands above this skill, whole, in the message this session opened with: read it there.
+The skill takes its first word alone, which stands under this paragraph, so that Claude Code does
+not repeat the rest here; that word runs to the brief's second apostrophe, so it may be the whole
+first line. Where the skill is run with no arguments, nothing stands there.
+
+$first_word

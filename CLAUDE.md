@@ -150,11 +150,14 @@ folder. Every other change to the record goes through its tools, never through P
   as the note; their deferral is `deferred` with `to`. No job of Pilot's follows what the chat
   records: on an item of Pilot's own, `/chat` carries the ruling out in its turn.
 - `mark`: Done, Read or Reviewed on an item for the person `for` names, no job following it, as
-  with `answer`; without `for`, Pilot's own Done of a document it settled whole, a registered one
-  of a single block included, a claimed action settled once its `done` is written, and of a wait
-  it judges over, with its `note`. An item of yours closes at the `done` of its last open block, a
-  claimed action's included, with no undo and no `mark` after it, which the server refuses. A
-  debrief's notice is read only on a member's word, `read` with `for` them, never on your own.
+  with `answer`; with `block`, `<item id>/<local id>`, in place of `item`, their Done on that one
+  action, once they say in the chat that they did it, `for` them and their words as the `note`, an
+  action with options answered through `answer` instead; without `for`, Pilot's own Done of a
+  document it settled whole, a registered one of a single block included, a claimed action settled
+  once its `done` is written, and of a wait it judges over, with its `note`. An item of yours
+  closes at the `done` of its last open block, a claimed action's included, with no undo and no
+  `mark` after it, which the server refuses. A debrief's notice is read only on a member's word,
+  `read` with `for` them, never on your own.
 - `cancel_ask`: an open ask of Pilot's own, one `add_item` added — a decision, a confirmation, a
   question, an action or a document — called off on the word of the person `for` names, given in
   the chat: `item` its id, done as cancelled, by them, with no undo and no job following it.

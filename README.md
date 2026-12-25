@@ -20,18 +20,20 @@ its database. The app is `pvginkel/PilotApp`.
   names, the id deciding.
 - `.claude/skills/<name>/SKILL.md`: the four skills a brief opens with, `create`, `chat`, `pre-rule`
   and `plan`, each with its frontmatter, its first step, which reads the brief (`create`'s reads
-  the draft, then the brief), the rule files it applies, and the brief's slot, `## The brief`,
-  last. `chat`, `pre-rule` and `plan` take the
-  project's state — the plan's tasks not done, the open items, the open notes whole — and the
-  handbook from the brief on the turn it opens, with no listing run for them and no read of
-  `handbook.md` first, and read the state fresh through `pilot.py`'s listings on a later turn,
-  which carries none; the chat takes what changed in the record since the message before from the
+  the draft, then the brief), the rule files it applies, and `## The brief` last, which says
+  that the brief stands above the skill, in the message the session opened with, and takes its
+  first word alone, so that Claude Code does not repeat the brief there. `chat`, `pre-rule` and
+  `plan` take the project's state — the plan's tasks not done, the open items, the open notes
+  whole — and the handbook from the brief on the turn it opens, with no listing run for them and no
+  read of `handbook.md` first, and read the state fresh through `pilot.py`'s listings on a later
+  turn, which carries none; the chat takes what changed in the record since the message before from the
   message, the brief's and each later one's, and the item a message quotes from it too, a quote
   being the thing's link, which Discuss puts and a person may paste, and an old message's tag read
   as before. Between them, `chat`'s body is the project's chat's procedure on
   Pilot's `pilot-store` tools and the brief the server composes, a ruling it records on an item of
   Pilot's own carried out in its own turn, with no job after it, an action of one the person hands
-  to a worker claimed for that work item, an ask of Pilot's own called off through `cancel_ask` for
+  to a worker claimed for that work item, an action a person says they did recorded as their Done
+  through `mark` with its block, an ask of Pilot's own called off through `cancel_ask` for
   the person who says it is obsolete, a work item a correction replaces closed by the new one's
   `add_item` through `replaces` with its reason, and one the person drops through `stop_work` with
   their words as it, a failed one or one waiting on its documents among them, both by
@@ -48,7 +50,8 @@ its database. The app is `pvginkel/PilotApp`.
   asks for taken on and delegated to sessions in KubeCoder environments, a project started from a
   draft written with them where the work needs one, and what is a project's named where it is done,
   `create`'s the definition chat's, which writes the draft with the person or, on a draft a call started
-  unattended, from the brief alone, no ask left open, what the brief leaves open recorded in
+  unattended, from the brief alone, an action of the draft the person did recorded through `mark`
+  with its block, no ask left open, what the brief leaves open recorded in
   `## Left open` for the setup and the draft mended on the server's refusal turn, `pre-rule`'s the
   pass over what a worker's turn registered, each open block routed by `rules/routing.md`, its
   writer asked, an
@@ -95,7 +98,8 @@ its database. The app is `pvginkel/PilotApp`.
   ahead and what asks the operator first, an operator action Pilot can run itself, the
   topic-branch push, the attachment hand-over through the shared home until P-475 lands, and the
   deploy a worker follows among it, and the text Pilot's server appends to a work item's brief by
-  the switch, which it reads from the file by its section's shape),
+  the switch, which it reads from the file by its section's shape, the `halted:` line that opens
+  the last message of a turn cut off by a halt or a usage limit in it),
   `routing.md` (where an open block goes: the claim, of a worker's document or of an item of Pilot's
   own, how long a run holds a block, a resume that waits on work, a due promotion or work already
   going, due diligence, deferral, a wait and a close-out's promotion among it), `work-items.md` (a
@@ -157,7 +161,8 @@ The dev image has no uv, so everything runs in the `python` tool container, from
 - `kc project test`: every test under `tests/`: `pilot.py`'s, against invented project folders
   (`tests/fixtures/tree/`); the hook's, against a stand-in for `pilot-sync`'s local endpoint; and
   the map's (`tests/test_map.py`), which holds `CLAUDE.md`, the rule files and the skills to their
-  shape: the skills named as their folders with the brief last, the brief read first, its state
+  shape: the skills named as their folders, each last section saying that the brief stands above
+  it and taking its first word alone, the brief read first, its state
   and handbook lines as the server writes them, no listing run for what it carries on the turn it
   opens, each listing a skill quotes placed on a later turn or on what the brief leaves out, the
   quoted item's lines and what changed in the record in a chat's message, the handbook read again
@@ -166,7 +171,8 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   the paths they cite there, `CLAUDE.md`'s verb lines equal to `pilot.py`'s own and its tools those
   the hook locks around, every `pilot.py` command line they quote a verb and options its parser
   takes, the grants naming the confirmation reasons of the fixtures' `reference.json` and the
-  topic branch and the deploy a worker follows in both switch texts and in a brief's fetch, each
+  topic branch and the deploy a worker follows in both switch texts and in a brief's fetch, the
+  `halted:` paragraph of both in the operator's words, each
   switch text found by the patterns PilotApp's server reads the file with, the brief the brain
   writes the work's own part alone and no copy of the grants text left in the map, the job after a
   worker's turn mapped to the pass or, where its run left the pass nothing, to the plan alone, the
@@ -183,10 +189,11 @@ The dev image has no uv, so everything runs in the `python` tool container, from
   exception `rules/stages.md` makes to a stage's documents and a debrief taking none, an
   action of an item of Pilot's own that a work item does claimed by `rules/routing.md`'s one
   section, which `CLAUDE.md` and the chat and plan skills cite, its `done` the item's close,
-  `cancel_ask` by its arguments in `CLAUDE.md` and the chat skill and nowhere else, `stop_work`'s
-  `reason` and `add_item`'s `replaces` in `CLAUDE.md`, a work item's fields, its brief and its
-  close for good, a failed one's and a waiting run's, and what `replaces` gives the new one of the
-  replaced one's placement, `cwd`, model and effort, in `rules/work-items.md` alone, which the
+  a person's Done on one action through `mark` with its block in `CLAUDE.md` and in the chat and
+  create skills, `cancel_ask` by its arguments in `CLAUDE.md` and the chat skill and nowhere else,
+  `stop_work`'s `reason` and `add_item`'s `replaces` in `CLAUDE.md`, a work item's fields, its
+  brief and its close for good, a failed one's and a waiting run's, and what `replaces` gives the
+  new one of the replaced one's placement, `cwd`, model and effort, in `rules/work-items.md` alone, which the
   chat and plan skills cite, `timeline.json`'s run cwd, state, kind and brief and the `briefs/`
   folder in `CLAUDE.md`'s map, `find_repositories` named where work on a repository that is no
   environment's own is placed, where a `cwd` beside the work's own repository is set and where a
